@@ -1,0 +1,4 @@
+# AJ Studio only
+Astra owns the authoritative build. Preserve all prior objectives, quality gates and GO instructions. Keep versioned snapshots immutable. No public release here.
+Before any Claude implementation, debugging or validation, use the latest complete package and confirm actual local version, checkpoint and SHA-256 through Concord. Recheck for newer assignments. Pause only dependent tasks. Use separate branches and scopes. Return real patches/files with exact parent, results and risks. Astra reviews, merges against latest, runs regression and saves a fresh checkpoint.
+Each GO handover includes source, assets, dependencies, tests, changes, defects and objectives. Send location and hashes through Concord. Verify actual Claude retrieval before relying on automation. Otherwise supply Jay a verified ZIP immediately. Never include secrets.
