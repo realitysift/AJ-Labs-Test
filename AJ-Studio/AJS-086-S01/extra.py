@@ -1,0 +1,50 @@
+from pathlib import Path
+import os, json,time
+from playwright.sync_api import sync_playwright
+results={}
+with sync_playwright() as w:
+ b=w.chromium.launch(executable_path=os.getenv('CHROME','/tmp/chromium'),args=['--no-sandbox'])
+ p=b.new_page(viewport=dict(width=844,height=390),is_mobile=True,has_touch=True)
+ p.on('pageerror',lambda e:print(str(e)[:120]))
+ p.goto(Path('AJS0.8.6.html').resolve().as_uri());p.tap('#bassWelcome')
+ p.set_default_timeout(3000)
+ ev=p.evaluate
+ def check(n,x):
+  print(n,x,flush=True);assert x,n;results[n]=x
+ def nav(t):p.locator('nav').get_by_text(t,exact=True).tap()
+ def hit(t):p.get_by_text(t,exact=True).first.tap()
+ hit('Check session');check('empty playlist guidance','playlist is empty' in p.inner_text('#dialog'));hit('Close')
+ hit('Bass');p.locator('#sampleResults button').first.tap();p.tap('#useSound')
+ check('bass editor blank',ev("sound==='FM donk'&&notes.size===0&&tab==='Piano'"))
+ p.tap('[aria-label="C2 step 1 bar 1"]')
+ check('unsaved draft warning',ev("reviewProject().alerts.some(x=>x.includes('editor has changes'))"))
+ nav('Synth');hit('Bass presets');hit('Short FM');hit('Save pattern')
+ p.select_option('#ptrack','1');p.tap('#dialog .primary')
+ check('stored patch',ev('patterns[0].patch[1]===88'))
+ nav('Mixer');hit('Song tracks');p.get_by_label('Pan 2',exact=True).fill('100')
+ p.locator('.channel').nth(1).get_by_text('Solo').tap();hit('Done')
+ check('solo and pan',ev('mix[1].solo&&mix[1].pan===100'))
+ p.tap('#project');p.tap('#songWav');p.wait_for_function("!document.querySelector('#dialog').inert")
+ print(p.inner_text('#fileStatus'))
+ stats=ev('''async()=>{let a=await (await fetch(document.querySelector('#out a').href)).arrayBuffer();let x=new Int16Array(a,44),l=0,r=0;for(let i=0;i<x.length;i+=2){l+=x[i]**2;r+=x[i+1]**2}return [l,r]}''')
+ check('hard right confirmed in WAV',stats[0]==0 and stats[1]>0)
+ hit('Close');nav('Mixer');hit('Song tracks');p.locator('.channel').nth(1).get_by_text('Mute').tap();hit('Done')
+ p.tap('#project');p.tap('#songWav');p.wait_for_function("!document.querySelector('#dialog').inert")
+ check('mute confirmed in WAV guard','Silent' in p.inner_text('#fileStatus'));hit('Close')
+ ev('dirty();flush()');p.reload();p.tap('#bassWelcome')
+ check('reload mix',ev('mix[1].mute&&mix[1].solo&&mix[1].pan===100'))
+ ev('mix[1].mute=false;mix[1].pan=0;mix[1].solo=false;knobs[1]=12;refreshBuses()')
+ p.tap('#compact .clip');hit('Edit pattern')
+ check('reopen patch',ev('knobs[1]===88&&editing===patterns[0].id'))
+ ev("setClipLength(clips[0].id,320)");p.tap('#project');p.tap('#songWav');p.wait_for_function("!document.querySelector('#dialog').inert")
+ check('mobile duration guard','budget' in p.inner_text('#fileStatus'));hit('Close')
+ ev('setClipLength(clips[0].id,64)')
+ start=time.monotonic();p.tap('#project');p.tap('#songWav');p.wait_for_function("!document.querySelector('#dialog').inert",timeout=30000)
+ results['64barSeconds']=time.monotonic()-start
+ check('64 bar sparse render',p.inner_text('#fileStatus').startswith('Ready'))
+ hit('Close')
+ check('all one-shot decodes',ev('''async()=>{initAudio();const names=Object.keys(sampleBank);for(const n of names)await loadSample(n);return sampleCache.size===names.length&&names.length}'''))
+ results['decodedBytes']=ev('[...sampleCache.values()].reduce((a,b)=>a+b.length*b.numberOfChannels*4,0)')
+ check('manual groove timing all 256 steps',ev('''()=>{let events=[],old=patternAt;patternAt=(p,i,t)=>events.push([i,t]);setClipLength(clips[0].id,16);for(let i=0;i<256;i++)dispatch(true,i,stepInterval(174)*i);patternAt=old;return events.length===256&&events.every(([k,t],i)=>k===i&&Math.abs(t-i*15/174)<1e-10)}'''))
+ check('all 49 pitch keys',ev('new Set(pitchKeys).size===49&&Math.min(...pitchKeys)===24&&Math.max(...pitchKeys)===72'))
+ Path('extra.json').write_text(json.dumps(results,indent=2))

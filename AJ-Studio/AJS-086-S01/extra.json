@@ -1,0 +1,18 @@
+{
+  "empty playlist guidance": true,
+  "bass editor blank": true,
+  "unsaved draft warning": true,
+  "stored patch": true,
+  "solo and pan": true,
+  "hard right confirmed in WAV": true,
+  "mute confirmed in WAV guard": true,
+  "reload mix": true,
+  "reopen patch": true,
+  "mobile duration guard": true,
+  "64barSeconds": 2.309359867000012,
+  "64 bar sparse render": true,
+  "all one-shot decodes": 66,
+  "decodedBytes": 36283392,
+  "manual groove timing all 256 steps": true,
+  "all 49 pitch keys": true
+}

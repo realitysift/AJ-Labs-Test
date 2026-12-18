@@ -1,0 +1,14 @@
+{
+  "bar 16 last step": true,
+  "new blank": true,
+  "load slot 1": true,
+  "load slot 2": true,
+  "load slot 3": true,
+  "0.8.4 mix migration": true,
+  "reject malformed notes": true,
+  "loop continues after two boundaries": true,
+  "loop clean stop": true,
+  "multi-tab conflict preserved": true,
+  "choke cancels open hat": true,
+  "corrupt storage warning": true
+}

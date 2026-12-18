@@ -1,0 +1,85 @@
+{
+  "sha256": "e914318797e25cf9196f35bf2cdfe19a1c050f09ab585c4dbcec312ad0a6c837",
+  "passed": [
+    "blank editor",
+    "bar 2 touch",
+    "isolated second bar input",
+    "matching placement duration",
+    "playlist saved",
+    "JSON download",
+    "autosave survives reload",
+    "second piano bar",
+    "manual restore",
+    "reject {bad without mutation",
+    "reject {\"schema\":12} without mutation",
+    "reject {\"schema\":1,\" without mutation",
+    "JSON reopens",
+    "pattern Integrity",
+    "song Integrity",
+    "WAV scheduling and duration",
+    "pattern/song peak agreement within 10%",
+    "running transport",
+    "stop cleans up",
+    "cancel preload",
+    "copy clip",
+    "undo",
+    "redo",
+    "Mixer",
+    "Synth",
+    "FX",
+    "silent export rejected",
+    "reachable controls 667",
+    "last piano cell 667",
+    "reachable controls 844",
+    "last piano cell 844",
+    "reachable controls 915",
+    "last piano cell 915",
+    "reachable controls 390",
+    "last piano cell 390",
+    "quota warning",
+    "no page errors"
+  ],
+  "audio": {
+    "pattern": {
+      "status": "pass",
+      "errors": [],
+      "warnings": [],
+      "peak": 0.236419677734375,
+      "rms": [
+        0.008154614199123129,
+        0.008154614199123129
+      ],
+      "dc": [
+        8.171475816676904e-09,
+        8.171475816676904e-09
+      ],
+      "duration_s": 5.758639455782313,
+      "first_ms": 1394.218
+    },
+    "song": {
+      "status": "pass",
+      "errors": [],
+      "warnings": [],
+      "peak": 0.2415771484375,
+      "rms": [
+        0.008154229193207813,
+        0.008154229193207813
+      ],
+      "dc": [
+        4.854817985202161e-08,
+        4.854817985202161e-08
+      ],
+      "duration_s": 5.758639455782313,
+      "first_ms": 1394.24
+    }
+  },
+  "errors": [],
+  "patternSeconds": 0.37,
+  "songSeconds": 0.367,
+  "audioContext": {
+    "state": "running",
+    "baseLatency": 0.01,
+    "rate": 44100,
+    "heap": 18200000
+  }
+}

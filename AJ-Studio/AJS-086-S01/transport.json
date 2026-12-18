@@ -1,0 +1,32 @@
+{
+  "5": {
+    "lateAuditions": 1,
+    "hardStopsAtEnd": 1,
+    "ringing": 0,
+    "afterTail": [
+      0,
+      0,
+      false
+    ],
+    "manualStop": [
+      0,
+      0,
+      false
+    ]
+  },
+  "6": {
+    "lateAuditions": 0,
+    "hardStopsAtEnd": 0,
+    "ringing": 1,
+    "afterTail": [
+      0,
+      0,
+      false
+    ],
+    "manualStop": [
+      0,
+      0,
+      false
+    ]
+  }
+}

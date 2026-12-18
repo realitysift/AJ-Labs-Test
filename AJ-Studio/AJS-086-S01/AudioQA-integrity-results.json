@@ -1,0 +1,694 @@
+{
+  "tests": 48,
+  "passed": 48,
+  "build_sha256": "1cc85b399bd4dff58a2b3c1c520b088d4c5d84045477b704d0efc6ba775134b8",
+  "results": [
+    {
+      "name": "clean sine",
+      "sr": 44100,
+      "passed": true,
+      "result": {
+        "status": "pass",
+        "errors": [],
+        "warnings": [],
+        "peak": 0.29999992387736607,
+        "rms": [
+          0.21213203435596423
+        ],
+        "dc": [
+          1.9133095208959615e-17
+        ],
+        "duration_s": 1.0
+      }
+    },
+    {
+      "name": "silence",
+      "sr": 44100,
+      "passed": true,
+      "result": {
+        "status": "fail",
+        "errors": [
+          "digital silence"
+        ],
+        "warnings": [],
+        "peak": 0.0,
+        "rms": [
+          0.0
+        ],
+        "dc": [
+          0.0
+        ],
+        "duration_s": 1.0
+      }
+    },
+    {
+      "name": "quiet transient",
+      "sr": 44100,
+      "passed": true,
+      "result": {
+        "status": "pass",
+        "errors": [],
+        "warnings": [],
+        "peak": 0.0001,
+        "rms": [
+          1.5058465048420854e-06
+        ],
+        "dc": [
+          2.267573696145125e-08
+        ],
+        "duration_s": 1.0
+      }
+    },
+    {
+      "name": "near silence",
+      "sr": 44100,
+      "passed": true,
+      "result": {
+        "status": "review",
+        "errors": [],
+        "warnings": [
+          "very quiet signal"
+        ],
+        "peak": 2.9999992387736607e-07,
+        "rms": [
+          2.121320343559642e-07
+        ],
+        "dc": [
+          1.8861368576048138e-23
+        ],
+        "duration_s": 1.0
+      }
+    },
+    {
+      "name": "clipped",
+      "sr": 44100,
+      "passed": true,
+      "result": {
+        "status": "review",
+        "errors": [],
+        "warnings": [
+          "possible rail saturation"
+        ],
+        "peak": 1.0,
+        "rms": [
+          0.9256875914139406
+        ],
+        "dc": [
+          -1.551593320945525e-16
+        ],
+        "duration_s": 1.0
+      }
+    },
+    {
+      "name": "overrange",
+      "sr": 44100,
+      "passed": true,
+      "result": {
+        "status": "review",
+        "errors": [],
+        "warnings": [
+          "above normalized full scale",
+          "possible rail saturation"
+        ],
+        "peak": 1.4999996193868304,
+        "rms": [
+          1.0606601717798212
+        ],
+        "dc": [
+          9.699472265931527e-17
+        ],
+        "duration_s": 1.0
+      }
+    },
+    {
+      "name": "antiphase",
+      "sr": 44100,
+      "passed": true,
+      "result": {
+        "status": "review",
+        "errors": [],
+        "warnings": [
+          "strong mono cancellation"
+        ],
+        "peak": 0.29999992387736607,
+        "rms": [
+          0.2121320343559645,
+          0.2121320343559645
+        ],
+        "dc": [
+          1.9093129697585636e-17,
+          -1.9093129697585636e-17
+        ],
+        "duration_s": 1.0
+      }
+    },
+    {
+      "name": "dual mono",
+      "sr": 44100,
+      "passed": true,
+      "result": {
+        "status": "pass",
+        "errors": [],
+        "warnings": [],
+        "peak": 0.29999992387736607,
+        "rms": [
+          0.2121320343559645,
+          0.2121320343559645
+        ],
+        "dc": [
+          1.9093129697585636e-17,
+          1.9093129697585636e-17
+        ],
+        "duration_s": 1.0
+      }
+    },
+    {
+      "name": "DC",
+      "sr": 44100,
+      "passed": true,
+      "result": {
+        "status": "review",
+        "errors": [],
+        "warnings": [
+          "possible DC offset"
+        ],
+        "peak": 0.4999999238773661,
+        "rms": [
+          0.29154759474226505
+        ],
+        "dc": [
+          0.20000000000000004
+        ],
+        "duration_s": 1.0
+      }
+    },
+    {
+      "name": "intentional soft saturation",
+      "sr": 44100,
+      "passed": true,
+      "result": {
+        "status": "pass",
+        "errors": [],
+        "warnings": [],
+        "peak": 0.9051481848655161,
+        "rms": [
+          0.7201287803784314
+        ],
+        "dc": [
+          6.791241794169666e-17
+        ],
+        "duration_s": 1.0
+      }
+    },
+    {
+      "name": "single rail",
+      "sr": 44100,
+      "passed": true,
+      "result": {
+        "status": "pass",
+        "errors": [],
+        "warnings": [],
+        "peak": 1.0,
+        "rms": [
+          0.21218547484915512
+        ],
+        "dc": [
+          2.267573696147038e-05
+        ],
+        "duration_s": 1.0
+      }
+    },
+    {
+      "name": "nonfinite 0 nan",
+      "sr": 44100,
+      "passed": true,
+      "result": {
+        "status": "fail",
+        "errors": [
+          "nonfinite PCM"
+        ],
+        "warnings": []
+      }
+    },
+    {
+      "name": "nonfinite 0 inf",
+      "sr": 44100,
+      "passed": true,
+      "result": {
+        "status": "fail",
+        "errors": [
+          "nonfinite PCM"
+        ],
+        "warnings": []
+      }
+    },
+    {
+      "name": "nonfinite 0 -inf",
+      "sr": 44100,
+      "passed": true,
+      "result": {
+        "status": "fail",
+        "errors": [
+          "nonfinite PCM"
+        ],
+        "warnings": []
+      }
+    },
+    {
+      "name": "nonfinite 22050 nan",
+      "sr": 44100,
+      "passed": true,
+      "result": {
+        "status": "fail",
+        "errors": [
+          "nonfinite PCM"
+        ],
+        "warnings": []
+      }
+    },
+    {
+      "name": "nonfinite 22050 inf",
+      "sr": 44100,
+      "passed": true,
+      "result": {
+        "status": "fail",
+        "errors": [
+          "nonfinite PCM"
+        ],
+        "warnings": []
+      }
+    },
+    {
+      "name": "nonfinite 22050 -inf",
+      "sr": 44100,
+      "passed": true,
+      "result": {
+        "status": "fail",
+        "errors": [
+          "nonfinite PCM"
+        ],
+        "warnings": []
+      }
+    },
+    {
+      "name": "nonfinite 44099 nan",
+      "sr": 44100,
+      "passed": true,
+      "result": {
+        "status": "fail",
+        "errors": [
+          "nonfinite PCM"
+        ],
+        "warnings": []
+      }
+    },
+    {
+      "name": "nonfinite 44099 inf",
+      "sr": 44100,
+      "passed": true,
+      "result": {
+        "status": "fail",
+        "errors": [
+          "nonfinite PCM"
+        ],
+        "warnings": []
+      }
+    },
+    {
+      "name": "nonfinite 44099 -inf",
+      "sr": 44100,
+      "passed": true,
+      "result": {
+        "status": "fail",
+        "errors": [
+          "nonfinite PCM"
+        ],
+        "warnings": []
+      }
+    },
+    {
+      "name": "invalid input",
+      "sr": 44100,
+      "passed": true
+    },
+    {
+      "name": "invalid input",
+      "sr": 44100,
+      "passed": true
+    },
+    {
+      "name": "invalid input",
+      "sr": 44100,
+      "passed": true
+    },
+    {
+      "name": "invalid input",
+      "sr": 44100,
+      "passed": true
+    },
+    {
+      "name": "clean sine",
+      "sr": 48000,
+      "passed": true,
+      "result": {
+        "status": "pass",
+        "errors": [],
+        "warnings": [],
+        "peak": 0.3,
+        "rms": [
+          0.21213203435596426
+        ],
+        "dc": [
+          -3.7747582837255325e-18
+        ],
+        "duration_s": 1.0
+      }
+    },
+    {
+      "name": "silence",
+      "sr": 48000,
+      "passed": true,
+      "result": {
+        "status": "fail",
+        "errors": [
+          "digital silence"
+        ],
+        "warnings": [],
+        "peak": 0.0,
+        "rms": [
+          0.0
+        ],
+        "dc": [
+          0.0
+        ],
+        "duration_s": 1.0
+      }
+    },
+    {
+      "name": "quiet transient",
+      "sr": 48000,
+      "passed": true,
+      "result": {
+        "status": "pass",
+        "errors": [],
+        "warnings": [],
+        "peak": 0.0001,
+        "rms": [
+          1.4433756729740645e-06
+        ],
+        "dc": [
+          2.0833333333333335e-08
+        ],
+        "duration_s": 1.0
+      }
+    },
+    {
+      "name": "near silence",
+      "sr": 48000,
+      "passed": true,
+      "result": {
+        "status": "review",
+        "errors": [],
+        "warnings": [
+          "very quiet signal"
+        ],
+        "peak": 3e-07,
+        "rms": [
+          2.1213203435596422e-07
+        ],
+        "dc": [
+          -4.270457775740431e-24
+        ],
+        "duration_s": 1.0
+      }
+    },
+    {
+      "name": "clipped",
+      "sr": 48000,
+      "passed": true,
+      "result": {
+        "status": "review",
+        "errors": [],
+        "warnings": [
+          "possible rail saturation"
+        ],
+        "peak": 1.0,
+        "rms": [
+          0.9256898904566697
+        ],
+        "dc": [
+          3.730349362740526e-17
+        ],
+        "duration_s": 1.0
+      }
+    },
+    {
+      "name": "overrange",
+      "sr": 48000,
+      "passed": true,
+      "result": {
+        "status": "review",
+        "errors": [],
+        "warnings": [
+          "above normalized full scale",
+          "possible rail saturation"
+        ],
+        "peak": 1.5,
+        "rms": [
+          1.0606601717798212
+        ],
+        "dc": [
+          -2.0724163126336256e-17
+        ],
+        "duration_s": 1.0
+      }
+    },
+    {
+      "name": "antiphase",
+      "sr": 48000,
+      "passed": true,
+      "result": {
+        "status": "review",
+        "errors": [],
+        "warnings": [
+          "strong mono cancellation"
+        ],
+        "peak": 0.3,
+        "rms": [
+          0.21213203435597114,
+          0.21213203435597114
+        ],
+        "dc": [
+          -2.1532255145562117e-18,
+          2.1532255145562117e-18
+        ],
+        "duration_s": 1.0
+      }
+    },
+    {
+      "name": "dual mono",
+      "sr": 48000,
+      "passed": true,
+      "result": {
+        "status": "pass",
+        "errors": [],
+        "warnings": [],
+        "peak": 0.3,
+        "rms": [
+          0.21213203435597114,
+          0.21213203435597114
+        ],
+        "dc": [
+          -2.1532255145562117e-18,
+          -2.1532255145562117e-18
+        ],
+        "duration_s": 1.0
+      }
+    },
+    {
+      "name": "DC",
+      "sr": 48000,
+      "passed": true,
+      "result": {
+        "status": "review",
+        "errors": [],
+        "warnings": [
+          "possible DC offset"
+        ],
+        "peak": 0.5,
+        "rms": [
+          0.29154759474226505
+        ],
+        "dc": [
+          0.2
+        ],
+        "duration_s": 1.0
+      }
+    },
+    {
+      "name": "intentional soft saturation",
+      "sr": 48000,
+      "passed": true,
+      "result": {
+        "status": "pass",
+        "errors": [],
+        "warnings": [],
+        "peak": 0.9051482536448665,
+        "rms": [
+          0.7201287803784314
+        ],
+        "dc": [
+          -2.1316282072803006e-17
+        ],
+        "duration_s": 1.0
+      }
+    },
+    {
+      "name": "single rail",
+      "sr": 48000,
+      "passed": true,
+      "result": {
+        "status": "pass",
+        "errors": [],
+        "warnings": [],
+        "peak": 1.0,
+        "rms": [
+          0.21218113331145477
+        ],
+        "dc": [
+          2.0833333333329558e-05
+        ],
+        "duration_s": 1.0
+      }
+    },
+    {
+      "name": "nonfinite 0 nan",
+      "sr": 48000,
+      "passed": true,
+      "result": {
+        "status": "fail",
+        "errors": [
+          "nonfinite PCM"
+        ],
+        "warnings": []
+      }
+    },
+    {
+      "name": "nonfinite 0 inf",
+      "sr": 48000,
+      "passed": true,
+      "result": {
+        "status": "fail",
+        "errors": [
+          "nonfinite PCM"
+        ],
+        "warnings": []
+      }
+    },
+    {
+      "name": "nonfinite 0 -inf",
+      "sr": 48000,
+      "passed": true,
+      "result": {
+        "status": "fail",
+        "errors": [
+          "nonfinite PCM"
+        ],
+        "warnings": []
+      }
+    },
+    {
+      "name": "nonfinite 24000 nan",
+      "sr": 48000,
+      "passed": true,
+      "result": {
+        "status": "fail",
+        "errors": [
+          "nonfinite PCM"
+        ],
+        "warnings": []
+      }
+    },
+    {
+      "name": "nonfinite 24000 inf",
+      "sr": 48000,
+      "passed": true,
+      "result": {
+        "status": "fail",
+        "errors": [
+          "nonfinite PCM"
+        ],
+        "warnings": []
+      }
+    },
+    {
+      "name": "nonfinite 24000 -inf",
+      "sr": 48000,
+      "passed": true,
+      "result": {
+        "status": "fail",
+        "errors": [
+          "nonfinite PCM"
+        ],
+        "warnings": []
+      }
+    },
+    {
+      "name": "nonfinite 47999 nan",
+      "sr": 48000,
+      "passed": true,
+      "result": {
+        "status": "fail",
+        "errors": [
+          "nonfinite PCM"
+        ],
+        "warnings": []
+      }
+    },
+    {
+      "name": "nonfinite 47999 inf",
+      "sr": 48000,
+      "passed": true,
+      "result": {
+        "status": "fail",
+        "errors": [
+          "nonfinite PCM"
+        ],
+        "warnings": []
+      }
+    },
+    {
+      "name": "nonfinite 47999 -inf",
+      "sr": 48000,
+      "passed": true,
+      "result": {
+        "status": "fail",
+        "errors": [
+          "nonfinite PCM"
+        ],
+        "warnings": []
+      }
+    },
+    {
+      "name": "invalid input",
+      "sr": 48000,
+      "passed": true
+    },
+    {
+      "name": "invalid input",
+      "sr": 48000,
+      "passed": true
+    },
+    {
+      "name": "invalid input",
+      "sr": 48000,
+      "passed": true
+    },
+    {
+      "name": "invalid input",
+      "sr": 48000,
+      "passed": true
+    }
+  ],
+  "limitations": "Synthetic fixtures only; no real-world sensitivity or specificity estimates; no true peak measurement; no musical classification."
+}
