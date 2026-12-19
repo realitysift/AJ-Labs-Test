@@ -60,8 +60,23 @@ const beforeLock=JSON.stringify(E.snapshot(sealed));
 assert(!E.legalMove(sealed.board,left,right));assert(!E.play(sealed,left,right).valid);
 assert.equal(JSON.stringify(E.snapshot(sealed)),beforeLock);
 assert(E.bonk(sealed,left).valid);assert.equal(sealed.blockers[left],0);stable(sealed);
+const starts=new Set();let freebies=0;
+for(let l=61;l<=181;l+=20){
+  const s=E.create(l);
+  const coords=s.board.flatMap((t,i)=>t.s?[i]:[]);
+  starts.add(coords.join(','));
+  const pairs=E.moves(s.board).filter(([a,b])=>s.board[a].s&&s.board[b].s);
+  assert(E.hint(s).length);
+  if(pairs.length){
+    freebies++;assert.deepEqual(E.hint(s),pairs);assert.equal(pairs.length,1);
+    const [a,b]=pairs[0];
+    const hit=E.play(s,a,b).frames.find(f=>f.type==='clear').affected;
+    assert(coords.every(i=>i===a||i===b||!hit.includes(i)),'reserve in opening crossfire');
+  }
+}
+assert.equal(starts.size,7);assert.equal(freebies,3);
 const duet=E.create(61);assert.equal(duet.cfg.mode,'duet');
-assert(E.play(duet,49,50).valid);assert.equal(duet.progress,1);assert(!duet.ended);
+assert(E.play(duet,...E.hint(duet)[0]).valid);assert.equal(duet.progress,1);assert(!duet.ended);
 duet.board[0].s='bomb';duet.board[1].s='row';assert(E.play(duet,0,1).won);assert.equal(duet.progress,2);
 assert(!E.play(duet,0,1).valid&&!E.bonk(duet,0).valid&&!E.wiggle(duet).valid);
 const craft=E.create(42);assert.equal(craft.cfg.required,2);craft.progress=craft.cfg.target;
@@ -73,4 +88,4 @@ const delayedFrames=[];E.resolve(delayed,delayedFrames,[],[0]);
 assert(delayedFrames.some(f=>f.type==='clear'&&f.chain>1&&f.board.some(t=>t?.s==='row')));
 assert.equal(delayed.made,0);
 assert.throws(()=>E.levelConfig(0));assert.throws(()=>E.levelConfig(201));
-console.log(JSON.stringify({openingEdgesChecked:22400,openingBoards:legal,uniqueBoards:seen.size,reproducible:200,invalidRollback:invalid,simulatedTurns:turns,boardsStableAfterEveryMove:true,greedyWins:wins,modeStats,cascades,maxCascade,specialTests:['row+column','rainbow+color','double rainbow','bomb via bonk','one-use shuffle','forced deadlock recovery','four -> row','five -> rainbow','cross -> bomb','disco bonk dominant colour','cascade rainbow ignores stale target','symmetric compound plan','line crossfire','double bomb union','bomb + line wide sweep','rainbow + line laser','rainbow + bomb burst','edge-clipped compound','D2b secondary rainbow','80 bounded disco effects','sealed rollback and bonk','duet objective and terminal guards','craft excludes cascades']},null,2));
+console.log(JSON.stringify({duetLayouts:starts.size,openingDuetPairs:freebies,openingEdgesChecked:22400,openingBoards:legal,uniqueBoards:seen.size,reproducible:200,invalidRollback:invalid,simulatedTurns:turns,boardsStableAfterEveryMove:true,greedyWins:wins,modeStats,cascades,maxCascade,specialTests:['row+column','rainbow+color','double rainbow','bomb via bonk','one-use shuffle','forced deadlock recovery','four -> row','five -> rainbow','cross -> bomb','disco bonk dominant colour','cascade rainbow ignores stale target','symmetric compound plan','line crossfire','double bomb union','bomb + line wide sweep','rainbow + line laser','rainbow + bomb burst','edge-clipped compound','D2b secondary rainbow','80 bounded disco effects','sealed rollback and bonk','duet objective and terminal guards','craft excludes cascades']},null,2));

@@ -51,6 +51,8 @@ function sweep(policy){
   }
   return {total,worlds,modes,noWins};
 }
+module.exports={greedy};
+if(require.main===module){
 const effects={};
 for(const other of ['row','bomb']){
   let sum=0;
@@ -63,3 +65,4 @@ for(const other of ['row','bomb']){
   effects[other]=sum/80;
 }
 console.log(JSON.stringify({offset:Number(process.env.OFFSET||0),attempts,effects,random:sweep('random'),greedy:sweep('greedy')},null,2));
+}
