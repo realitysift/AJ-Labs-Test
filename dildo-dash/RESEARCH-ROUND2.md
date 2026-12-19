@@ -1,0 +1,13 @@
+# Round 2 — art readability, accessible input and compound tile effects (2026-12-19)
+## Evidence-led research
+1. W3C Understanding Use of Color, WCAG 2.2: https://www.w3.org/WAI/WCAG22/Understanding/use-of-color — use shape/text in addition to colour for visual differentiation. Applied to each tile silhouette and its persistent symbol, including coloured specials and collection-goal symbols.
+2. W3C What's New in WCAG 2.2: https://www.w3.org/WAI/standards-guidelines/wcag/new-in-22/ — target-size minimum and single-pointer alternatives to dragging. Retain tap-then-tap and keyboard activation alongside swipe; keep touch targets as large as fit permits. An eight-column puzzle on a 320px viewport cannot attain 44px per cell without a changed layout; verify 24px minimum next browser QA. No claim of WCAG certification.
+3. Game Accessibility Guidelines, basic recommendations: https://gameaccessibilityguidelines.com/basic/ — contrast, readable text, understandable controls and non-exclusive colour cues. Applied to separate high-contrast markers and effects, preserving reduced-motion setting.
+4. Independent in-house source: Claude Round 1 comment https://github.com/realitysift/AJ-Labs-Test/issues/12#issuecomment-7872206584 — verified actual Chromium test, discovered bonk colour -1, stale target cascade and additive-only specials; proposed test-harness correction. Guide the engine changes and independent verification.
+
+## Design choices, not external facts
+- Original vector-like CSS novelty toy product silhouettes: elongated shafts with soft cap, flared suction base, curved/asymmetric and ribbed variants; contrasting bottom-right shape marks. Avoid explicit anatomy, photographs or copied game assets.
+- Match modifiers have distinct visual shapes (rotated line style, upright tower, wider bomb, iridescent disco), and retain their colour marker in addition to modifier symbol.
+- Special pair behavior: two lines sweep rows/columns through both swapped positions; two bombs spread across the union of clipped radius-2 regions; bomb + line sweeps three nearby rows or columns; rainbow + stripe creates checkerboard-direction sweeps for the selected colour; rainbow + bomb bursts around that colour. No copied proprietary levels/algorithms.
+- Rainbow without chosen target intentionally picks the most frequent valid colour, tie resolved by smallest colour ID. A deliberate selected colour is used for initial special activation only, not subsequent cascade rounds. No random colour selection from first cell.
+- Actual independent visual check still needed; text/CSS inspection alone cannot establish that the revised art is recognizable at phone scale.
