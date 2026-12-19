@@ -55,13 +55,21 @@ for(const l of [42,43,44]){
   assert.deepEqual(await page.evaluate(()=>[$('bar').style.width,$('craftBar').style.width]),['100%','50%']);
 }
 await page.evaluate(()=>begin(61));
+assert(await page.locator('#duetGuide').isVisible());
+assert.equal(await page.evaluate(()=>st.turn),0);
+await page.locator('#duetStart').tap();
+assert.equal(await page.locator('.cell.hint').count(),2);
+assert.equal(await page.evaluate(()=>st.turn),0);
+await page.locator('#duetHelp').tap();assert(await page.locator('#duetGuide').isVisible());
+await page.keyboard.press('Escape');
+assert(!await page.locator('#leave').isVisible());assert(!await page.locator('#duetGuide').isVisible());
 const untouched=await state();
 await page.locator('#mapBtn').tap();assert(await page.locator('#leave').isVisible());
 await page.locator('#stay').tap();assert.deepEqual(await state(),untouched);
 await page.keyboard.press('Escape');assert(await page.locator('#leave').isVisible());
 await page.locator('#quit').tap();assert.equal(await page.evaluate(()=>view),'map');
 assert.equal(await page.evaluate(()=>save.attempts[61]||0),0);
-await page.evaluate(()=>begin(61));assert.equal(await page.locator('#goal').innerText(),'2 pairs');
+await page.evaluate(()=>begin(61));assert(!await page.locator('#duetGuide').isVisible());assert.equal(await page.locator('#goal').innerText(),'2 pairs');
 assert.deepEqual(await state(),untouched);
 await page.locator('#hint').tap();
 const duet=await page.evaluate(()=>hints.every(i=>st.board[i].s)?hints:[]);
@@ -72,10 +80,56 @@ assert(await page.evaluate(()=>[...document.querySelectorAll('.cell')].every((ce
   const t=st.board[i],icon=({row:'rocket',col:'rocket',bomb:'bomb',rainbow:'disco'})[t.s]||'shape'+t.c;
   return cell.querySelector('use').getAttribute('href')==='#'+icon&&cell.querySelector('use').getAttribute('fill')==='url(#gel'+(t.c<0?6:t.c)+')';
 })));
+assert.equal(await page.locator('.reserve').count(),2);
+assert.equal(await page.locator('#goal').innerText(),'1 pair');
+for(const i of await page.evaluate(()=>hints.slice()))await page.locator('.cell').nth(i).tap();
+await page.waitForFunction(()=>!locked);
+assert(await page.evaluate(()=>hints.length===2&&hints.every(i=>st.board[i].s)));
+for(const i of await page.evaluate(()=>hints.slice()))await page.locator('.cell').nth(i).tap();
+await page.waitForFunction(()=>!locked);
+assert.equal(await page.evaluate(()=>st.progress),2);
 await page.emulateMedia({reducedMotion:'no-preference'});
 await page.evaluate(()=>{begin(1);doSwap(...E.moves(st.board)[0])});
 await page.locator('#mapBtn').tap();await page.locator('#quit').tap();
 await page.evaluate(()=>begin(1));const restarted=await state();
 await page.waitForTimeout(650);assert.deepEqual(await state(),restarted);
 assert.equal(await page.evaluate(()=>save.attempts[1]),1);
-assert.equal(errors.length,0);await browser.close();console.log(JSON.stringify({cancelAndKeyboard:true,leaveAndReplay:true,svgState:true,viewportsChecked:6,duet:true,craft:true,touchViewport:'393x873',tapValid:true,tapInvalidRollback:true,swipeValid:true,hint:true,bonk:true,shuffle:true,levelWinUnlockAndReload:true,landscape:'873x393 board and boosters fit; 1280x720 boosters fit',pageErrors:errors},null,2))})().catch(e=>{console.error(e);process.exit(1)});
+// Interrupt an actual multi-clear winning animation. Only the near-win starting progress is injected.
+const fast=await page.evaluate(()=>{
+  save.unlocked=5;persist();begin(5);st.progress=st.cfg.target-1;
+  const m=E.moves(st.board).find(m=>{const test=E.create(5);test.progress=st.progress;
+    const r=E.play(test,...m);return r.won&&r.chain>1});
+  if(!m)throw Error('missing cascade fixture');
+  doSwap(...m);const disk=JSON.parse(localStorage.getItem('dildoDash.v1'));
+  return [locked,st.ended,disk.unlocked,disk.attempts[5],disk.stars[5],disk.best[5]===st.score];
+});
+assert.deepEqual(fast,[true,true,6,1,3,true]);
+await page.reload();assert.deepEqual(await page.evaluate(()=>[save.unlocked,save.attempts[5],save.stars[5],save.duetSeen]),[6,1,3,true]);
+await page.evaluate(()=>{Storage.prototype.setItem=()=>{throw new DOMException('full','QuotaExceededError')};persist()});
+assert(await page.locator('#saveWarning').isVisible());
+await page.evaluate(()=>localStorage.removeItem('dildoDash.v1'));await page.reload();
+let campaign;
+if(process.env.CAMPAIGN==='1'){
+  // Fast forward only the presentation. All wins, losses and refills are real.
+  campaign=await page.evaluate(()=>{
+    let turns=0,losses=0,worst=0;
+    for(let l=1;l<=200;l++){
+      if(save.unlocked!==l)throw Error('unlock '+l);
+      for(let retry=0;retry<100;retry++){
+        st=E.create(l,save.attempts[l]||0);st.attempt=retry;
+        let result;
+        while(!st.ended){result=E.play(st,...E.hint(st)[0]);turns++}
+        recordResult(result);recordResult(result);
+        if(save.attempts[l]!==retry+1)throw Error('attempt '+l);
+        if(result.won){worst=Math.max(worst,retry);break}
+        losses++;
+      }
+      if(!save.stars[l])throw Error('no victory '+l);
+    }
+    return {turns,losses,worst};
+  });
+  await page.reload();
+  assert.deepEqual(await page.evaluate(()=>[save.unlocked,Object.keys(save.stars).length,Object.keys(save.best).length,world]),[200,200,200,9]);
+  assert.equal(await page.locator('.level:disabled').count(),0);
+}
+assert.equal(errors.length,0);await browser.close();console.log(JSON.stringify({campaign,duetGuide:true,midCascadeReload:true,quotaWarning:true,cancelAndKeyboard:true,leaveAndReplay:true,svgState:true,viewportsChecked:6,duet:true,craft:true,touchViewport:'393x873',tapValid:true,tapInvalidRollback:true,swipeValid:true,hint:true,bonk:true,shuffle:true,levelWinUnlockAndReload:true,landscape:'873x393 board and boosters fit; 1280x720 boosters fit',pageErrors:errors},null,2))})().catch(e=>{console.error(e);process.exit(1)});

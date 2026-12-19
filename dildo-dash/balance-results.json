@@ -8,8 +8,8 @@
   "random": {
     "total": {
       "games": 1000,
-      "wins": 216,
-      "turns": 21005
+      "wins": 214,
+      "turns": 21158
     },
     "worlds": [
       {
@@ -40,12 +40,12 @@
       {
         "games": 100,
         "wins": 7,
-        "turns": 2180
+        "turns": 2273
       },
       {
         "games": 100,
-        "wins": 9,
-        "turns": 2187
+        "wins": 7,
+        "turns": 2147
       },
       {
         "games": 100,
@@ -55,39 +55,39 @@
       {
         "games": 100,
         "wins": 0,
-        "turns": 2130
+        "turns": 2185
       },
       {
         "games": 100,
         "wins": 1,
-        "turns": 2028
+        "turns": 2073
       }
     ],
     "modes": {
       "score": {
         "games": 255,
-        "wins": 62,
-        "turns": 5248
+        "wins": 61,
+        "turns": 5290
       },
       "collect": {
         "games": 255,
         "wins": 61,
-        "turns": 5420
+        "turns": 5465
       },
       "unwrap": {
         "games": 255,
         "wins": 52,
-        "turns": 5339
+        "turns": 5384
       },
       "combo": {
         "games": 200,
-        "wins": 35,
-        "turns": 4254
+        "wins": 34,
+        "turns": 4261
       },
       "duet": {
         "games": 35,
         "wins": 6,
-        "turns": 744
+        "turns": 758
       }
     },
     "noWins": [
@@ -128,6 +128,7 @@
       119,
       120,
       124,
+      125,
       126,
       127,
       128,
@@ -136,6 +137,7 @@
       134,
       135,
       137,
+      138,
       139,
       140,
       141,
@@ -198,8 +200,8 @@
   "greedy": {
     "total": {
       "games": 1000,
-      "wins": 648,
-      "turns": 16492
+      "wins": 656,
+      "turns": 16582
     },
     "worlds": [
       {
@@ -229,13 +231,13 @@
       },
       {
         "games": 100,
-        "wins": 58,
-        "turns": 1653
+        "wins": 63,
+        "turns": 1695
       },
       {
         "games": 100,
-        "wins": 58,
-        "turns": 1847
+        "wins": 56,
+        "turns": 1826
       },
       {
         "games": 100,
@@ -244,46 +246,45 @@
       },
       {
         "games": 100,
-        "wins": 38,
-        "turns": 1925
+        "wins": 41,
+        "turns": 1960
       },
       {
         "games": 100,
-        "wins": 33,
-        "turns": 1832
+        "wins": 35,
+        "turns": 1866
       }
     ],
     "modes": {
       "score": {
         "games": 255,
-        "wins": 162,
-        "turns": 4362
+        "wins": 164,
+        "turns": 4385
       },
       "collect": {
         "games": 255,
-        "wins": 165,
-        "turns": 4472
+        "wins": 170,
+        "turns": 4500
       },
       "unwrap": {
         "games": 255,
         "wins": 167,
-        "turns": 4090
+        "turns": 4119
       },
       "combo": {
         "games": 200,
         "wins": 136,
-        "turns": 3023
+        "turns": 3025
       },
       "duet": {
         "games": 35,
-        "wins": 18,
-        "turns": 545
+        "wins": 19,
+        "turns": 553
       }
     },
     "noWins": [
       153,
       178,
-      182,
       183,
       191,
       198

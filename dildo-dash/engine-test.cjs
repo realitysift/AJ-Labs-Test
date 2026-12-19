@@ -87,5 +87,28 @@ const delayed=fixture();for(const i of [24,25,26,27])delayed.board[i]=E.tile(4);
 const delayedFrames=[];E.resolve(delayed,delayedFrames,[],[0]);
 assert(delayedFrames.some(f=>f.type==='clear'&&f.chain>1&&f.board.some(t=>t?.s==='row')));
 assert.equal(delayed.made,0);
+// The public forecast must match the first clear and the visible survivors exactly.
+let forecasts=0,unpaired=0;
+for(let l=1;l<=200;l++){
+  const s=E.create(l),tip=E.advice(s);
+  assert.deepEqual(E.hint(s),[tip.move]);assert(E.legalMove(s.board,...tip.move));
+  if(s.cfg.mode==='duet'&&tip.reason!=='pair'){assert.equal(tip.reason,'setup');unpaired++}
+  const real=E.preview(s,tip.move),result=E.play(s,...tip.move);
+  const clear=result.frames.find(f=>f.type==='clear'),fall=result.frames.find(f=>f.type==='fall');
+  for(const key of ['score','progress','made','blockers'])assert.deepEqual(real[key],clear[key]);
+  real.board.forEach((v,i)=>{if(v)assert.deepEqual(v,fall.board[i])});
+  forecasts++;
+}
+assert.equal(unpaired,4);
+for(const l of [42,43,44]){
+  let tested=0;
+  for(let n=0;n<40;n++){
+    const s=E.create(l,n);s.progress=s.cfg.target;
+    if(E.moves(s.board).some(m=>E.preview(s,m).made>0)){
+      assert(E.preview(s,E.hint(s)[0]).made>0);tested++;
+    }
+  }
+  assert(tested>0);
+}
 assert.throws(()=>E.levelConfig(0));assert.throws(()=>E.levelConfig(201));
-console.log(JSON.stringify({duetLayouts:starts.size,openingDuetPairs:freebies,openingEdgesChecked:22400,openingBoards:legal,uniqueBoards:seen.size,reproducible:200,invalidRollback:invalid,simulatedTurns:turns,boardsStableAfterEveryMove:true,greedyWins:wins,modeStats,cascades,maxCascade,specialTests:['row+column','rainbow+color','double rainbow','bomb via bonk','one-use shuffle','forced deadlock recovery','four -> row','five -> rainbow','cross -> bomb','disco bonk dominant colour','cascade rainbow ignores stale target','symmetric compound plan','line crossfire','double bomb union','bomb + line wide sweep','rainbow + line laser','rainbow + bomb burst','edge-clipped compound','D2b secondary rainbow','80 bounded disco effects','sealed rollback and bonk','duet objective and terminal guards','craft excludes cascades']},null,2));
+console.log(JSON.stringify({firstClearForecasts:forecasts,duetSetupOpenings:unpaired,duetLayouts:starts.size,openingDuetPairs:freebies,openingEdgesChecked:22400,openingBoards:legal,uniqueBoards:seen.size,reproducible:200,invalidRollback:invalid,simulatedTurns:turns,boardsStableAfterEveryMove:true,greedyWins:wins,modeStats,cascades,maxCascade,specialTests:['row+column','rainbow+color','double rainbow','bomb via bonk','one-use shuffle','forced deadlock recovery','four -> row','five -> rainbow','cross -> bomb','disco bonk dominant colour','cascade rainbow ignores stale target','symmetric compound plan','line crossfire','double bomb union','bomb + line wide sweep','rainbow + line laser','rainbow + bomb burst','edge-clipped compound','D2b secondary rainbow','80 bounded disco effects','sealed rollback and bonk','duet objective and terminal guards','craft excludes cascades']},null,2));
