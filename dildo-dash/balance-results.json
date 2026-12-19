@@ -8,8 +8,8 @@
   "random": {
     "total": {
       "games": 1000,
-      "wins": 214,
-      "turns": 21158
+      "wins": 215,
+      "turns": 21236
     },
     "worlds": [
       {
@@ -29,8 +29,8 @@
       },
       {
         "games": 100,
-        "wins": 22,
-        "turns": 2166
+        "wins": 23,
+        "turns": 2244
       },
       {
         "games": 100,
@@ -67,27 +67,27 @@
       "score": {
         "games": 255,
         "wins": 61,
-        "turns": 5290
+        "turns": 5310
       },
       "collect": {
         "games": 255,
-        "wins": 61,
-        "turns": 5465
+        "wins": 62,
+        "turns": 5483
       },
       "unwrap": {
         "games": 255,
         "wins": 52,
-        "turns": 5384
+        "turns": 5407
       },
       "combo": {
         "games": 200,
         "wins": 34,
-        "turns": 4261
+        "turns": 4276
       },
       "duet": {
         "games": 35,
         "wins": 6,
-        "turns": 758
+        "turns": 760
       }
     },
     "noWins": [
@@ -200,8 +200,8 @@
   "greedy": {
     "total": {
       "games": 1000,
-      "wins": 656,
-      "turns": 16582
+      "wins": 659,
+      "turns": 16609
     },
     "worlds": [
       {
@@ -221,8 +221,8 @@
       },
       {
         "games": 100,
-        "wins": 73,
-        "turns": 1697
+        "wins": 76,
+        "turns": 1724
       },
       {
         "games": 100,
@@ -259,27 +259,27 @@
       "score": {
         "games": 255,
         "wins": 164,
-        "turns": 4385
+        "turns": 4391
       },
       "collect": {
         "games": 255,
-        "wins": 170,
-        "turns": 4500
+        "wins": 172,
+        "turns": 4509
       },
       "unwrap": {
         "games": 255,
-        "wins": 167,
-        "turns": 4119
+        "wins": 168,
+        "turns": 4126
       },
       "combo": {
         "games": 200,
         "wins": 136,
-        "turns": 3025
+        "turns": 3028
       },
       "duet": {
         "games": 35,
         "wins": 19,
-        "turns": 553
+        "turns": 555
       }
     },
     "noWins": [

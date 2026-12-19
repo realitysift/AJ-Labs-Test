@@ -110,5 +110,14 @@ for(const l of [42,43,44]){
   }
   assert(tested>0);
 }
+// Same Craft board, two time budgets. Advice must leave the live state and refill stream alone.
+{
+  const s=E.create(43,1),twin=E.create(43,1);
+  const a=E.hint(s)[0],p=E.preview(s,a);
+  assert.equal(p.made,0);assert(p.progress>0);
+  s.movesLeft=2;const b=E.hint(s)[0];assert(E.preview(s,b).made>0);
+  s.movesLeft=twin.movesLeft;assert.deepEqual(E.snapshot(s),E.snapshot(twin));
+  E.play(s,...a);E.play(twin,...a);assert.deepEqual(E.snapshot(s),E.snapshot(twin));
+}
 assert.throws(()=>E.levelConfig(0));assert.throws(()=>E.levelConfig(201));
-console.log(JSON.stringify({firstClearForecasts:forecasts,duetSetupOpenings:unpaired,duetLayouts:starts.size,openingDuetPairs:freebies,openingEdgesChecked:22400,openingBoards:legal,uniqueBoards:seen.size,reproducible:200,invalidRollback:invalid,simulatedTurns:turns,boardsStableAfterEveryMove:true,greedyWins:wins,modeStats,cascades,maxCascade,specialTests:['row+column','rainbow+color','double rainbow','bomb via bonk','one-use shuffle','forced deadlock recovery','four -> row','five -> rainbow','cross -> bomb','disco bonk dominant colour','cascade rainbow ignores stale target','symmetric compound plan','line crossfire','double bomb union','bomb + line wide sweep','rainbow + line laser','rainbow + bomb burst','edge-clipped compound','D2b secondary rainbow','80 bounded disco effects','sealed rollback and bonk','duet objective and terminal guards','craft excludes cascades']},null,2));
+console.log(JSON.stringify({craftUrgency:true,firstClearForecasts:forecasts,duetSetupOpenings:unpaired,duetLayouts:starts.size,openingDuetPairs:freebies,openingEdgesChecked:22400,openingBoards:legal,uniqueBoards:seen.size,reproducible:200,invalidRollback:invalid,simulatedTurns:turns,boardsStableAfterEveryMove:true,greedyWins:wins,modeStats,cascades,maxCascade,specialTests:['row+column','rainbow+color','double rainbow','bomb via bonk','one-use shuffle','forced deadlock recovery','four -> row','five -> rainbow','cross -> bomb','disco bonk dominant colour','cascade rainbow ignores stale target','symmetric compound plan','line crossfire','double bomb union','bomb + line wide sweep','rainbow + line laser','rainbow + bomb burst','edge-clipped compound','D2b secondary rainbow','80 bounded disco effects','sealed rollback and bonk','duet objective and terminal guards','craft excludes cascades']},null,2));

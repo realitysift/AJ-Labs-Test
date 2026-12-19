@@ -1,6 +1,6 @@
 const {chromium}=require('playwright'); const assert=require('node:assert/strict');const path=require('node:path');
 (async()=>{let browser=await chromium.launch({executablePath:process.env.CHROMIUM||undefined,headless:true,args:['--no-sandbox']});
-const page=await browser.newPage({viewport:{width:393,height:873},isMobile:true,hasTouch:true,deviceScaleFactor:2,reducedMotion:'reduce'});let errors=[];page.on('pageerror',e=>errors.push(String(e)));await page.goto('file://'+path.join(__dirname,'Dildo-Dash.html'));
+const page=await browser.newPage({viewport:{width:393,height:873},isMobile:true,hasTouch:true,deviceScaleFactor:2,reducedMotion:process.env.PACED==='1'?'no-preference':'reduce'});let errors=[];page.on('pageerror',e=>errors.push(String(e)));await page.goto('file://'+path.join(__dirname,'Dildo-Dash.html'));
 assert.equal(await page.locator('.level').count(),20);assert.equal(await page.locator('.level:disabled').count(),19);
 await page.locator('#sound').tap();await page.locator('#continue').tap();assert.equal(await page.locator('.cell').count(),64);
 const rect=await page.locator('#board').boundingBox();assert(rect.x>=0&&rect.x+rect.width<=393&&rect.y+rect.height<=873);
@@ -58,6 +58,13 @@ await page.evaluate(()=>begin(61));
 assert(await page.locator('#duetGuide').isVisible());
 assert.equal(await page.evaluate(()=>st.turn),0);
 await page.locator('#duetStart').tap();
+assert.match(await page.locator('#message').innerText(),/gold-framed/);
+for(const [width,height] of [[320,568],[667,375],[873,393],[393,873]]){
+  await page.setViewportSize({width,height});
+  const help=await page.locator('#duetHelp').boundingBox(),foot=await page.locator('.foot').boundingBox();
+  assert(help.height>=44&&help.width>=44&&help.x>=0&&help.x+help.width<=width);
+  assert(foot.y+foot.height<=height,'Duet boosters fit '+width);
+}
 assert.equal(await page.locator('.cell.hint').count(),2);
 assert.equal(await page.evaluate(()=>st.turn),0);
 await page.locator('#duetHelp').tap();assert(await page.locator('#duetGuide').isVisible());
@@ -81,6 +88,7 @@ assert(await page.evaluate(()=>[...document.querySelectorAll('.cell')].every((ce
   return cell.querySelector('use').getAttribute('href')==='#'+icon&&cell.querySelector('use').getAttribute('fill')==='url(#gel'+(t.c<0?6:t.c)+')';
 })));
 assert.equal(await page.locator('.reserve').count(),2);
+assert.match(await page.locator('#message').innerText(),/below.*dashed pair above/);
 assert.equal(await page.locator('#goal').innerText(),'1 pair');
 for(const i of await page.evaluate(()=>hints.slice()))await page.locator('.cell').nth(i).tap();
 await page.waitForFunction(()=>!locked);
@@ -132,4 +140,4 @@ if(process.env.CAMPAIGN==='1'){
   assert.deepEqual(await page.evaluate(()=>[save.unlocked,Object.keys(save.stars).length,Object.keys(save.best).length,world]),[200,200,200,9]);
   assert.equal(await page.locator('.level:disabled').count(),0);
 }
-assert.equal(errors.length,0);await browser.close();console.log(JSON.stringify({campaign,duetGuide:true,midCascadeReload:true,quotaWarning:true,cancelAndKeyboard:true,leaveAndReplay:true,svgState:true,viewportsChecked:6,duet:true,craft:true,touchViewport:'393x873',tapValid:true,tapInvalidRollback:true,swipeValid:true,hint:true,bonk:true,shuffle:true,levelWinUnlockAndReload:true,landscape:'873x393 board and boosters fit; 1280x720 boosters fit',pageErrors:errors},null,2))})().catch(e=>{console.error(e);process.exit(1)});
+assert.equal(errors.length,0);await browser.close();console.log(JSON.stringify({campaign,duetHelp44:true,duetGuide:true,midCascadeReload:true,quotaWarning:true,cancelAndKeyboard:true,leaveAndReplay:true,svgState:true,viewportsChecked:6,duet:true,craft:true,touchViewport:'393x873',tapValid:true,tapInvalidRollback:true,swipeValid:true,hint:true,bonk:true,shuffle:true,levelWinUnlockAndReload:true,landscape:'873x393 board and boosters fit; 1280x720 boosters fit',pageErrors:errors},null,2))})().catch(e=>{console.error(e);process.exit(1)});

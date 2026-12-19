@@ -1,4 +1,5 @@
 {
+  "craftUrgency": true,
   "firstClearForecasts": 200,
   "duetSetupOpenings": 4,
   "duetLayouts": 7,
@@ -8,7 +9,7 @@
   "uniqueBoards": 200,
   "reproducible": 200,
   "invalidRollback": 200,
-  "simulatedTurns": 3482,
+  "simulatedTurns": 3487,
   "boardsStableAfterEveryMove": true,
   "greedyWins": 124,
   "modeStats": {

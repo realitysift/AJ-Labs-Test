@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#211339"><title>Dildo Dash</title>
 <style>
-*{box-sizing:border-box} :root{font-family:system-ui,-apple-system,sans-serif;color:#fff4e7;background:#1a102a;color-scheme:dark;--pink:#ff78bb;--gold:#ffda8b} body{margin:0;min-height:100dvh;background:radial-gradient(ellipse at 75% 0%,#6d305f 0%,#321c47 35%,#1a102a 78%)} button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;border:none} button:focus-visible{outline:3px solid white;outline-offset:3px} button:disabled{opacity:.42;cursor:default} .app{max-width:560px;margin:auto;padding:12px 14px max(16px,env(safe-area-inset-bottom))} header{display:flex;align-items:center;justify-content:space-between;margin:0 2px 12px}.brand{font-weight:1000;font-size:27px;letter-spacing:-1.6px;line-height:1;color:#ffde9a;text-shadow:0 3px #8f4365}.brand em{font-style:normal;color:#ff87bb}.age{font-size:10px;color:#dab8df;line-height:1.4;letter-spacing:.06em}.small{background:#ffffff14;border:1px solid #ffffff25;border-radius:12px;padding:10px 12px;font-weight:800}.hero{padding:22px;border:1px solid #ffffff28;border-radius:25px;background:linear-gradient(135deg,#a84f87,#522868 56%,#302048);box-shadow:0 15px 35px #0e071c80}.hero h1{font-size:34px;line-height:1.03;margin:7px 0 12px;letter-spacing:-1.5px}.hero p{margin:0 0 16px;color:#ffdbeb;font-size:15px}.primary{background:linear-gradient(#ffda98,#ff9e7f);color:#542344;border-radius:15px;padding:14px 18px;font-weight:950;box-shadow:0 4px #a84b6d;min-height:48px}.secondary{background:#ffffff13;padding:12px;border:1px solid #ffffff23;border-radius:13px;font-weight:800}.section{display:flex;justify-content:space-between;align-items:center;margin:20px 2px 9px}.section h2{margin:0;font-size:19px}.muted{color:#d8badd;font-size:12px}.worldnav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:12px 0}.worldnav b{font-size:16px;text-align:center}.levels{display:grid;grid-template-columns:repeat(5,1fr);gap:9px}.level{aspect-ratio:1;border:1px solid #71466f;border-radius:16px;background:#3c294d;display:flex;flex-direction:column;justify-content:center;align-items:center;font-size:21px;font-weight:950;box-shadow:0 3px #21152e}.level.unlocked{background:linear-gradient(145deg,#594078,#3f2a5d);border-color:#b884ad}.level.current{background:linear-gradient(#ffe49d,#ffac81);color:#572a50;border-color:#ffe8b1}.stars{font-size:11px;color:#ffc974;letter-spacing:-.4px}.level.current .stars{color:#9e4b76}.game{display:none}.hud{display:grid;grid-template-columns:1fr 1.4fr 1fr;gap:7px;margin-bottom:8px}.stat{background:#ffffff12;border:1px solid #ffffff21;border-radius:14px;padding:8px 7px;text-align:center;min-width:0}.stat label{display:block;color:#e3c2e6;font-size:10px;letter-spacing:1px;font-weight:800;text-transform:uppercase}.stat strong{font-size:25px;line-height:1.2;display:block;color:#ffe0a2}.stat.goal strong{font-size:16px;margin-top:3px}.scorebar{height:8px;border-radius:8px;background:#100b22;overflow:hidden;border:1px solid #ffffff25}.scorebar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff80bd,#ffdd8f);transition:width .25s}.message{text-align:center;height:34px;display:grid;place-items:center;font-weight:850;font-size:14px;color:#ffdd91;overflow:hidden}.board{display:grid;grid-template-columns:repeat(8,1fr);gap:3px;background:#120d24;border:4px solid #7d528c;border-radius:18px;padding:5px;touch-action:none;user-select:none;box-shadow:0 10px 28px #0904128c;aspect-ratio:1;width:100%}.cell{position:relative;min-width:0;min-height:0;display:grid;place-items:center;border-radius:8px;background:#30213f;border:1px solid #ffffff0f;overflow:hidden;touch-action:none;padding:0;transition:background .12s,transform .12s}.cell:nth-child(odd){background:#37274a}.cell.block{background:repeating-linear-gradient(45deg,#966db2,#966db2 5px,#62417c 5px,#62417c 10px);border:1px solid #b98fd0}.cell.selected{outline:2px solid #ffe4a8;z-index:2;background:#725480;transform:scale(1.04)}.cell.hint{animation:hint .7s ease-in-out infinite alternate}.cell.pop{animation:pop .18s ease-out}.cell.invalid{animation:shake .22s ease-out}.cell{container-type:inline-size}
+*{box-sizing:border-box} :root{font-family:system-ui,-apple-system,sans-serif;color:#fff4e7;background:#1a102a;color-scheme:dark;--pink:#ff78bb;--gold:#ffda8b} body{margin:0;min-height:100dvh;background:radial-gradient(ellipse at 75% 0%,#6d305f 0%,#321c47 35%,#1a102a 78%)} button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;border:none} button:focus-visible{outline:3px solid white;outline-offset:3px} button:disabled{opacity:.42;cursor:default} .app{max-width:560px;margin:auto;padding:12px 14px max(16px,env(safe-area-inset-bottom))} header{display:flex;align-items:center;justify-content:space-between;margin:0 2px 12px}.brand{font-weight:1000;font-size:27px;letter-spacing:-1.6px;line-height:1;color:#ffde9a;text-shadow:0 3px #8f4365}.brand em{font-style:normal;color:#ff87bb}.age{font-size:10px;color:#dab8df;line-height:1.4;letter-spacing:.06em}.small{background:#ffffff14;border:1px solid #ffffff25;border-radius:12px;padding:10px 12px;font-weight:800}.hero{padding:22px;border:1px solid #ffffff28;border-radius:25px;background:linear-gradient(135deg,#a84f87,#522868 56%,#302048);box-shadow:0 15px 35px #0e071c80}.hero h1{font-size:34px;line-height:1.03;margin:7px 0 12px;letter-spacing:-1.5px}.hero p{margin:0 0 16px;color:#ffdbeb;font-size:15px}.primary{background:linear-gradient(#ffda98,#ff9e7f);color:#542344;border-radius:15px;padding:14px 18px;font-weight:950;box-shadow:0 4px #a84b6d;min-height:48px}.secondary{background:#ffffff13;padding:12px;border:1px solid #ffffff23;border-radius:13px;font-weight:800}.section{display:flex;justify-content:space-between;align-items:center;margin:20px 2px 9px}.section h2{margin:0;font-size:19px}.muted{color:#d8badd;font-size:12px}.worldnav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:12px 0}.worldnav b{font-size:16px;text-align:center}.levels{display:grid;grid-template-columns:repeat(5,1fr);gap:9px}.level{aspect-ratio:1;border:1px solid #71466f;border-radius:16px;background:#3c294d;display:flex;flex-direction:column;justify-content:center;align-items:center;font-size:21px;font-weight:950;box-shadow:0 3px #21152e}.level.unlocked{background:linear-gradient(145deg,#594078,#3f2a5d);border-color:#b884ad}.level.current{background:linear-gradient(#ffe49d,#ffac81);color:#572a50;border-color:#ffe8b1}.stars{font-size:11px;color:#ffc974;letter-spacing:-.4px}.level.current .stars{color:#9e4b76}.game{display:none}.hud{display:grid;grid-template-columns:1fr 1.4fr 1fr;gap:7px;margin-bottom:8px}.stat{background:#ffffff12;border:1px solid #ffffff21;border-radius:14px;padding:8px 7px;text-align:center;min-width:0}.stat label{display:block;color:#e3c2e6;font-size:10px;letter-spacing:1px;font-weight:800;text-transform:uppercase}.stat strong{font-size:25px;line-height:1.2;display:block;color:#ffe0a2}.stat.goal strong{font-size:16px;margin-top:3px}.scorebar{height:8px;border-radius:8px;background:#100b22;overflow:hidden;border:1px solid #ffffff25}.scorebar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff80bd,#ffdd8f);transition:width .25s}.message{text-align:center;height:34px;display:grid;place-items:center;font-weight:850;font-size:14px;color:#ffdd91;overflow:hidden}.board{display:grid;grid-template-columns:repeat(8,1fr);gap:3px;background:#120d24;border:4px solid #7d528c;border-radius:18px;padding:5px;touch-action:none;user-select:none;box-shadow:0 10px 28px #0904128c;aspect-ratio:1;width:100%}.cell{position:relative;min-width:0;min-height:0;display:grid;place-items:center;border-radius:8px;background:#30213f;border:1px solid #ffffff0f;overflow:hidden;touch-action:none;padding:0;transition:background .12s,transform .12s}.cell:nth-child(odd){background:#37274a}.cell.block{background:repeating-linear-gradient(45deg,#966db2,#966db2 5px,#62417c 5px,#62417c 10px);border:1px solid #b98fd0}.cell.selected{outline:2px solid #ffe4a8;z-index:2;background:#725480;transform:scale(1.04)}.cell.hint .toy svg{animation:hint .7s ease-in-out 4 alternate}.cell.pop{animation:pop .18s ease-out}.cell.invalid{animation:shake .22s ease-out}.cell{container-type:inline-size}
 .toy,.toy svg{width:100%;height:100%;display:block;position:absolute;inset:0;pointer-events:none}
 .toy.special{background:radial-gradient(circle,#ffe69f60,#fff0 72%);box-shadow:inset 0 0 0 1px #ffdf97;border-radius:7px}
 .tile-mark{position:absolute;bottom:2px;right:2px;color:white;font-size:clamp(8px,24cqw,13px);line-height:1;text-shadow:0 1px 2px #100920,0 0 3px #100920;white-space:nowrap;pointer-events:none}
 .tile-mark.special-mark{color:#ffebae}
-.blocktag{position:absolute;top:1px;left:2px;font-size:8px;color:#fff;text-shadow:0 1px #000}.foot{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;margin-top:13px}.boost{border-radius:14px;background:#ffffff12;border:1px solid #ffffff26;padding:7px 4px;font-size:12px;line-height:1.4;font-weight:850;min-height:49px}.boost span{display:block;font-size:20px;font-weight:900;color:#ffdf9a}.legend{margin-top:13px;color:#d4b8db;font-size:11px;line-height:1.5;text-align:center}.modal{position:fixed;inset:0;background:#100b20d9;display:none;align-items:center;justify-content:center;padding:18px;z-index:10;backdrop-filter:blur(5px)}.modal.open{display:flex}.dialog{width:min(100%,390px);background:linear-gradient(135deg,#694577,#352048);border:1px solid #bd87ac;border-radius:24px;padding:24px;text-align:center;box-shadow:0 20px 60px #000b}.dialog h2{font-size:29px;letter-spacing:-.7px;margin:6px 0 12px}.dialog p{line-height:1.5;color:#f8d7eb}.dialog .bigstars{color:#ffdc91;font-size:38px;letter-spacing:2px}.dialog button{width:100%;margin-top:9px}.goalIcon{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--goal);margin-right:3px}.worldlabel{display:inline-block;font-size:11px;letter-spacing:1.2px;text-transform:uppercase;font-weight:850;color:#ffdb9a}.tutorial{padding:10px 12px;border:1px solid #c693aa70;border-radius:11px;background:#74517d55;font-size:13px;line-height:1.4;margin-bottom:7px;color:#ffe6f4}.confetti{position:fixed;pointer-events:none;z-index:15;animation:confetti 1s ease-in forwards;width:8px;height:14px;border-radius:3px}.settings{display:flex;gap:6px}.hide{display:none!important}@keyframes hint{to{background:#9e6990;transform:scale(.88)}}@keyframes pop{0%{transform:scale(.7);opacity:.3}100%{transform:scale(1);opacity:1}}@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}@keyframes confetti{to{transform:translate(var(--dx),70vh) rotate(540deg);opacity:0}}@media(max-height:740px) and (max-width:599px){.app{padding-top:7px}.brand{font-size:22px}header{margin-bottom:7px}.message{height:27px}.stat{padding:5px}.stat strong{font-size:22px}.foot{margin-top:8px}.legend{margin-top:7px}.tutorial{font-size:11px;padding:6px 8px}}@media(min-width:650px) and (max-height:850px){.app{max-width:830px}.game{grid-template-columns:minmax(240px,1fr) min(calc(100dvh - 78px),48vw,480px);gap:12px;align-items:start}.game.active{display:grid!important}.board{grid-column:2;grid-row:1/8}.hud,.message,.foot,.legend,.tutorial,.scorebar{grid-column:1}.board{align-self:start}.map{max-width:620px;margin:auto}}
+.blocktag{position:absolute;top:1px;left:2px;font-size:8px;color:#fff;text-shadow:0 1px #000}.foot{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;margin-top:13px}.boost{border-radius:14px;background:#ffffff12;border:1px solid #ffffff26;padding:7px 4px;font-size:12px;line-height:1.4;font-weight:850;min-height:49px}.boost span{display:block;font-size:20px;font-weight:900;color:#ffdf9a}.legend{margin-top:13px;color:#d4b8db;font-size:11px;line-height:1.5;text-align:center}.modal{position:fixed;inset:0;background:#100b20d9;display:none;align-items:center;justify-content:center;padding:18px;z-index:10;backdrop-filter:blur(5px)}.modal.open{display:flex}.dialog{width:min(100%,390px);background:linear-gradient(135deg,#694577,#352048);border:1px solid #bd87ac;border-radius:24px;padding:24px;text-align:center;box-shadow:0 20px 60px #000b}.dialog h2{font-size:29px;letter-spacing:-.7px;margin:6px 0 12px}.dialog p{line-height:1.5;color:#f8d7eb}.dialog .bigstars{color:#ffdc91;font-size:38px;letter-spacing:2px}.dialog button{width:100%;margin-top:9px}.goalIcon{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--goal);margin-right:3px}.worldlabel{display:inline-block;font-size:11px;letter-spacing:1.2px;text-transform:uppercase;font-weight:850;color:#ffdb9a}.tutorial{padding:10px 12px;border:1px solid #c693aa70;border-radius:11px;background:#74517d55;font-size:13px;line-height:1.4;margin-bottom:7px;color:#ffe6f4}.confetti{position:fixed;pointer-events:none;z-index:15;animation:confetti 1s ease-in forwards;width:8px;height:14px;border-radius:3px}.settings{display:flex;gap:6px}.hide{display:none!important}@keyframes hint{to{transform:scale(.88)}}@keyframes pop{0%{transform:scale(.7);opacity:.3}100%{transform:scale(1);opacity:1}}@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}@keyframes confetti{to{transform:translate(var(--dx),70vh) rotate(540deg);opacity:0}}@media(max-height:740px) and (max-width:599px){.app{padding-top:7px}.brand{font-size:22px}header{margin-bottom:7px}.message{height:27px}.stat{padding:5px}.stat strong{font-size:22px}.foot{margin-top:8px}.legend{margin-top:7px}.tutorial{font-size:11px;padding:6px 8px}}@media(min-width:650px) and (max-height:850px){.app{max-width:830px}.game{grid-template-columns:minmax(240px,1fr) min(calc(100dvh - 78px),48vw,480px);gap:12px;align-items:start}.game.active{display:grid!important}.board{grid-column:2;grid-row:1/8}.hud,.message,.foot,.legend,.tutorial,.scorebar{grid-column:1}.board{align-self:start}.map{max-width:620px;margin:auto}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 .stat label{display:block;line-height:1.35}.stat strong{margin-top:3px}.stat.goal label{letter-spacing:.35px}
@@ -26,7 +26,13 @@
 .cell.hint{outline:2px solid #fff;outline-offset:-2px;background:#883d71}
 .cell.reserve:not(.hint){outline:2px dashed #73ffdc;outline-offset:-3px;background:#21575a;animation:reserve 1s ease-in-out 3 alternate}
 @keyframes reserve{to{background:#23665f}}
-#duetHelp{padding:5px 9px;margin-left:4px;font-size:12px}
+#duetHelp{min-width:76px;min-height:44px;padding:4px 9px;margin-left:4px;font-size:12px;background:#452758}
+#duetTip:not([hidden]){display:flex;align-items:center;justify-content:space-between;line-height:1.15}
+#tutorial:has(#duetTip:not([hidden])){padding:2px 6px 2px 9px}
+#duetHelp:active{background:#853e78}
+#duetGuide b{color:#ffe49e}
+@media(max-height:600px) and (max-width:599px){#tutorial:has(#duetTip:not([hidden])){margin-bottom:4px;padding-block:0}}
+
 #duetGuide{width:min(94vw,390px);padding:17px;color:#fff4e7}
 #duetGuide::backdrop{background:#100924dc}
 #duetGuide p{margin:6px auto;font-size:14px}
@@ -52,8 +58,8 @@
 <g id="rocket"><path d="M16 33V14Q16 6 24 2Q32 6 32 14V33L36 42L24 38L12 42Z"/><path d="M24 8V32M19 14L24 8L29 14M19 26L24 32L29 26" stroke="#371740" stroke-width="3" stroke-linejoin="round" fill="none"/></g>
 <g id="bomb"><path d="M11 41Q5 34 9 14C12 0 23 5 24 14C25 5 36 0 39 14Q43 34 37 41Z"/><path d="M24 11L27 19L35 17L31 24L36 30L28 29L24 37L21 29L12 30L17 24L13 17L21 19Z" fill="#341738"/></g>
 <g id="disco"><path d="M14 39Q8 31 15 21Q6 5 24 2Q42 5 33 21Q40 31 34 39L37 44H11Z"/><path d="M24 8L27 20L36 23L27 26L24 36L21 26L12 23L21 20Z" fill="white" stroke="#3a1847"/></g></defs></svg><main class="app"><header><div><div class="brand">DILDO <em>DASH</em></div><div class="age">AJ LABS • PRIVATE 18+ COMEDY GAME</div></div><div class="settings"><button id="sound" class="small" aria-label="Toggle sound">♪</button><button id="mapBtn" class="small">Map</button></div></header><div role="status" id="saveWarning" hidden></div>
-<section class="map" id="map"><div class="hero"><span class="worldlabel">The Silicone Circuit</span><h1>Big moves.<br>Questionable taste.</h1><p>Match the colourful novelty toys. Collect outrageous variants. Try not to embarrass yourself.</p><button id="continue" class="primary">Start the chaos</button></div><div class="section"><h2>Journey</h2><span id="progress" class="muted"></span></div><div class="worldnav"><button id="prev" class="small" aria-label="Previous world">‹</button><b id="world"></b><button id="next" class="small" aria-label="Next world">›</button></div><div id="levels" class="levels"></div><div class="legend">200 original stages • No purchases • Completed rounds save locally when storage is available.</div></section>
-<section class="game" id="game"><div class="hud"><div class="stat"><label>Thrusts</label><strong id="moves">0</strong></div><div class="stat goal"><label id="levelLabel">Goal</label><strong id="goal"></strong></div><div class="stat"><label>Score</label><strong id="score">0</strong></div></div><div id="meters"><b id="mainLabel"></b><div class="scorebar"><i id="bar"></i></div><b id="craftLabel"></b><div id="craftTrack" class="scorebar"><i id="craftBar"></i></div></div><div id="message" class="message" role="status" aria-live="polite"></div><div id="tutorial" class="tutorial hide"><span id="basicTip">Swipe or tap neighbours. Match 3 to pop, 4 for a rocket, 5 for disco. Crosses make bombs.</span><span id="duetTip" hidden>Match below a special to drop it.<button class="small" id="duetHelp">See how</button></span></div><div class="board" id="board" aria-label="Match three board"></div><div class="foot"><button id="hint" class="boost"><span>✦</span>Little nudge</button><button id="hammer" class="boost"><span>⚒ <b id="hammerCount">1</b></span>Bonk</button><button id="shuffle" class="boost"><span>⤨ <b id="shuffleCount">1</b></span>Good wiggle</button></div><div class="legend">✦ Disco Dong clears a colour • ↔ Rocket Dong / ↕ Tower of Power • ✶ Double Trouble • Stripes lock swaps. Match through them or bonk them. Craft goals count specials made by your swap, before cascades.</div></section></main>
+<section class="map" id="map"><div class="hero"><span class="worldlabel">The Silicone Circuit</span><h1>Big moves.<br>Questionable taste.</h1><p>Match the colourful novelty toys. Collect outrageous variants. Try not to embarrass yourself.</p><button id="continue" class="primary">Start the chaos</button></div><div class="section"><h2>Journey</h2><span id="progress" class="muted"></span></div><div class="worldnav"><button id="prev" class="small" aria-label="Previous world">‹</button><b id="world"></b><button id="next" class="small" aria-label="Next world">›</button></div><div id="levels" class="levels"></div><div class="legend">200 original stages • No purchases • Completed rounds save locally when storage is available. Closing mid-round restarts that board.</div></section>
+<section class="game" id="game"><div class="hud"><div class="stat"><label>Thrusts</label><strong id="moves">0</strong></div><div class="stat goal"><label id="levelLabel">Goal</label><strong id="goal"></strong></div><div class="stat"><label>Score</label><strong id="score">0</strong></div></div><div id="meters"><b id="mainLabel"></b><div class="scorebar"><i id="bar"></i></div><b id="craftLabel"></b><div id="craftTrack" class="scorebar"><i id="craftBar"></i></div></div><div id="message" class="message" role="status" aria-live="polite"></div><div id="tutorial" class="tutorial hide"><span id="basicTip">Swipe or tap neighbours. Match 3 to pop, 4 for a rocket, 5 for disco. Crosses make bombs.</span><span id="duetTip" hidden>Clear below a gold-framed toy to drop it.<button class="small" id="duetHelp">See how</button></span></div><div class="board" id="board" aria-label="Match three board"></div><div class="foot"><button id="hint" class="boost"><span>✦</span>Little nudge</button><button id="hammer" class="boost"><span>⚒ <b id="hammerCount">1</b></span>Bonk</button><button id="shuffle" class="boost"><span>⤨ <b id="shuffleCount">1</b></span>Good wiggle</button></div><div class="legend">Gold frames mark specials • ✦ Disco Dong clears a colour • ↔ Rocket Dong / ↕ Tower of Power • ✶ Double Trouble • Stripes lock swaps. Match through them or bonk them. Craft goals count specials made by your swap, before cascades.</div></section></main>
 <dialog id="duetGuide" class="dialog" aria-labelledby="duetTitle">
 <span class="worldlabel">Duet school • No moves spent</span>
 <h2 id="duetTitle">Fancy a double date?</h2>
@@ -67,8 +73,8 @@
 <g class="drop"><use href="#rocket" fill="url(#gel2)" transform="translate(245 36) scale(.6)"/></g>
 <path d="M142 35h24m-9 -9 9 9-9 9" stroke="#ffe59a" stroke-width="4" stroke-linecap="round" fill="none"/>
 <g fill="#fff" text-anchor="middle" font-size="12" font-weight="bold"><text x="67" y="88">Clear below</text><text x="243" y="88">Swap the pair</text></g></svg>
-<p>2. The rocket drops beside the bomb. Swap the two gold-framed toys to score a pair.</p>
-<p>Any two specials count, even different colours. Make two pairs to win.</p>
+<p>2. The rocket drops beside the bomb. Swap the gold-framed toys. Make two pairs to win.</p>
+<p><b>Gold frames</b> mark specials. Swap the solid outlines. Dashed outlines show who may land together.</p>
 <button class="primary" id="duetStart" autofocus>Right, let’s mingle</button></dialog>
 <dialog id="leave" class="dialog" aria-labelledby="leaveTitle"><h2 id="leaveTitle">Back to the drawer?</h2><p>This round will reset. You’ll get the same opening board when you return.</p><button id="stay" autofocus class="primary">Keep playing</button><button id="quit" class="secondary">Leave level</button></dialog>
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="dialog"><div id="modalStars" class="bigstars"></div><h2 id="modalTitle"></h2><p id="modalCopy"></p><button id="modalMain" class="primary"></button><button id="modalAlt" class="secondary">Back to map</button></div></div>
@@ -86,7 +92,7 @@ const colors=l<12?5:6,step=(l-1)%20,late=Math.max(0,world-2);
 const pace=[0,1,-1,0,1][Math.floor(step/4)];
 // Ease the first three-Craft world and the tightest final Craft quotas.
 const tightCraft=world>=8&&pace<=0&&['collect','unwrap','score'].includes(mode);
-const allowance=world===5?1:world===6&&pace>0?-1:l===161?2:tightCraft?1:0;
+const allowance=(world===3||world===5)?1:world===6&&pace>0?-1:l===161?2:tightCraft?1:0;
 const moves=l<=3?24:25-Math.floor((world+1)/2)+pace+(mode==='duet'?2:0)+allowance;
 const target=mode==='score'?(l<=3?2200+(l-1)*1300:9800+world*735+step*65):
   mode==='collect'?17+world+Math.floor(step/6):
@@ -204,6 +210,14 @@ function readyPair(t){
   }
   return null;
 }
+// Evaluate gravity on known tiles only. An unknown refill may still disrupt a chain.
+function visibleChain(t){
+  for(let chain=2;chain<=3;chain++){
+    const rs=runs(t.board);if(!rs.length)break;
+    const {hit,keep}=matchPlan(t,rs,[]);
+    erase(t,hit,keep,chain,undefined,null);
+  }
+}
 function advice(st){
   if(st.ended)return null;
   const c=st.cfg,duet=c.mode==='duet',craft=st.made<c.required;
@@ -224,10 +238,23 @@ function advice(st){
         if(!runs(t.board).length)value+=100;
       }else if(made)reason='make';
     }else{
+      const directWin=t.progress>=c.target&&t.made>=c.required;
       if(gain>0)reason=c.mode;
-      if(c.mode==='collect'||c.mode==='unwrap')value+=gain*16;
-      if(made&&(craft||c.mode==='combo'&&gain)){value+=made*90;reason='make'}
-      if(t.progress>=c.target&&t.made>=c.required)value+=10000;
+      visibleChain(t);
+      const left=Math.max(0,c.target-st.progress);
+      const progress=Math.min(left,t.progress-st.progress);
+      const need=Math.max(0,c.required-st.made);
+      const urgency=need/Math.max(1,st.movesLeft);
+      value=(t.score-st.score)/120;
+      if(c.mode==='collect'||c.mode==='unwrap')value+=progress*12;
+      if(c.mode==='combo'&&progress)value+=progress*60;
+      if(made&&(craft||c.mode==='combo')){
+        reason='make';
+        value+=Math.min(made,need)*(20+120*urgency);
+        if(craft&&left===0)value+=500;
+      }
+      if(directWin)value+=10000;
+      else if(t.progress>=c.target&&t.made>=c.required)value+=1000;
     }
     if(!best||value>best.value)best={move,value,reason,reserve};
   }
@@ -242,25 +269,72 @@ root.DashEngine={advice,preview,hint,N,S,COLORS,levelConfig,create,generate,rng,
 const messages={start:['Steady on, you absolute weapon.','Ready for irresponsible decisions?','Warm up the wobble!','This is a very respectable hobby.'],invalid:['Not quite, champ. Try another neighbour.','That was painfully awkward.','Wrong hole in the logic.','No match. Absolute scenes.'],combo:['Lovely bit of knobsmanship.','Look at the size of that combo!','The neighbours are concerned.','Absolute DONGAGE!','Certified wobble wizard!'],big:['GOOD GRIEF.','Call the council!','Absolutely outrageous scenes!'],win:['Sensational performance!','Certified knob wizard!','That was alarmingly impressive.','The silicone gods applaud.'],lose:['You have run out of thrusts!','Performance anxiety?','Premature disappointment.','Oh dear. Back to the drawer.'],shuffle:['Give it a good wiggle!','Emergency redistribution of nonsense.']};
 let reserve=[],storageOK=true;
 let save={unlocked:1,stars:{},best:{},sound:true,attempts:{}},world=0,st=null,selected=-1,locked=false,hammerMode=false,hints=[],token=0,view='map',audio=null,gesture=null;
-function storageStatus(ok){
+const SAVE_KEY='dildoDash.v1';
+let loadedRaw,damaged=false;
+function storageStatus(ok,message=''){
   storageOK=ok;
-  $('saveWarning').hidden=ok;
-  $('saveWarning').textContent=ok?'':'Can’t save here. Progress may disappear when you close the game.';
+  $('saveWarning').hidden=!message;
+  $('saveWarning').textContent=message;
 }
-try{
-  const x=JSON.parse(localStorage.getItem('dildoDash.v1')||'null');
-  if(x&&Number.isInteger(x.unlocked)&&x.unlocked>=1&&x.unlocked<=200){
-    save.unlocked=x.unlocked;save.sound=x.sound!==false;save.duetSeen=x.duetSeen===true;
-    for(let i=1;i<=200;i++)for(const key of ['stars','attempts','best']){
-      const n=x[key]?.[i];
-      if(Number.isSafeInteger(n)&&n>=0&&(key!=='stars'||n<=3))save[key][i]=n;
+function loadProgress(){
+  try{loadedRaw=localStorage.getItem(SAVE_KEY)}
+  catch{storageStatus(false,'Storage is blocked. This game will run in memory only.');return}
+  if(loadedRaw===null)return;
+  let x;
+  try{x=JSON.parse(loadedRaw)}catch{x=null}
+  if(!x||!Number.isInteger(x.unlocked)||x.unlocked<1||x.unlocked>200){
+    damaged=true;
+    storageStatus(true,'Saved progress was damaged. Starting fresh. The original will be kept.');
+    return;
+  }
+  if(['sound','duetSeen'].some(k=>k in x&&typeof x[k]!=='boolean'))damaged=true;
+  save.unlocked=x.unlocked;save.sound=x.sound!==false;save.duetSeen=x.duetSeen===true;
+  for(const key of ['stars','attempts','best']){
+    const values=x[key];
+    if(values===undefined)continue;
+    if(!values||typeof values!=='object'||Array.isArray(values)){damaged=true;continue}
+    for(const [id,n] of Object.entries(values)){
+      const l=Number(id);
+      if(!Number.isInteger(l)||l<1||l>save.unlocked||String(l)!==id||
+         !Number.isSafeInteger(n)||n<0||(key==='stars'&&(n<1||n>3))||
+         (key==='attempts'&&n===Number.MAX_SAFE_INTEGER)){
+        damaged=true;continue;
+      }
+      save[key][l]=n;
     }
   }
-}catch{storageStatus(false)}
-function persist(){
-  try{localStorage.setItem('dildoDash.v1',JSON.stringify(save));storageStatus(true)}
-  catch{storageStatus(false)}
+  if(damaged)storageStatus(true,'Some saved results were damaged. Valid progress was recovered.');
 }
+function keepOriginal(raw){
+  // Never reuse an occupied backup slot for different data.
+  for(let i=0;i<8;i++){
+    const key=SAVE_KEY+'.bak'+(i?'.'+i:'');
+    const previous=localStorage.getItem(key);
+    if(previous===raw)return true;
+    if(previous!==null)continue;
+    localStorage.setItem(key,raw);
+    return localStorage.getItem(key)===raw;
+  }
+  return false;
+}
+function persist(){
+  if(loadedRaw===undefined)return; // A blocked read must not become a blind overwrite.
+  try{
+    if(localStorage.getItem(SAVE_KEY)!==loadedRaw){
+      storageStatus(false,'Another save has changed. Reload to use it. This session is in memory only.');
+      return;
+    }
+    const repairing=damaged;
+    if(repairing&&!keepOriginal(loadedRaw))throw Error('backup unavailable');
+    const next=JSON.stringify(save);
+    localStorage.setItem(SAVE_KEY,next);
+    loadedRaw=next;damaged=false;
+    storageStatus(true,repairing?'Original save backed up. New progress saved.':'');
+  }catch{
+    storageStatus(false,damaged?'Could not save safely. Original progress left untouched.':'Can’t save here. Progress may disappear when you close the game.');
+  }
+}
+loadProgress();
 function pick(a){return a[Math.floor(Math.random()*a.length)]}
 function say(t){$('message').textContent=t}
 function tone(freq=440,dur=.085,vol=.035){if(!save.sound)return;try{audio??=new (window.AudioContext||window.webkitAudioContext)();if(audio.state==='suspended')audio.resume();const o=audio.createOscillator(),g=audio.createGain();o.type='sine';o.frequency.setValueAtTime(freq,audio.currentTime);o.frequency.exponentialRampToValueAtTime(freq*1.35,audio.currentTime+dur);g.gain.setValueAtTime(vol,audio.currentTime);g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+dur);o.connect(g);g.connect(audio.destination);o.start();o.stop(audio.currentTime+dur)}catch{}}
@@ -340,18 +414,18 @@ function showHint(){
   if(locked||!st||st.ended)return;
   const tip=E.advice(st);if(!tip)return;
   hints=tip.move;reserve=tip.reserve;selected=-1;hammerMode=false;
-  const reasons={pair:'Swap the two white rings. It’s a date!',setup:'Swap white rings to line up a pair. Watch the drop!',make:'Swap the rings to make a special.',unwrap:'This match will open the striped wrapping.',collect:'This clears '+names[st.cfg.goalColor]+' toys for your goal.',score:'This swap scores towards your target.',combo:'This swap makes a special.'};
+  const reasons={pair:'Swap the gold-framed pair. It’s a date!',setup:'Swap solid outlines. Watch for gold frames to meet.',make:'Swap solid outlines to make a gold-framed toy.',unwrap:'This match will open the striped wrapping.',collect:'This clears '+names[st.cfg.goalColor]+' toys for your goal.',score:'This swap scores towards your target.',combo:'This swap makes a special.'};
   say(reasons[tip.reason]||(st.cfg.mode==='duet'?'Try this clear, then look for gold neighbours.':'Try these two. The neighbours won’t mind.'));
   render();
 }
 function begin(l){token++;view='game';gesture=null;selected=-1;reserve=[];hints=[];hammerMode=false;locked=false;const attempt=save.attempts[l]||0;st=E.create(l,attempt);st.attempt=attempt;$('map').style.display='none';$('game').style.display='block';$('game').classList.add('active');$('mapBtn').disabled=false;$('modal').classList.remove('open');const duet=st.cfg.mode==='duet';
 $('basicTip').hidden=duet;$('duetTip').hidden=!duet;
-$('tutorial').classList.toggle('hide',l>2&&!duet);say(st.cfg.mode==='duet'?'Swap two specials together twice. Double date!':st.cfg.required?'Craft specials on your swap. Cascades don’t count.':st.cfg.mode==='combo'?'Make specials with fours, fives or crosses.':st.blockers.some(Boolean)?'Stripes won’t budge. Match through them!':pick(messages.start));render();tone(320);if(l===61&&!save.duetSeen)showDuetGuide()}
+$('tutorial').classList.toggle('hide',l>2&&!duet);say(st.cfg.mode==='duet'?'Swap gold-framed neighbours twice. Double date!':st.cfg.required?'Craft gold-framed toys on your swap, before cascades.':st.cfg.mode==='combo'?'Match 4, 5 or a cross for a gold-framed toy.':st.blockers.some(Boolean)?'Stripes won’t budge. Match through them!':pick(messages.start));render();tone(320);if(l===61&&!save.duetSeen)showDuetGuide()}
 const delay=ms=>new Promise(r=>setTimeout(r,matchMedia('(prefers-reduced-motion: reduce)').matches?0:ms));
 async function showOutcome(res){recordResult(res);let my=token;locked=true;selected=-1;reserve=[];hints=[];hammerMode=false;for(const f of res.frames){if(my!==token||!st)return;render(f);if(f.type==='clear'){tone(350+Math.min(f.chain,7)*85);if(f.chain>2)say(pick(messages.big));else if(f.chain>1)say(pick(messages.combo))}else if(f.type==='shuffle')say(pick(messages.shuffle));await delay(f.type==='clear'?180:f.type==='fall'?105:90)}
 if(my!==token||!st)return;locked=false;render();if(res.won||res.lost)end(res);else if(st.cfg.mode==='duet'&&st.cfg.l===61&&st.progress===1&&res.combo){
   const next=E.advice(st);
-  if(next?.reason==='setup'&&next.reserve.length===2&&!next.move.some(i=>next.reserve.includes(i))){reserve=next.reserve;hints=next.move;say('Swap white rings. Watch the mint pair line up!');render()}
+  if(next?.reason==='setup'&&next.reserve.length===2&&Math.max(...next.reserve)+8<=Math.min(...next.move)){reserve=next.reserve;hints=next.move;say('Swap below. The dashed pair above can drop together.');render()}
   else showHint();
 }else if(st.cfg.l===61&&st.progress===1&&E.advice(st)?.reason==='pair')showHint();else if(craftPending(st))say('Goal met! Craft '+(st.cfg.required-st.made)+' more. Match 4+ on your swap.');else if(res.combo)say(({"disco-all":'DISCO INFERNO! The entire drawer!',"disco-laser":'Laser disco! Absolutely irresponsible.',"disco-burst":'Disco fireworks! Mind the neighbours.',"disco-colour":'Disco Dong! Colour confiscated.',"double-bonk":'DOUBLE BONK! The council has been informed.',"wide-wobble":'WIDE WOBBLE! Clear the vicinity.',crossfire:'CROSSFIRE! A magnificent mess.'})[res.combo]||pick(messages.combo));else if(res.chain>=2)say(pick(messages.combo));else if(res.chain===1)say(pick(['A tidy bit of business.','Mind the good cushions!','That’s the Argos warranty void.','Honk if you’re rechargeable.','The vicar’s asked for a go.']))}
 async function doSwap(a,b){if(locked||!st||st.ended)return;reserve=[];hints=[];const res=E.play(st,a,b);selected=-1;if(!res.valid){tone(110,.10);say(st.blockers[a]||st.blockers[b]?'Still wrapped, mate. Match through the stripes!':pick(messages.invalid));render();for(const i of [a,b])if(E.adjacent(a,b))$('board').children[i].classList.add('invalid');return}tone(280);await showOutcome(res)}
