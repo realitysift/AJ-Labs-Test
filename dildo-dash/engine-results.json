@@ -1,0 +1,40 @@
+{
+  "openingBoards": 200,
+  "uniqueBoards": 200,
+  "reproducible": 200,
+  "invalidRollback": 200,
+  "simulatedTurns": 3159,
+  "boardsStableAfterEveryMove": true,
+  "greedyWins": 184,
+  "modeStats": {
+    "score": {
+      "levels": 51,
+      "wins": 51
+    },
+    "collect": {
+      "levels": 51,
+      "wins": 45
+    },
+    "unwrap": {
+      "levels": 51,
+      "wins": 48
+    },
+    "combo": {
+      "levels": 47,
+      "wins": 40
+    }
+  },
+  "cascades": 941,
+  "maxCascade": 7,
+  "specialTests": [
+    "row+column",
+    "rainbow+color",
+    "double rainbow",
+    "bomb via bonk",
+    "one-use shuffle",
+    "forced deadlock recovery",
+    "four -> row",
+    "five -> rainbow",
+    "cross -> bomb"
+  ]
+}
