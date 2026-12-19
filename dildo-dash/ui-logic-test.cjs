@@ -1,0 +1,15 @@
+/* DOM contract smoke test; not a visual browser substitute. */
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const html=fs.readFileSync(__dirname+'/Dildo-Dash.html','utf8');
+class El{constructor(){this.children=[];this.style={};this.dataset={};this.events={};this.attrs={};this.className='';this.textContent='';this.clientWidth=360;this.classList={add:(x)=>{if(!this.classList.contains(x))this.className+=' '+x},remove:(x)=>{this.className=this.className.split(' ').filter(a=>a!==x).join(' ')},contains:(x)=>this.className.split(' ').includes(x),toggle:(x,b)=>b?this.classList.add(x):this.classList.remove(x)}}append(...s){this.children.push(...s)}replaceChildren(){this.children=[]}setAttribute(k,v){this.attrs[k]=v}addEventListener(k,f){this.events[k]=f}closest(){return this}focus(){}remove(){}setPointerCapture(){}}
+const els=new Map(),storage=new Map();const document={getElementById:(x)=>{if(!els.has(x))els.set(x,new El());return els.get(x)},createElement:()=>new El(),createTextNode:x=>String(x),body:new El()};
+const ctx=vm.createContext({document,window:{addEventListener(){}},localStorage:{getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v)},setTimeout:(fn,ms)=>setTimeout(fn,0),matchMedia:()=>({matches:true}),console});
+for(const id of ['engine','ui'])vm.runInContext(html.match(new RegExp('<script id="'+id+'">([\\s\\S]*?)<\\/script>'))[1],ctx);
+const evalx=x=>vm.runInContext(x,ctx),wait=async()=>{for(let i=0;i<300&&evalx('locked');i++)await new Promise(r=>setTimeout(r,1));assert.equal(evalx('locked'),false)};
+(async()=>{assert.equal(els.get('levels').children.length,20);evalx('$("sound").onclick(); $("continue").onclick()');assert.equal(els.get('board').children.length,64);let m=evalx('st.movesLeft');
+evalx('let p=DashEngine.moves(st.board)[0];select(p[0]);select(p[1]);');await wait();assert.equal(evalx('st.movesLeft'),--m);
+evalx('p=DashEngine.moves(st.board)[0]; $("board").events.pointerdown({target:$("board").children[p[0]],pointerId:1,clientX:100,clientY:100}); $("board").events.pointerup({pointerId:1,clientX:100+(p[1]-p[0]===1?40:0),clientY:100+(p[1]-p[0]===8?40:0)});');await wait();assert.equal(evalx('st.movesLeft'),--m);
+evalx('$("hint").onclick()');assert.equal(evalx('hints.length'),2);evalx('$("hammer").onclick();select(0)');await wait();assert.equal(evalx('st.hammer'),0);
+if(!evalx('st.ended')){evalx('$("shuffle").onclick()');await wait();assert.equal(evalx('st.shuffle'),0)}
+for(let i=0;i<24&&!evalx('st.ended');i++){evalx('p=DashEngine.moves(st.board)[0];select(p[0]);select(p[1]);');await wait()}
+assert.equal(evalx('save.unlocked'),2);assert.equal(JSON.parse(storage.get('dildoDash.v1')).unlocked,2);assert.equal(evalx('$("modal").classList.contains("open")'),true);evalx('$("modalAlt").onclick()');assert.equal(els.get('levels').children.filter(e=>!e.disabled).length,2);console.log('PASS: UI initialization, tap swap, synthetic swipe, hint, booster, win modal, unlock, persisted data, map navigation (DOM shim only).')})().catch(e=>{console.error(e);process.exit(1)});
