@@ -1,30 +1,35 @@
 {
+  "openingEdgesChecked": 22400,
   "openingBoards": 200,
   "uniqueBoards": 200,
   "reproducible": 200,
   "invalidRollback": 200,
-  "simulatedTurns": 3127,
+  "simulatedTurns": 3495,
   "boardsStableAfterEveryMove": true,
-  "greedyWins": 184,
+  "greedyWins": 135,
   "modeStats": {
     "score": {
       "levels": 51,
-      "wins": 51
+      "wins": 32
     },
     "collect": {
       "levels": 51,
-      "wins": 44
+      "wins": 38
     },
     "unwrap": {
       "levels": 51,
-      "wins": 49
+      "wins": 33
     },
     "combo": {
-      "levels": 47,
-      "wins": 40
+      "levels": 40,
+      "wins": 27
+    },
+    "duet": {
+      "levels": 7,
+      "wins": 5
     }
   },
-  "cascades": 935,
+  "cascades": 1103,
   "maxCascade": 7,
   "specialTests": [
     "row+column",
@@ -44,6 +49,11 @@
     "bomb + line wide sweep",
     "rainbow + line laser",
     "rainbow + bomb burst",
-    "edge-clipped compound"
+    "edge-clipped compound",
+    "D2b secondary rainbow",
+    "80 bounded disco effects",
+    "sealed rollback and bonk",
+    "duet objective and terminal guards",
+    "craft excludes cascades"
   ]
 }
