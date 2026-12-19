@@ -3,7 +3,7 @@
   "uniqueBoards": 200,
   "reproducible": 200,
   "invalidRollback": 200,
-  "simulatedTurns": 3159,
+  "simulatedTurns": 3127,
   "boardsStableAfterEveryMove": true,
   "greedyWins": 184,
   "modeStats": {
@@ -13,18 +13,18 @@
     },
     "collect": {
       "levels": 51,
-      "wins": 45
+      "wins": 44
     },
     "unwrap": {
       "levels": 51,
-      "wins": 48
+      "wins": 49
     },
     "combo": {
       "levels": 47,
       "wins": 40
     }
   },
-  "cascades": 941,
+  "cascades": 935,
   "maxCascade": 7,
   "specialTests": [
     "row+column",
@@ -35,6 +35,15 @@
     "forced deadlock recovery",
     "four -> row",
     "five -> rainbow",
-    "cross -> bomb"
+    "cross -> bomb",
+    "disco bonk dominant colour",
+    "cascade rainbow ignores stale target",
+    "symmetric compound plan",
+    "line crossfire",
+    "double bomb union",
+    "bomb + line wide sweep",
+    "rainbow + line laser",
+    "rainbow + bomb burst",
+    "edge-clipped compound"
   ]
 }
