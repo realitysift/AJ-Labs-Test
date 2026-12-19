@@ -5,21 +5,34 @@ const {pathToFileURL}=require('node:url');
 (async()=>{
   const browser=await chromium.launch({executablePath:process.env.CHROMIUM||undefined,args:['--no-sandbox']});
   try{
-    const p=await browser.newPage({viewport:{width:360,height:740},isMobile:true,hasTouch:true});
+    let p,context;
     const errors=[];
-    p.on('pageerror',e=>errors.push(String(e)));
+
     const main='dildoDash.v1',bak=main+'.bak',broken='{"unlocked":7,';
     const read=k=>p.evaluate(k=>localStorage.getItem(k),k);
     const warning=()=>p.locator('#saveWarning').innerText();
     const write=()=>p.locator('#sound').tap();
     const seed=async(raw,extras={})=>{
-      await p.evaluate(entries=>{
-        localStorage.clear();
-        for(const [k,v] of Object.entries(entries))localStorage.setItem(k,v);
-      },{[main]:raw,...extras});
-      await p.reload();
+      if(context)await context.close();
+      context=await browser.newContext({viewport:{width:360,height:740},isMobile:true,hasTouch:true});
+      p=await context.newPage();
+      p.on('pageerror',e=>errors.push(String(e)));
+      const entries={[main]:raw,...extras};
+      // Seed synchronously before game startup. Never repair missing storage on reload.
+      await p.addInitScript(data=>{
+        if(location.hash!=='#fixture')return;
+        for(const [k,v] of Object.entries(data))localStorage.setItem(k,v);
+      },entries);
+      await p.goto(pathToFileURL(__dirname+'/Dildo-Dash.html').href+'#fixture');
+      await p.evaluate(()=>history.replaceState(null,'',location.href.split('#')[0]));
+      assert.deepEqual(await p.evaluate(()=>({...localStorage})),entries,'initial fixture');
     };
-    await p.goto(pathToFileURL(__dirname+'/Dildo-Dash.html').href);
+    const reloadAndCompare=async()=>{
+      const snapshot=()=>p.evaluate(()=>({...localStorage}));
+      const expected=await snapshot();
+      await p.reload();
+      assert.deepEqual(await snapshot(),expected,'exact storage after reload');
+    };
     for(const raw of [broken,'{"unlocked":201}','{"unlocked":0}','{"unlocked":"2"}','null','']){
       await seed(raw);
       assert.match(await warning(),/damaged.*fresh/);
@@ -28,7 +41,7 @@ const {pathToFileURL}=require('node:url');
       assert.equal(await read(bak),raw);
       assert.equal(JSON.parse(await read(main)).unlocked,1);
       assert.match(await warning(),/backed up/);
-      await p.reload();assert(!await p.locator('#saveWarning').isVisible());
+      await reloadAndCompare();assert(!await p.locator('#saveWarning').isVisible());
       await write();assert.equal(await read(bak),raw);assert.equal(await read(bak+'.1'),null);
     }
     const partial=JSON.stringify({unlocked:7,stars:{1:2,2:4,9:1},best:{1:1400,2:-2},attempts:{7:1},sound:1});
@@ -37,7 +50,7 @@ const {pathToFileURL}=require('node:url');
     assert.equal(await read(bak),'earlier');assert.equal(await read(bak+'.1'),partial);
     const clean=JSON.parse(await read(main));
     assert.deepEqual([clean.unlocked,clean.stars,clean.attempts,clean.best],[7,{1:2},{7:1},{1:1400}]);
-    await p.reload();assert.deepEqual(await p.evaluate(()=>save),clean);
+    await reloadAndCompare();assert.deepEqual(await p.evaluate(()=>save),clean);
     await seed(broken,Object.fromEntries(Array.from({length:8},(_,i)=>[bak+(i?'.'+i:''),'keep'+i])));
     await write();assert.equal(await read(main),broken);assert.match(await warning(),/untouched/);
     for(let i=0;i<8;i++)assert.equal(await read(bak+(i?'.'+i:'')),'keep'+i);
@@ -59,10 +72,11 @@ const {pathToFileURL}=require('node:url');
     await seed(broken);
     await p.evaluate(()=>{Storage.prototype.setItem=()=>{}});
     await write();assert.match(await warning(),/untouched/);assert.equal(await read(main),broken);
-    await p.reload();
+    await seed(broken);
     const newer='{"unlocked":88}';
     await p.evaluate(([k,v])=>localStorage.setItem(k,v),[main,newer]);
     await write();assert.match(await warning(),/Another save/);assert.equal(await read(main),newer);
+    await seed(newer);
     await p.addInitScript(()=>{
       const get=Storage.prototype.getItem;
       Storage.prototype.getItem=()=>{throw new DOMException('blocked','SecurityError')};

@@ -30,6 +30,8 @@
 #duetTip:not([hidden]){display:flex;align-items:center;justify-content:space-between;line-height:1.15}
 #tutorial:has(#duetTip:not([hidden])){padding:2px 6px 2px 9px}
 #duetHelp:active{background:#853e78}
+#lessonOption:not([hidden]){display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;font-size:13px;font-weight:600;cursor:pointer}
+#lessonOption input{width:20px;height:20px;accent-color:#ffc383}
 #duetGuide b{color:#ffe49e}
 @media(max-height:600px) and (max-width:599px){#tutorial:has(#duetTip:not([hidden])){margin-bottom:4px;padding-block:0}}
 
@@ -42,6 +44,17 @@
 @keyframes land{0%,20%{transform:translateY(-32px)}65%,100%{transform:translateY(0)}}
 #saveWarning{background:#482148;color:#ffe7a7;padding:5px;font-size:13px;text-align:center;border-radius:10px}
 @media(max-height:460px){#duetGuide{width:min(92vw,460px);padding:10px}#duetGuide svg{width:260px;margin:5px auto}#duetGuide p{font-size:13px}}
+@media(max-height:460px){
+ #duetGuide{width:min(94vw,560px);padding:8px 12px 12px}
+ #duetGuide h2{margin:2px 0;font-size:20px}
+ #duetGuide p{margin:3px auto;line-height:1.2}
+ #duetGuide svg{width:242px;margin:4px auto}
+ #duetGuide #duetStart{margin-top:3px;min-height:44px;padding:10px}
+}
+@media(max-height:355px){
+ #duetGuide .worldlabel{display:none}
+ #duetGuide svg{width:204px}
+}
 </style></head>
 <body><svg aria-hidden="true" width="0" height="0" style="position:absolute"><defs><linearGradient id="gel0"><stop stop-color="#a9226d"/><stop offset=".25" stop-color="#ff62a9"/><stop offset=".45" stop-color="#ffe3f1"/><stop offset=".62" stop-color="#ff62a9"/><stop offset="1" stop-color="#a9226d"/></linearGradient>
 <linearGradient id="gel1"><stop stop-color="#027697"/><stop offset=".25" stop-color="#42e5fb"/><stop offset=".45" stop-color="#dbffff"/><stop offset=".62" stop-color="#42e5fb"/><stop offset="1" stop-color="#027697"/></linearGradient>
@@ -58,7 +71,7 @@
 <g id="rocket"><path d="M16 33V14Q16 6 24 2Q32 6 32 14V33L36 42L24 38L12 42Z"/><path d="M24 8V32M19 14L24 8L29 14M19 26L24 32L29 26" stroke="#371740" stroke-width="3" stroke-linejoin="round" fill="none"/></g>
 <g id="bomb"><path d="M11 41Q5 34 9 14C12 0 23 5 24 14C25 5 36 0 39 14Q43 34 37 41Z"/><path d="M24 11L27 19L35 17L31 24L36 30L28 29L24 37L21 29L12 30L17 24L13 17L21 19Z" fill="#341738"/></g>
 <g id="disco"><path d="M14 39Q8 31 15 21Q6 5 24 2Q42 5 33 21Q40 31 34 39L37 44H11Z"/><path d="M24 8L27 20L36 23L27 26L24 36L21 26L12 23L21 20Z" fill="white" stroke="#3a1847"/></g></defs></svg><main class="app"><header><div><div class="brand">DILDO <em>DASH</em></div><div class="age">AJ LABS • PRIVATE 18+ COMEDY GAME</div></div><div class="settings"><button id="sound" class="small" aria-label="Toggle sound">♪</button><button id="mapBtn" class="small">Map</button></div></header><div role="status" id="saveWarning" hidden></div>
-<section class="map" id="map"><div class="hero"><span class="worldlabel">The Silicone Circuit</span><h1>Big moves.<br>Questionable taste.</h1><p>Match the colourful novelty toys. Collect outrageous variants. Try not to embarrass yourself.</p><button id="continue" class="primary">Start the chaos</button></div><div class="section"><h2>Journey</h2><span id="progress" class="muted"></span></div><div class="worldnav"><button id="prev" class="small" aria-label="Previous world">‹</button><b id="world"></b><button id="next" class="small" aria-label="Next world">›</button></div><div id="levels" class="levels"></div><div class="legend">200 original stages • No purchases • Completed rounds save locally when storage is available. Closing mid-round restarts that board.</div></section>
+<section class="map" id="map"><div class="hero"><span class="worldlabel">The Silicone Circuit</span><h1>Big moves.<br>Questionable taste.</h1><p>Match the colourful novelty toys. Collect outrageous variants. Try not to embarrass yourself.</p><button id="continue" class="primary">Start the chaos</button></div><div class="section"><h2>Journey</h2><span id="progress" class="muted"></span></div><div class="worldnav"><button id="prev" class="small" aria-label="Previous world">‹</button><b id="world"></b><button id="next" class="small" aria-label="Next world">›</button></div><div id="levels" class="levels"></div><div class="legend">200 original stages • No purchases • Completed rounds save locally when storage is available. Leaving mid-round restarts that board. If another tab saves, reload here before playing on.</div></section>
 <section class="game" id="game"><div class="hud"><div class="stat"><label>Thrusts</label><strong id="moves">0</strong></div><div class="stat goal"><label id="levelLabel">Goal</label><strong id="goal"></strong></div><div class="stat"><label>Score</label><strong id="score">0</strong></div></div><div id="meters"><b id="mainLabel"></b><div class="scorebar"><i id="bar"></i></div><b id="craftLabel"></b><div id="craftTrack" class="scorebar"><i id="craftBar"></i></div></div><div id="message" class="message" role="status" aria-live="polite"></div><div id="tutorial" class="tutorial hide"><span id="basicTip">Swipe or tap neighbours. Match 3 to pop, 4 for a rocket, 5 for disco. Crosses make bombs.</span><span id="duetTip" hidden>Clear below a gold-framed toy to drop it.<button class="small" id="duetHelp">See how</button></span></div><div class="board" id="board" aria-label="Match three board"></div><div class="foot"><button id="hint" class="boost"><span>✦</span>Little nudge</button><button id="hammer" class="boost"><span>⚒ <b id="hammerCount">1</b></span>Bonk</button><button id="shuffle" class="boost"><span>⤨ <b id="shuffleCount">1</b></span>Good wiggle</button></div><div class="legend">Gold frames mark specials • ✦ Disco Dong clears a colour • ↔ Rocket Dong / ↕ Tower of Power • ✶ Double Trouble • Stripes lock swaps. Match through them or bonk them. Craft goals count specials made by your swap, before cascades.</div></section></main>
 <dialog id="duetGuide" class="dialog" aria-labelledby="duetTitle">
 <span class="worldlabel">Duet school • No moves spent</span>
@@ -73,8 +86,9 @@
 <g class="drop"><use href="#rocket" fill="url(#gel2)" transform="translate(245 36) scale(.6)"/></g>
 <path d="M142 35h24m-9 -9 9 9-9 9" stroke="#ffe59a" stroke-width="4" stroke-linecap="round" fill="none"/>
 <g fill="#fff" text-anchor="middle" font-size="12" font-weight="bold"><text x="67" y="88">Clear below</text><text x="243" y="88">Swap the pair</text></g></svg>
-<p>2. The rocket drops beside the bomb. Swap the gold-framed toys. Make two pairs to win.</p>
-<p><b>Gold frames</b> mark specials. Swap the solid outlines. Dashed outlines show who may land together.</p>
+<p>2. Swap the gold-framed pair when the rocket drops. Make two pairs to win.</p>
+<p><b>Solid outlines</b> show the swap. Dashed toys may land together.</p>
+<label id="lessonOption"><input type="checkbox" id="lessonOn" checked>Idle hint after 6s • L61 &amp; L81</label>
 <button class="primary" id="duetStart" autofocus>Right, let’s mingle</button></dialog>
 <dialog id="leave" class="dialog" aria-labelledby="leaveTitle"><h2 id="leaveTitle">Back to the drawer?</h2><p>This round will reset. You’ll get the same opening board when you return.</p><button id="stay" autofocus class="primary">Keep playing</button><button id="quit" class="secondary">Leave level</button></dialog>
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="dialog"><div id="modalStars" class="bigstars"></div><h2 id="modalTitle"></h2><p id="modalCopy"></p><button id="modalMain" class="primary"></button><button id="modalAlt" class="secondary">Back to map</button></div></div>
@@ -93,7 +107,9 @@ const pace=[0,1,-1,0,1][Math.floor(step/4)];
 // Ease the first three-Craft world and the tightest final Craft quotas.
 const tightCraft=world>=8&&pace<=0&&['collect','unwrap','score'].includes(mode);
 const allowance=(world===3||world===5)?1:world===6&&pace>0?-1:l===161?2:tightCraft?1:0;
-const moves=l<=3?24:25-Math.floor((world+1)/2)+pace+(mode==='duet'?2:0)+allowance;
+// Add breathing room before Duets. Leave collection goals an extra move in the finale.
+const curve=world===2?1:world===9&&mode!=='duet'?(mode==='collect'?-1:-2):0;
+const moves=l<=3?24:25-Math.floor((world+1)/2)+pace+(mode==='duet'?2:0)+allowance+curve;
 const target=mode==='score'?(l<=3?2200+(l-1)*1300:9800+world*735+step*65):
   mode==='collect'?17+world+Math.floor(step/6):
   mode==='unwrap'?8+world+Math.floor(step/7):
@@ -250,7 +266,8 @@ function advice(st){
       if(c.mode==='combo'&&progress)value+=progress*60;
       if(made&&(craft||c.mode==='combo')){
         reason='make';
-        value+=Math.min(made,need)*(20+120*urgency);
+        // Increase pressure once fewer than ten turns remain per required special.
+        value+=Math.min(made,need)*(20+120*urgency+90*Math.max(0,urgency-.1));
         if(craft&&left===0)value+=500;
       }
       if(directWin)value+=10000;
@@ -338,7 +355,7 @@ loadProgress();
 function pick(a){return a[Math.floor(Math.random()*a.length)]}
 function say(t){$('message').textContent=t}
 function tone(freq=440,dur=.085,vol=.035){if(!save.sound)return;try{audio??=new (window.AudioContext||window.webkitAudioContext)();if(audio.state==='suspended')audio.resume();const o=audio.createOscillator(),g=audio.createGain();o.type='sine';o.frequency.setValueAtTime(freq,audio.currentTime);o.frequency.exponentialRampToValueAtTime(freq*1.35,audio.currentTime+dur);g.gain.setValueAtTime(vol,audio.currentTime);g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+dur);o.connect(g);g.connect(audio.destination);o.start();o.stop(audio.currentTime+dur)}catch{}}
-function showMap(){token++;view='map';locked=false;st=null;gesture=null;$('modal').classList.remove('open');$('game').style.display='none';$('game').classList.remove('active');$('map').style.display='block';$('mapBtn').disabled=true;world=Math.floor((save.unlocked-1)/20);renderMap()}
+function showMap(){token++;view='map';locked=false;st=null;armLesson();gesture=null;$('modal').classList.remove('open');$('game').style.display='none';$('game').classList.remove('active');$('map').style.display='block';$('mapBtn').disabled=true;world=Math.floor((save.unlocked-1)/20);renderMap()}
 function renderMap(){const completed=Object.keys(save.stars).filter(k=>save.stars[k]>0).length;$('progress').textContent=completed+' / 200 cleared';$('world').textContent=(world+1)+'. '+worlds[world];$('prev').disabled=world===0;$('next').disabled=world===9;$('continue').textContent=save.unlocked===1?'Start the chaos':'Continue • Level '+save.unlocked;const root=$('levels');root.replaceChildren();for(let i=world*20+1;i<=world*20+20;i++){const b=document.createElement('button');b.className='level'+(i<=save.unlocked?' unlocked':'')+(i===save.unlocked?' current':'');b.disabled=i>save.unlocked;b.setAttribute('aria-label','Level '+i+(b.disabled?', locked':''));b.append(document.createTextNode(b.disabled?'🔒':i));let s=document.createElement('span');s.className='stars';s.textContent='★'.repeat(save.stars[i]||0)+'☆'.repeat(3-(save.stars[i]||0));b.append(s);b.onclick=()=>begin(i);root.append(b)}}
 function goalText(p){const c=st.cfg,remaining=Math.max(0,c.target-p);if(c.mode==='score')return remaining+(remaining===1?' point':' points');if(c.mode==='collect')return remaining+' '+symbols[c.goalColor]+' '+names[c.goalColor];if(c.mode==='unwrap')return remaining+(remaining===1?' wrap':' wraps');if(c.mode==='duet')return remaining+(remaining===1?' pair':' pairs');return remaining+(remaining===1?' special':' specials')}
 function paintCells(root,frame){
@@ -387,7 +404,27 @@ if(cfg.required){
   $('craftBar').style.width=(made/cfg.required*100)+'%';
 }
 $('hammerCount').textContent=st.hammer;$('shuffleCount').textContent=st.shuffle;$('hammer').disabled=locked||!st.hammer;$('shuffle').disabled=locked||!st.shuffle;$('hint').disabled=locked;$('hammer').style.outline=hammerMode?'2px solid #ffdc91':'';const root=$('board');if(root.children.length!==E.S){root.replaceChildren();for(let i=0;i<E.S;i++){let b=document.createElement('button');b.type='button';b.dataset.i=i;b.className='cell';root.append(b)}}
-paintCells(root,frame)}
+paintCells(root,frame);armLesson()}
+// A teaching cue never plays the move, displaces a selection or follows a new board.
+let lessonTimer;
+function canTeach(){
+  return st&&(st.cfg.l===61||st.cfg.l===81)&&$('lessonOn').checked&&
+    !locked&&!st.ended&&!hints.length&&selected<0&&!hammerMode&&!gesture&&
+    !document.hidden&&!$('duetGuide').open&&!$('leave').open;
+}
+function armLesson(){
+  if(lessonTimer)clearTimeout(lessonTimer);
+  lessonTimer=null;
+  if(!canTeach())return;
+  const board=st,turn=st.turn;
+  lessonTimer=setTimeout(()=>{
+    lessonTimer=null;
+    if(st===board&&st.turn===turn&&canTeach())showHint();
+  },6000);
+}
+$('leave').addEventListener('close',armLesson);
+$('duetGuide').addEventListener('close',armLesson);
+document.addEventListener?.('visibilitychange',armLesson);
 function requestLeave(){
   if(!st||$('leave').open||$('duetGuide').open)return;
   if(st.ended){if(!locked)showMap();return}
@@ -400,12 +437,13 @@ $('quit').onclick=()=>{$('leave').close();showMap()};
 function showDuetGuide(){
   if(!st||st.cfg.mode!=='duet'||locked||st.ended)return;
   gesture=null;
+  $('lessonOption').hidden=st.cfg.l!==61&&st.cfg.l!==81;
   $('duetGuide').showModal?.();
 }
 function dismissGuide(){
   if($('duetGuide').open)$('duetGuide').close();
   if(!save.duetSeen){save.duetSeen=true;persist()}
-  if(st&&st.cfg.mode==='duet'&&st.turn===0)showHint();
+  if(st&&st.cfg.mode==='duet'&&st.turn===0&&($('lessonOption').hidden||$('lessonOn').checked))showHint();
 }
 $('duetStart').onclick=dismissGuide;
 $('duetGuide').addEventListener('cancel',e=>{e.preventDefault();dismissGuide()});
@@ -415,6 +453,7 @@ function showHint(){
   const tip=E.advice(st);if(!tip)return;
   hints=tip.move;reserve=tip.reserve;selected=-1;hammerMode=false;
   const reasons={pair:'Swap the gold-framed pair. It’s a date!',setup:'Swap solid outlines. Watch for gold frames to meet.',make:'Swap solid outlines to make a gold-framed toy.',unwrap:'This match will open the striped wrapping.',collect:'This clears '+names[st.cfg.goalColor]+' toys for your goal.',score:'This swap scores towards your target.',combo:'This swap makes a special.'};
+  if(tip.reason==='setup'&&reserve.length===2&&Math.max(...reserve)+8<=Math.min(...hints))reasons.setup='Swap below. The dashed pair above can drop together.';
   say(reasons[tip.reason]||(st.cfg.mode==='duet'?'Try this clear, then look for gold neighbours.':'Try these two. The neighbours won’t mind.'));
   render();
 }
@@ -423,11 +462,7 @@ $('basicTip').hidden=duet;$('duetTip').hidden=!duet;
 $('tutorial').classList.toggle('hide',l>2&&!duet);say(st.cfg.mode==='duet'?'Swap gold-framed neighbours twice. Double date!':st.cfg.required?'Craft gold-framed toys on your swap, before cascades.':st.cfg.mode==='combo'?'Match 4, 5 or a cross for a gold-framed toy.':st.blockers.some(Boolean)?'Stripes won’t budge. Match through them!':pick(messages.start));render();tone(320);if(l===61&&!save.duetSeen)showDuetGuide()}
 const delay=ms=>new Promise(r=>setTimeout(r,matchMedia('(prefers-reduced-motion: reduce)').matches?0:ms));
 async function showOutcome(res){recordResult(res);let my=token;locked=true;selected=-1;reserve=[];hints=[];hammerMode=false;for(const f of res.frames){if(my!==token||!st)return;render(f);if(f.type==='clear'){tone(350+Math.min(f.chain,7)*85);if(f.chain>2)say(pick(messages.big));else if(f.chain>1)say(pick(messages.combo))}else if(f.type==='shuffle')say(pick(messages.shuffle));await delay(f.type==='clear'?180:f.type==='fall'?105:90)}
-if(my!==token||!st)return;locked=false;render();if(res.won||res.lost)end(res);else if(st.cfg.mode==='duet'&&st.cfg.l===61&&st.progress===1&&res.combo){
-  const next=E.advice(st);
-  if(next?.reason==='setup'&&next.reserve.length===2&&Math.max(...next.reserve)+8<=Math.min(...next.move)){reserve=next.reserve;hints=next.move;say('Swap below. The dashed pair above can drop together.');render()}
-  else showHint();
-}else if(st.cfg.l===61&&st.progress===1&&E.advice(st)?.reason==='pair')showHint();else if(craftPending(st))say('Goal met! Craft '+(st.cfg.required-st.made)+' more. Match 4+ on your swap.');else if(res.combo)say(({"disco-all":'DISCO INFERNO! The entire drawer!',"disco-laser":'Laser disco! Absolutely irresponsible.',"disco-burst":'Disco fireworks! Mind the neighbours.',"disco-colour":'Disco Dong! Colour confiscated.',"double-bonk":'DOUBLE BONK! The council has been informed.',"wide-wobble":'WIDE WOBBLE! Clear the vicinity.',crossfire:'CROSSFIRE! A magnificent mess.'})[res.combo]||pick(messages.combo));else if(res.chain>=2)say(pick(messages.combo));else if(res.chain===1)say(pick(['A tidy bit of business.','Mind the good cushions!','That’s the Argos warranty void.','Honk if you’re rechargeable.','The vicar’s asked for a go.']))}
+if(my!==token||!st)return;locked=false;render();if(res.won||res.lost)end(res);else if(st.cfg.l===61&&$('lessonOn').checked&&st.progress===1&&(res.combo||E.advice(st)?.reason==='pair'))showHint();else if(craftPending(st))say('Goal met! Craft '+(st.cfg.required-st.made)+' more. Match 4+ on your swap.');else if(res.combo)say(({"disco-all":'DISCO INFERNO! The entire drawer!',"disco-laser":'Laser disco! Absolutely irresponsible.',"disco-burst":'Disco fireworks! Mind the neighbours.',"disco-colour":'Disco Dong! Colour confiscated.',"double-bonk":'DOUBLE BONK! The council has been informed.',"wide-wobble":'WIDE WOBBLE! Clear the vicinity.',crossfire:'CROSSFIRE! A magnificent mess.'})[res.combo]||pick(messages.combo));else if(res.chain>=2)say(pick(messages.combo));else if(res.chain===1)say(pick(['A tidy bit of business.','Mind the good cushions!','That’s the Argos warranty void.','Honk if you’re rechargeable.','The vicar’s asked for a go.']))}
 async function doSwap(a,b){if(locked||!st||st.ended)return;reserve=[];hints=[];const res=E.play(st,a,b);selected=-1;if(!res.valid){tone(110,.10);say(st.blockers[a]||st.blockers[b]?'Still wrapped, mate. Match through the stripes!':pick(messages.invalid));render();for(const i of [a,b])if(E.adjacent(a,b))$('board').children[i].classList.add('invalid');return}tone(280);await showOutcome(res)}
 function select(i){if(locked||!st||st.ended)return;if(hammerMode){let res=E.bonk(st,i);if(res.valid){showOutcome(res);say('BONK! Straight to novelty jail.')}return}if(selected===i){selected=-1;render();return}if(selected>=0&&E.adjacent(selected,i)){doSwap(selected,i);return}selected=i;reserve=[];hints=[];tone(180,.05,.016);render()}
 function recordResult(res){
@@ -461,7 +496,7 @@ for(const id of ['hint','hammer','shuffle']){
     if(tap&&!button.disabled&&button.contains(document.elementFromPoint(t.clientX,t.clientY)))button.click();
   });
 }
-$('board').addEventListener('pointerdown',e=>{const cell=e.target.closest('.cell');if(!cell||locked||!st||st.ended)return;gesture={i:Number(cell.dataset.i),x:e.clientX,y:e.clientY,id:e.pointerId};try{$('board').setPointerCapture(e.pointerId)}catch{}});
-$('board').addEventListener('pointerup',e=>{if(!gesture||gesture.id!==e.pointerId)return;const g=gesture;gesture=null;const dx=e.clientX-g.x,dy=e.clientY-g.y;let threshold=Math.max(13,$('board').clientWidth/8*.29);if(Math.max(Math.abs(dx),Math.abs(dy))>=threshold&&!hammerMode){let dest=g.i+(Math.abs(dx)>Math.abs(dy)?(dx>0?1:-1):(dy>0?8:-8));if(E.adjacent(g.i,dest))doSwap(g.i,dest);else{say('The drawer has edges, mate.');selected=-1;render()}}else select(g.i)});$('board').addEventListener('pointercancel',()=>gesture=null);$('board').addEventListener('click',e=>{if(e.detail!==0)return;const cell=e.target.closest('.cell');if(cell)select(Number(cell.dataset.i))});
+$('board').addEventListener('pointerdown',e=>{const cell=e.target.closest('.cell');if(!cell||locked||!st||st.ended)return;gesture={i:Number(cell.dataset.i),x:e.clientX,y:e.clientY,id:e.pointerId};armLesson();try{$('board').setPointerCapture(e.pointerId)}catch{}});
+$('board').addEventListener('pointerup',e=>{if(!gesture||gesture.id!==e.pointerId)return;const g=gesture;gesture=null;const dx=e.clientX-g.x,dy=e.clientY-g.y;let threshold=Math.max(13,$('board').clientWidth/8*.29);if(Math.max(Math.abs(dx),Math.abs(dy))>=threshold&&!hammerMode){let dest=g.i+(Math.abs(dx)>Math.abs(dy)?(dx>0?1:-1):(dy>0?8:-8));if(E.adjacent(g.i,dest))doSwap(g.i,dest);else{say('The drawer has edges, mate.');selected=-1;render()}}else select(g.i)});$('board').addEventListener('pointercancel',()=>{gesture=null;armLesson()});$('board').addEventListener('click',e=>{if(e.detail!==0)return;const cell=e.target.closest('.cell');if(cell)select(Number(cell.dataset.i))});
 window.addEventListener('keydown',e=>{if(e.key==='Escape'&&view==='game'&&!$('leave').open&&!$('duetGuide').open){e.preventDefault();requestLeave()}});showMap();
 </script></body></html>

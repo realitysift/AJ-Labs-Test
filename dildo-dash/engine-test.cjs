@@ -67,6 +67,14 @@ for(let l=61;l<=181;l+=20){
   starts.add(coords.join(','));
   const pairs=E.moves(s.board).filter(([a,b])=>s.board[a].s&&s.board[b].s);
   assert(E.hint(s).length);
+  if(l===61||l===81){
+    for(let n=0;n<50;n++){
+      const board=E.create(l,n),hint=E.advice(board);
+      assert.equal(hint.reason,'pair');
+      assert(E.play(board,...hint.move).valid);assert.equal(board.progress,1);
+      const next=E.advice(board);assert(next&&E.legalMove(board.board,...next.move,board.blockers));
+    }
+  }
   if(pairs.length){
     freebies++;assert.deepEqual(E.hint(s),pairs);assert.equal(pairs.length,1);
     const [a,b]=pairs[0];
@@ -120,4 +128,4 @@ for(const l of [42,43,44]){
   E.play(s,...a);E.play(twin,...a);assert.deepEqual(E.snapshot(s),E.snapshot(twin));
 }
 assert.throws(()=>E.levelConfig(0));assert.throws(()=>E.levelConfig(201));
-console.log(JSON.stringify({craftUrgency:true,firstClearForecasts:forecasts,duetSetupOpenings:unpaired,duetLayouts:starts.size,openingDuetPairs:freebies,openingEdgesChecked:22400,openingBoards:legal,uniqueBoards:seen.size,reproducible:200,invalidRollback:invalid,simulatedTurns:turns,boardsStableAfterEveryMove:true,greedyWins:wins,modeStats,cascades,maxCascade,specialTests:['row+column','rainbow+color','double rainbow','bomb via bonk','one-use shuffle','forced deadlock recovery','four -> row','five -> rainbow','cross -> bomb','disco bonk dominant colour','cascade rainbow ignores stale target','symmetric compound plan','line crossfire','double bomb union','bomb + line wide sweep','rainbow + line laser','rainbow + bomb burst','edge-clipped compound','D2b secondary rainbow','80 bounded disco effects','sealed rollback and bonk','duet objective and terminal guards','craft excludes cascades']},null,2));
+console.log(JSON.stringify({teachingOpenings:100,craftUrgency:true,firstClearForecasts:forecasts,duetSetupOpenings:unpaired,duetLayouts:starts.size,openingDuetPairs:freebies,openingEdgesChecked:22400,openingBoards:legal,uniqueBoards:seen.size,reproducible:200,invalidRollback:invalid,simulatedTurns:turns,boardsStableAfterEveryMove:true,greedyWins:wins,modeStats,cascades,maxCascade,specialTests:['row+column','rainbow+color','double rainbow','bomb via bonk','one-use shuffle','forced deadlock recovery','four -> row','five -> rainbow','cross -> bomb','disco bonk dominant colour','cascade rainbow ignores stale target','symmetric compound plan','line crossfire','double bomb union','bomb + line wide sweep','rainbow + line laser','rainbow + bomb burst','edge-clipped compound','D2b secondary rainbow','80 bounded disco effects','sealed rollback and bonk','duet objective and terminal guards','craft excludes cascades']},null,2));

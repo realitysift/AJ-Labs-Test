@@ -1,4 +1,5 @@
 {
+  "teachingOpenings": 100,
   "craftUrgency": true,
   "firstClearForecasts": 200,
   "duetSetupOpenings": 4,
@@ -9,9 +10,9 @@
   "uniqueBoards": 200,
   "reproducible": 200,
   "invalidRollback": 200,
-  "simulatedTurns": 3487,
+  "simulatedTurns": 3462,
   "boardsStableAfterEveryMove": true,
-  "greedyWins": 124,
+  "greedyWins": 122,
   "modeStats": {
     "score": {
       "levels": 51,
@@ -19,7 +20,7 @@
     },
     "collect": {
       "levels": 51,
-      "wins": 29
+      "wins": 27
     },
     "unwrap": {
       "levels": 51,
@@ -34,7 +35,7 @@
       "wins": 3
     }
   },
-  "cascades": 1065,
+  "cascades": 1057,
   "maxCascade": 8,
   "specialTests": [
     "row+column",

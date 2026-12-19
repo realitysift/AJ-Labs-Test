@@ -11,25 +11,25 @@
     94,
     79,
     70,
-    75,
-    73
+    76,
+    67
   ],
-  "wins": 863,
+  "wins": 858,
   "byMode": {
     "score": [
-      227,
+      225,
       255
     ],
     "collect": [
-      219,
+      218,
       255
     ],
     "unwrap": [
-      200,
+      199,
       255
     ],
     "combo": [
-      185,
+      184,
       200
     ],
     "duet": [
@@ -48,10 +48,10 @@
   },
   "craft": {
     "games": 600,
-    "won": 484,
-    "missedGoal": 45,
+    "won": 480,
+    "missedGoal": 47,
     "missedCraft": 37,
-    "missedBoth": 34
+    "missedBoth": 36
   },
   "watch": {
     "142": 4,
@@ -59,7 +59,7 @@
     "178": 4
   },
   "zeroWins": [],
-  "turns": 13044,
+  "turns": 12989,
   "setups": 46,
   "landed": 46
 }

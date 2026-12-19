@@ -8,8 +8,8 @@
   "random": {
     "total": {
       "games": 1000,
-      "wins": 215,
-      "turns": 21236
+      "wins": 217,
+      "turns": 21150
     },
     "worlds": [
       {
@@ -24,8 +24,8 @@
       },
       {
         "games": 100,
-        "wins": 23,
-        "turns": 2273
+        "wins": 25,
+        "turns": 2350
       },
       {
         "games": 100,
@@ -60,29 +60,29 @@
       {
         "games": 100,
         "wins": 1,
-        "turns": 2073
+        "turns": 1910
       }
     ],
     "modes": {
       "score": {
         "games": 255,
-        "wins": 61,
-        "turns": 5310
+        "wins": 62,
+        "turns": 5278
       },
       "collect": {
         "games": 255,
         "wins": 62,
-        "turns": 5483
+        "turns": 5476
       },
       "unwrap": {
         "games": 255,
-        "wins": 52,
-        "turns": 5407
+        "wins": 53,
+        "turns": 5377
       },
       "combo": {
         "games": 200,
         "wins": 34,
-        "turns": 4276
+        "turns": 4259
       },
       "duet": {
         "games": 35,
@@ -200,8 +200,8 @@
   "greedy": {
     "total": {
       "games": 1000,
-      "wins": 659,
-      "turns": 16609
+      "wins": 657,
+      "turns": 16512
     },
     "worlds": [
       {
@@ -216,8 +216,8 @@
       },
       {
         "games": 100,
-        "wins": 84,
-        "turns": 1531
+        "wins": 87,
+        "turns": 1547
       },
       {
         "games": 100,
@@ -251,30 +251,30 @@
       },
       {
         "games": 100,
-        "wins": 35,
-        "turns": 1866
+        "wins": 30,
+        "turns": 1753
       }
     ],
     "modes": {
       "score": {
         "games": 255,
         "wins": 164,
-        "turns": 4391
+        "turns": 4356
       },
       "collect": {
         "games": 255,
         "wins": 172,
-        "turns": 4509
+        "turns": 4492
       },
       "unwrap": {
         "games": 255,
-        "wins": 168,
-        "turns": 4126
+        "wins": 166,
+        "turns": 4100
       },
       "combo": {
         "games": 200,
         "wins": 136,
-        "turns": 3028
+        "turns": 3009
       },
       "duet": {
         "games": 35,
@@ -285,9 +285,11 @@
     "noWins": [
       153,
       178,
+      182,
       183,
       191,
-      198
+      198,
+      200
     ]
   }
 }

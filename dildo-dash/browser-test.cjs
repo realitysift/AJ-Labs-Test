@@ -57,6 +57,10 @@ for(const l of [42,43,44]){
 await page.evaluate(()=>begin(61));
 assert(await page.locator('#duetGuide').isVisible());
 assert.equal(await page.evaluate(()=>st.turn),0);
+for(const [width,height] of [[320,568],[568,320],[667,375],[873,393],[393,873]]){
+  await page.setViewportSize({width,height});
+  assert(await page.locator('#duetGuide').evaluate(x=>x.scrollHeight<=x.clientHeight&&x.scrollWidth<=x.clientWidth),'guide fit '+width);
+}
 await page.locator('#duetStart').tap();
 assert.match(await page.locator('#message').innerText(),/gold-framed/);
 for(const [width,height] of [[320,568],[667,375],[873,393],[393,873]]){
@@ -96,6 +100,32 @@ assert(await page.evaluate(()=>hints.length===2&&hints.every(i=>st.board[i].s)))
 for(const i of await page.evaluate(()=>hints.slice()))await page.locator('.cell').nth(i).tap();
 await page.waitForFunction(()=>!locked);
 assert.equal(await page.evaluate(()=>st.progress),2);
+// L81 has the second teaching pair. Wait for a real timer, without spending a move.
+await page.evaluate(()=>begin(81));
+const initial81=await state();
+assert.equal(await page.locator('.cell.hint').count(),0);
+await page.waitForFunction(()=>hints.length===2,null,{timeout:9000});
+assert.deepEqual(await state(),initial81);
+assert(await page.evaluate(()=>hints.every(i=>st.board[i].s)));
+await page.locator('#duetHelp').tap();await page.locator('#lessonOn').uncheck();
+await page.locator('#duetStart').tap();await page.evaluate(()=>begin(81));
+assert(await page.evaluate(()=>!canTeach()&&!lessonTimer&&!hints.length));
+await page.locator('#hint').tap();assert.equal(await page.locator('.cell.hint').count(),2);
+await page.evaluate(()=>{$('lessonOn').checked=true;begin(81)});
+await page.locator('.cell').first().tap();
+assert(await page.evaluate(()=>selected===0&&!lessonTimer));
+await page.locator('.cell').first().tap();
+assert(await page.evaluate(()=>!!lessonTimer));
+await page.locator('#hammer').tap();
+assert(await page.evaluate(()=>hammerMode&&!lessonTimer));
+await page.evaluate(()=>begin(81));await page.locator('#mapBtn').tap();
+assert(await page.evaluate(()=>!canTeach()));
+await page.locator('#quit').tap();
+assert(await page.evaluate(()=>!lessonTimer&&!st));
+await page.evaluate(()=>begin(101));assert(await page.evaluate(()=>!lessonTimer));
+await page.locator('#duetHelp').tap();
+assert(!await page.locator('#lessonOption').isVisible());
+await page.locator('#duetStart').tap();
 await page.emulateMedia({reducedMotion:'no-preference'});
 await page.evaluate(()=>{begin(1);doSwap(...E.moves(st.board)[0])});
 await page.locator('#mapBtn').tap();await page.locator('#quit').tap();
@@ -140,4 +170,4 @@ if(process.env.CAMPAIGN==='1'){
   assert.deepEqual(await page.evaluate(()=>[save.unlocked,Object.keys(save.stars).length,Object.keys(save.best).length,world]),[200,200,200,9]);
   assert.equal(await page.locator('.level:disabled').count(),0);
 }
-assert.equal(errors.length,0);await browser.close();console.log(JSON.stringify({campaign,duetHelp44:true,duetGuide:true,midCascadeReload:true,quotaWarning:true,cancelAndKeyboard:true,leaveAndReplay:true,svgState:true,viewportsChecked:6,duet:true,craft:true,touchViewport:'393x873',tapValid:true,tapInvalidRollback:true,swipeValid:true,hint:true,bonk:true,shuffle:true,levelWinUnlockAndReload:true,landscape:'873x393 board and boosters fit; 1280x720 boosters fit',pageErrors:errors},null,2))})().catch(e=>{console.error(e);process.exit(1)});
+assert.equal(errors.length,0);await browser.close();console.log(JSON.stringify({campaign,idleLesson:true,duetHelp44:true,duetGuide:true,midCascadeReload:true,quotaWarning:true,cancelAndKeyboard:true,leaveAndReplay:true,svgState:true,viewportsChecked:6,duet:true,craft:true,touchViewport:'393x873',tapValid:true,tapInvalidRollback:true,swipeValid:true,hint:true,bonk:true,shuffle:true,levelWinUnlockAndReload:true,landscape:'873x393 board and boosters fit; 1280x720 boosters fit',pageErrors:errors},null,2))})().catch(e=>{console.error(e);process.exit(1)});
