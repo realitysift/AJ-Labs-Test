@@ -1,0 +1,1 @@
+PASS: UI initialization, tap swap, synthetic swipe, hint, booster, win modal, unlock, persisted data, map navigation (DOM shim only).
