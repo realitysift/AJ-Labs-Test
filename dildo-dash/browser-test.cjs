@@ -1,9 +1,23 @@
-const {chromium}=require('playwright'); const assert=require('node:assert/strict');const path=require('node:path');
+const {chromium}=require('playwright'); const assert=require('node:assert/strict');const testOrigin=require('./test-origin.cjs');
 (async()=>{let browser=await chromium.launch({executablePath:process.env.CHROMIUM||undefined,headless:true,args:['--no-sandbox']});
-const page=await browser.newPage({viewport:{width:393,height:873},isMobile:true,hasTouch:true,deviceScaleFactor:2,reducedMotion:process.env.PACED==='1'?'no-preference':'reduce'});let errors=[];page.on('pageerror',e=>errors.push(String(e)));await page.goto('file://'+path.join(__dirname,'Dildo-Dash.html'));
+const origin=await testOrigin();try{
+const page=await browser.newPage({viewport:{width:393,height:873},isMobile:true,hasTouch:true,deviceScaleFactor:2,reducedMotion:process.env.PACED==='1'?'no-preference':'reduce'});let errors=[];page.on('pageerror',e=>errors.push(String(e)));await page.goto(origin.url);
 assert.equal(await page.locator('.level').count(),20);assert.equal(await page.locator('.level:disabled').count(),19);
 await page.locator('#sound').tap();await page.locator('#continue').tap();assert.equal(await page.locator('.cell').count(),64);
 const rect=await page.locator('#board').boundingBox();assert(rect.x>=0&&rect.x+rect.width<=393&&rect.y+rect.height<=873);
+const shortScreens=[[568,320],[640,340],[640,360]];
+const checkScreen=async()=>{
+  const sizes=await page.evaluate(()=>{
+    const rects=q=>Array.from(document.querySelectorAll(q),e=>e.getBoundingClientRect()).filter(r=>r.width>0);
+    const buttons=rects('header button,.boost,#duetHelp'),cells=rects('.cell');
+    const fits=r=>r.left>=0&&r.top>=0&&r.right<=innerWidth+.1&&r.bottom<=innerHeight+.1;
+    return {visible:[...buttons,...cells,...rects('#board,.hud,#message')].every(fits),
+      targets:buttons.length>=5&&buttons.every(r=>Math.min(r.width,r.height)>=44),
+      tiles:cells.length===64&&cells.every(r=>Math.min(r.width,r.height)>=24),
+      scrolled:scrollY!==0||scrollX!==0,clip:$('message').scrollHeight>$('message').clientHeight};
+  });
+  assert.deepEqual(sizes,{visible:true,targets:true,tiles:true,scrolled:false,clip:false},JSON.stringify([page.viewportSize(),sizes]));
+};
 const state=()=>page.evaluate(()=>({l:st.cfg.l,m:st.movesLeft,board:JSON.stringify(st.board),score:st.score,locked}));
 let before=await state();const invalid=await page.evaluate(()=>{for(let i=0;i<64;i++){for(let j of [i+1,i+8])if(DashEngine.adjacent(i,j)&&!DashEngine.legalMove(st.board,i,j))return [i,j]}});
 await page.locator('.cell').nth(invalid[0]).tap();await page.locator('.cell').nth(invalid[1]).tap();assert.deepEqual(await state(),before);
@@ -33,7 +47,7 @@ await page.evaluate(()=>{
   for(let i=0;i<24;i++)st.board[i]=E.tile(i%6,['row','col','bomb',''][Math.floor(i/6)]);
   st.board[24]=E.tile(-1,'rainbow');render()
 });
-for(const [width,height] of [[320,568],[360,640],[393,873],[412,915],[873,393],[1280,720]]){
+for(const [width,height] of [...shortScreens,[320,568],[360,640],[393,873],[412,915],[873,393],[1280,720]]){
   await page.setViewportSize({width,height});
   const result=await page.evaluate(()=>{
     const marks=[...document.querySelectorAll('.special-mark')];
@@ -54,17 +68,29 @@ for(const l of [42,43,44]){
   assert.match(await page.locator('#message').innerText(),/Craft 1 more/);
   assert.deepEqual(await page.evaluate(()=>[$('bar').style.width,$('craftBar').style.width]),['100%','50%']);
 }
+for(const [width,height] of shortScreens){
+  await page.setViewportSize({width,height});
+  await page.evaluate(()=>begin(198));
+  await checkScreen();
+  const turn=await state();
+  const move=await page.evaluate(()=>E.moves(st.board,st.blockers)[0]);
+  for(const i of move)await page.locator('.cell').nth(i).tap();
+  await page.waitForFunction(()=>!locked);
+  assert.equal((await state()).m,turn.m-1);
+  await checkScreen();
+}
 await page.evaluate(()=>begin(61));
 assert(await page.locator('#duetGuide').isVisible());
 assert.equal(await page.evaluate(()=>st.turn),0);
-for(const [width,height] of [[320,568],[568,320],[667,375],[873,393],[393,873]]){
+for(const [width,height] of [...shortScreens,[320,568],[667,375],[873,393],[393,873]]){
   await page.setViewportSize({width,height});
   assert(await page.locator('#duetGuide').evaluate(x=>x.scrollHeight<=x.clientHeight&&x.scrollWidth<=x.clientWidth),'guide fit '+width);
 }
 await page.locator('#duetStart').tap();
 assert.match(await page.locator('#message').innerText(),/gold-framed/);
-for(const [width,height] of [[320,568],[667,375],[873,393],[393,873]]){
+for(const [width,height] of [...shortScreens,[320,568],[667,375],[873,393],[393,873]]){
   await page.setViewportSize({width,height});
+  await checkScreen();
   const help=await page.locator('#duetHelp').boundingBox(),foot=await page.locator('.foot').boundingBox();
   assert(help.height>=44&&help.width>=44&&help.x>=0&&help.x+help.width<=width);
   assert(foot.y+foot.height<=height,'Duet boosters fit '+width);
@@ -108,10 +134,20 @@ await page.waitForFunction(()=>hints.length===2,null,{timeout:9000});
 assert.deepEqual(await state(),initial81);
 assert(await page.evaluate(()=>hints.every(i=>st.board[i].s)));
 await page.locator('#duetHelp').tap();await page.locator('#lessonOn').uncheck();
-await page.locator('#duetStart').tap();await page.evaluate(()=>begin(81));
+await page.locator('#duetStart').tap();
+await page.reload();
+assert.equal(await page.locator('#lessonOn').isChecked(),false);
+await page.evaluate(()=>begin(81));
 assert(await page.evaluate(()=>!canTeach()&&!lessonTimer&&!hints.length));
 await page.locator('#hint').tap();assert.equal(await page.locator('.cell.hint').count(),2);
-await page.evaluate(()=>{$('lessonOn').checked=true;begin(81)});
+const hintText=await page.locator('#message').innerText();
+await page.locator('.cell').first().tap();
+assert.equal(await page.locator('.cell.hint').count(),0);
+assert.notEqual(await page.locator('#message').innerText(),hintText);
+await page.locator('#duetHelp').tap();await page.locator('#lessonOn').check();
+await page.locator('#duetStart').tap();await page.reload();
+assert.equal(await page.locator('#lessonOn').isChecked(),true);
+await page.evaluate(()=>begin(81));
 await page.locator('.cell').first().tap();
 assert(await page.evaluate(()=>selected===0&&!lessonTimer));
 await page.locator('.cell').first().tap();
@@ -170,4 +206,42 @@ if(process.env.CAMPAIGN==='1'){
   assert.deepEqual(await page.evaluate(()=>[save.unlocked,Object.keys(save.stars).length,Object.keys(save.best).length,world]),[200,200,200,9]);
   assert.equal(await page.locator('.level:disabled').count(),0);
 }
-assert.equal(errors.length,0);await browser.close();console.log(JSON.stringify({campaign,idleLesson:true,duetHelp44:true,duetGuide:true,midCascadeReload:true,quotaWarning:true,cancelAndKeyboard:true,leaveAndReplay:true,svgState:true,viewportsChecked:6,duet:true,craft:true,touchViewport:'393x873',tapValid:true,tapInvalidRollback:true,swipeValid:true,hint:true,bonk:true,shuffle:true,levelWinUnlockAndReload:true,landscape:'873x393 board and boosters fit; 1280x720 boosters fit',pageErrors:errors},null,2))})().catch(e=>{console.error(e);process.exit(1)});
+// The deliverable is one HTML file. Exercise it separately with no HTTP access.
+const offline=await browser.newPage({viewport:{width:568,height:320},isMobile:true,hasTouch:true,reducedMotion:'reduce'});
+offline.on('pageerror',e=>errors.push(String(e)));
+const requests=[];
+offline.on('request',req=>{if(/^https?:/.test(req.url()))requests.push(req.url())});
+await offline.context().setOffline(true);
+await offline.goto(require('node:url').pathToFileURL(__dirname+'/Dildo-Dash.html').href);
+await offline.locator('#continue').tap();
+const swap=await offline.evaluate(()=>E.moves(st.board,st.blockers)[0]);
+for(const i of swap)await offline.locator('.cell').nth(i).tap();
+await offline.waitForFunction(()=>!locked&&st.turn===1);
+assert.deepEqual(requests,[]);
+assert(await offline.evaluate(()=>scrollY===0&&$('board').getBoundingClientRect().bottom<=innerHeight&&document.querySelector('.foot').getBoundingClientRect().bottom<=innerHeight));
+let landscapeOpenings=0;
+if(process.env.MATRIX==='1'){
+  // Exercise the standalone HTML, without waiting through 600 guide dialogs.
+  await offline.evaluate(()=>{save.sound=false;save.duetSeen=true});
+  for(const [width,height] of shortScreens){
+    await offline.setViewportSize({width,height});
+    landscapeOpenings+=await offline.evaluate(()=>{
+      const visible=r=>r.left>=0&&r.top>=0&&r.right<=innerWidth+.1&&r.bottom<=innerHeight+.1;
+      for(let l=1;l<=200;l++){
+        begin(l);showHint();
+        const controls=[...document.querySelectorAll('header button,.boost,#duetHelp')]
+          .map(e=>e.getBoundingClientRect()).filter(r=>r.width);
+        const tile=document.querySelector('.cell').getBoundingClientRect();
+        const message=$('message');
+        if(!visible($('board').getBoundingClientRect())||Math.min(tile.width,tile.height)<24||
+           controls.length<5||controls.some(r=>!visible(r)||Math.min(r.width,r.height)<44)||
+           message.scrollHeight>message.clientHeight||message.scrollWidth>message.clientWidth)
+          throw Error('Landscape failure '+innerWidth+'x'+innerHeight+' level '+l);
+      }
+      return 200;
+    });
+  }
+}
+assert.deepEqual(requests,[]);
+await offline.close();
+assert.equal(errors.length,0);console.log(JSON.stringify({campaign,landscapeOpenings,offlineFileSwap:true,idleLesson:true,duetHelp44:true,duetGuide:true,midCascadeReload:true,quotaWarning:true,cancelAndKeyboard:true,leaveAndReplay:true,svgState:true,viewportsChecked:9,idleOptOutReload:true,narrowTouch:true,duet:true,craft:true,touchViewport:'393x873',tapValid:true,tapInvalidRollback:true,swipeValid:true,hint:true,bonk:true,shuffle:true,levelWinUnlockAndReload:true,landscape:'873x393 board and boosters fit; 1280x720 boosters fit',pageErrors:errors},null,2))}finally{await browser.close();await origin.close()}})().catch(e=>{console.error(e);process.exit(1)});

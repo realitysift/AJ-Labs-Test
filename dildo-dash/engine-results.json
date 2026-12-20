@@ -10,9 +10,9 @@
   "uniqueBoards": 200,
   "reproducible": 200,
   "invalidRollback": 200,
-  "simulatedTurns": 3462,
+  "simulatedTurns": 3477,
   "boardsStableAfterEveryMove": true,
-  "greedyWins": 122,
+  "greedyWins": 123,
   "modeStats": {
     "score": {
       "levels": 51,
@@ -20,7 +20,7 @@
     },
     "collect": {
       "levels": 51,
-      "wins": 27
+      "wins": 28
     },
     "unwrap": {
       "levels": 51,
@@ -35,7 +35,7 @@
       "wins": 3
     }
   },
-  "cascades": 1057,
+  "cascades": 1061,
   "maxCascade": 8,
   "specialTests": [
     "row+column",

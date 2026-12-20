@@ -1,9 +1,10 @@
 'use strict';
 // Each case uses disposable Chromium local storage. No access to player profiles.
 const {chromium}=require('playwright'),assert=require('node:assert/strict');
-const {pathToFileURL}=require('node:url');
+const testOrigin=require('./test-origin.cjs');
 (async()=>{
   const browser=await chromium.launch({executablePath:process.env.CHROMIUM||undefined,args:['--no-sandbox']});
+  const origin=await testOrigin();
   try{
     let p,context;
     const errors=[];
@@ -23,7 +24,7 @@ const {pathToFileURL}=require('node:url');
         if(location.hash!=='#fixture')return;
         for(const [k,v] of Object.entries(data))localStorage.setItem(k,v);
       },entries);
-      await p.goto(pathToFileURL(__dirname+'/Dildo-Dash.html').href+'#fixture');
+      await p.goto(origin.url+'#fixture');
       await p.evaluate(()=>history.replaceState(null,'',location.href.split('#')[0]));
       assert.deepEqual(await p.evaluate(()=>({...localStorage})),entries,'initial fixture');
     };
@@ -31,6 +32,7 @@ const {pathToFileURL}=require('node:url');
       const snapshot=()=>p.evaluate(()=>({...localStorage}));
       const expected=await snapshot();
       await p.reload();
+      assert.equal(p.url(),origin.url);
       assert.deepEqual(await snapshot(),expected,'exact storage after reload');
     };
     for(const raw of [broken,'{"unlocked":201}','{"unlocked":0}','{"unlocked":"2"}','null','']){
@@ -87,5 +89,5 @@ const {pathToFileURL}=require('node:url');
     assert.equal(await read(main),newer);
     assert.deepEqual(errors,[]);
     console.log('PASS invalid roots (6), partial recovery, backup collision and exhaustion, both quota faults and retry, backup readback, changed save, blocked read');
-  }finally{await browser.close()}
+  }finally{await browser.close();await origin.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});
