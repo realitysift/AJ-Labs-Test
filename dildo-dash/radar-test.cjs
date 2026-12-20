@@ -46,6 +46,16 @@ console.table(results);
   const p=await browser.newPage({viewport:{width:320,height:568},hasTouch:true,isMobile:true,reducedMotion:'reduce'});
   p.on('pageerror',e=>errors.push(String(e)));await p.goto(origin.url);
   await p.evaluate(()=>{save.unlocked=45;save.sound=false;save.duetSeen=true;save.idleHints=false;persist();showMap()});
+  // A return target must be operable and in view, not just present in the DOM.
+  const focused=async selector=>{
+   const focus=await p.evaluate(()=>{
+    const el=document.activeElement,r=el.getBoundingClientRect();
+    return {name:el.id||el.dataset.i||el.tagName,
+     visible:!el.matches(':disabled')&&!el.closest('[inert]')&&r.width>0&&r.height>0&&
+      r.left>=0&&r.top>=0&&r.right<=innerWidth+.1&&r.bottom<=innerHeight+.1};
+   });
+   assert.deepEqual(focus,{name:selector,visible:true});
+  };
   const persisted=()=>p.evaluate(()=>[JSON.stringify(save),localStorage.getItem(SAVE_KEY)]);
   const before=await persisted();
   for(const [width,height] of [[320,568],[280,653],[568,320]]){
@@ -61,7 +71,9 @@ console.table(results);
    assert.equal(await p.locator('#demo.paired').count(),1);
    const name=await p.locator('#demo button').nth(6).evaluate(el=>getComputedStyle(el).animationName);
    assert.equal(name,reduced?'none':'pairPop');
-   await p.tap('#schoolClose');assert.deepEqual(await persisted(),before);
+   await p.tap('#schoolClose');await focused('practice');
+   await p.keyboard.press('Enter');await p.keyboard.press('Escape');
+   await focused('practice');assert.deepEqual(await persisted(),before);
   }
   await p.evaluate(()=>begin(81));
   assert.equal(await p.locator('.radar-pair').count(),2);
@@ -113,7 +125,7 @@ console.table(results);
   });
   assert.match(await p.innerText('#recap'),/Move 1.*Row/);
   assert.equal(await p.locator('#recap svg').count(),2);
-  await p.tap('#modalMain');assert.equal(await p.evaluate(()=>st.turn),0);
+  await p.tap('#modalMain');await focused('0');assert.equal(await p.evaluate(()=>st.turn),0);
   // Real turns. Ignore ready pairs, prefer setups and otherwise take the first ordinary swap.
   const missed=await p.evaluate(async()=>{
    delete save.attempts[121];begin(121);
@@ -156,6 +168,56 @@ console.table(results);
   assert.equal(await p.innerText('#recap'),'');
   assert.equal(await p.locator('#recap').isVisible(),false);
   await p.evaluate(()=>begin(42));assert.equal(await p.locator('[class*="radar-"]').count(),0);
-  assert.deepEqual(errors,[]);console.log('PASS isolated practice, pair, setup, loss recap, retry and non-Duet reset');
+  // Exercise the real map and modal handlers. Use one remaining turn to
+  // produce the same missed opportunity with all three radar preferences.
+  for(const [width,height] of [[320,568],[568,320]]){
+   await p.setViewportSize({width,height});
+   await p.evaluate(()=>{
+    save.unlocked=61;save.duetSeen=false;$('lessonOn').checked=false;
+    save.idleHints=false;showMap();
+   });
+   await focused('continue');
+   await p.keyboard.press('Enter');assert(await p.isVisible('#duetGuide'));
+   assert.match(await p.innerText('#lessonOption'),/Even with Radar off/i);
+   if(width===320)await p.keyboard.press('Escape');else await p.tap('#duetStart');
+   await focused('0');
+   await p.tap('#duetHelp');await p.tap('#duetStart');await focused('duetHelp');
+   await p.keyboard.press('Enter');await p.keyboard.press('Escape');await focused('duetHelp');
+   await p.tap('#mapBtn');await p.tap('#stay');await focused('mapBtn');
+   await p.tap('#mapBtn');await p.tap('#quit');await focused('continue');
+   for(const [mode,exit] of [['hearts','Escape'],['full','Enter'],['off','tap']]){
+    await p.tap('#continue');await focused('0');
+    await control.selectOption(mode);
+    await p.evaluate(async()=>{
+     if(cue?.reason!=='pair')throw Error('expected teaching pair');
+     st.movesLeft=1;
+     await doSwap(...E.moves(st.board,st.blockers).find(([a,b])=>!st.board[a].s&&!st.board[b].s));
+    });
+    await focused('modalMain');
+    assert.equal(await p.isVisible('#recap'),mode!=='off');
+    if(mode==='off'){
+     assert.equal(await p.innerText('#recap'),'');
+     assert.equal(await p.evaluate(()=>!!st.missed),false);
+    }
+    if(exit==='tap')await p.tap('#modalAlt');
+    else{
+     if(exit==='Enter'){await p.keyboard.press('Tab');await focused('modalAlt')}
+     await p.keyboard.press(exit);
+    }
+    await focused('continue');
+    assert(await p.evaluate(()=>view==='map'&&!$('leave').open&&!$('app').inert));
+   }
+   await p.tap('#continue');await control.selectOption('hearts');
+   await p.evaluate(async()=>{
+    await doSwap(...E.moves(st.board,st.blockers).find(([a,b])=>!st.board[a].s&&!st.board[b].s));
+   });
+   assert(await p.evaluate(()=>!!st.missed));
+   await control.selectOption('off');await control.selectOption('full');
+   assert.equal(await p.evaluate(()=>!!st.missed),false);
+   await p.evaluate(()=>end({won:true,stars:1}));
+   await p.keyboard.press('Enter');await focused('0');
+   assert.equal(await p.evaluate(()=>st.cfg.l),62);
+  }
+  assert.deepEqual(errors,[]);console.log('PASS practice, radar choices, guide, focus return, early and recent losses, retry, next level and Off suppression');
  }finally{await browser.close();await origin.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

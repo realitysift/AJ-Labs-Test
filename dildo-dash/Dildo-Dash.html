@@ -193,7 +193,7 @@ header .small{min-width:44px;min-height:44px}
 <g fill="#fff" text-anchor="middle" font-size="12" font-weight="bold"><text x="67" y="88">Clear below</text><text x="243" y="88">Swap the pair</text></g></svg>
 <p>2. Swap the gold-framed pair when the rocket drops. Make two pairs to win.</p>
 <p><b>Hearts</b> mark pairs. <b>Full</b> adds setup swaps. Hints show solid outlines.</p>
-<label id="lessonOption"><input type="checkbox" id="lessonOn" checked>Idle hint after 6s • L61 &amp; L81</label>
+<label id="lessonOption"><input type="checkbox" id="lessonOn" checked>6s idle hint · Even with Radar off</label>
 <button class="primary" id="duetStart" autofocus>Right, let’s mingle</button></dialog>
 <dialog id="leave" class="dialog" aria-labelledby="leaveTitle"><h2 id="leaveTitle">Back to the drawer?</h2><p>This round will reset. You’ll get the same opening board when you return.</p><button id="stay" autofocus class="primary">Keep playing</button><button id="quit" class="secondary">Leave level</button></dialog>
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalCopy recap"><div class="dialog"><div id="modalStars" class="bigstars"></div><h2 id="modalTitle"></h2><p id="modalCopy"></p><div id="recap" hidden></div><button id="modalMain" class="primary"></button><button id="modalAlt" class="secondary">Back to map</button></div></div>
@@ -620,7 +620,12 @@ function pick(a){return a[Math.floor(Math.random()*a.length)]}
 let boardIndex=0,invalidNotice=false;
 function say(t){invalidNotice=false;$('message').textContent=t}
 function tone(freq=440,dur=.085,vol=.035){if(!save.sound)return;try{audio??=new (window.AudioContext||window.webkitAudioContext)();if(audio.state==='suspended')audio.resume();const o=audio.createOscillator(),g=audio.createGain();o.type='sine';o.frequency.setValueAtTime(freq,audio.currentTime);o.frequency.exponentialRampToValueAtTime(freq*1.35,audio.currentTime+dur);g.gain.setValueAtTime(vol,audio.currentTime);g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+dur);o.connect(g);g.connect(audio.destination);o.start();o.stop(audio.currentTime+dur)}catch{}}
-function showMap(){lastTap=null;$('app').classList.remove('playing');token++;view='map';locked=false;st=null;armLesson();gesture=null;$('app').inert=false;$('modal').classList.remove('open');$('game').style.display='none';$('game').classList.remove('active');$('map').style.display='block';$('mapBtn').disabled=true;world=Math.floor((save.unlocked-1)/20);renderMap()}
+function showMap(){
+  const returning=view==='game';
+  lastTap=null;$('app').classList.remove('playing');token++;view='map';locked=false;st=null;armLesson();gesture=null;$('app').inert=false;$('modal').classList.remove('open');$('game').style.display='none';$('game').classList.remove('active');$('map').style.display='block';$('mapBtn').disabled=true;world=Math.floor((save.unlocked-1)/20);renderMap();
+  // Only gameplay exits transfer focus. Startup and save previews stay put.
+  if(returning)$('continue').focus();
+}
 function renderMap(){$('practice').hidden=world<2||save.unlocked<41;const completed=Object.keys(save.stars).filter(k=>save.stars[k]>0).length;$('progress').textContent=completed+' / 200 cleared';$('world').textContent=(world+1)+'. '+worlds[world];$('prev').disabled=world===0;$('next').disabled=world===9;$('continue').textContent=save.unlocked===1?'Start the chaos':'Continue • Level '+save.unlocked;const root=$('levels');root.replaceChildren();for(let i=world*20+1;i<=world*20+20;i++){const b=document.createElement('button');b.className='level'+(i<=save.unlocked?' unlocked':'')+(i===save.unlocked?' current':'');b.disabled=i>save.unlocked;b.setAttribute('aria-label','Level '+i+(b.disabled?', locked':''));b.append(document.createTextNode(b.disabled?'🔒':i));let s=document.createElement('span');s.className='stars';s.textContent='★'.repeat(save.stars[i]||0)+'☆'.repeat(3-(save.stars[i]||0));b.append(s);b.onclick=()=>begin(i);root.append(b)}}
 // Tiny scripted lesson. Isolated from level seeds, attempts and player storage.
 function lesson(step=0,picked=-1){
@@ -653,6 +658,7 @@ $('radarToggle').onchange=()=>{
   const mode=$('radarToggle').value;
   if(mode==='hearts')delete save.radarOn;
   else save.radarOn=mode==='full';
+  if(mode==='off')delete st.missed;
   persist();render();
 };
 function paintCells(root,frame){
@@ -789,11 +795,15 @@ function starterTip(l){
 }
 function begin(l){lastTap=null;$('app').classList.add('playing');boardIndex=0;window.scrollTo?.(0,0);token++;view='game';gesture=null;selected=-1;reserve=[];hints=[];hammerMode=false;locked=false;const attempt=save.attempts[l]||0;st=E.create(l,attempt);cue=E.radar(st);st.attempt=attempt;$('map').style.display='none';$('game').style.display='block';$('game').classList.add('active');$('mapBtn').disabled=false;$('app').inert=false;$('modal').classList.remove('open');const duet=st.cfg.mode==='duet';
 $('tutorial').classList.toggle('duet',duet);$('basicTip').hidden=duet;$('duetTip').hidden=!duet;
-$('tutorial').classList.toggle('hide',l>2&&!duet);say(st.cfg.mode==='duet'?'Swap gold-framed neighbours twice. Double date!':st.cfg.world===1?starterTip(l):st.cfg.required?'Craft gold-framed toys on your swap, before cascades.':st.cfg.mode==='combo'?'Match 4, 5 or a cross for a gold-framed toy.':st.blockers.some(Boolean)?'Stripes won’t budge. Match through them!':pick(messages.start));render();tone(320);if(l===61&&!save.duetSeen)showDuetGuide()}
+$('tutorial').classList.toggle('hide',l>2&&!duet);say(st.cfg.mode==='duet'?'Swap gold-framed neighbours twice. Double date!':st.cfg.world===1?starterTip(l):st.cfg.required?'Craft gold-framed toys on your swap, before cascades.':st.cfg.mode==='combo'?'Match 4, 5 or a cross for a gold-framed toy.':st.blockers.some(Boolean)?'Stripes won’t budge. Match through them!':pick(messages.start));render();tone(320);
+  // Give the automatic lesson a visible return target before it opens.
+  $('board').children[boardIndex].focus({preventScroll:true});
+  if(l===61&&!save.duetSeen)showDuetGuide();
+}
 const delay=ms=>new Promise(r=>setTimeout(r,matchMedia('(prefers-reduced-motion: reduce)').matches?0:ms));
 async function showOutcome(res){recordResult(res);let my=token;locked=true;selected=-1;reserve=[];hints=[];hammerMode=false;for(const f of res.frames){if(my!==token||!st)return;render(f);if(f.type==='clear'){tone(350+Math.min(f.chain,7)*85);if(f.chain>2)say(pick(messages.big));else if(f.chain>1)say(pick(messages.combo))}else if(f.type==='shuffle')say(pick(messages.shuffle));await delay(f.type==='clear'?180:f.type==='fall'?105:90)}
 if(my!==token||!st)return;locked=false;cue=E.radar(st);render();if(res.won||res.lost)end(res);else if(st.cfg.l===61&&$('lessonOn').checked&&st.progress===1&&(res.combo||E.advice(st)?.reason==='pair'))showHint();else if(craftPending(st))say('Goal met! Craft '+(st.cfg.required-st.made)+' more. Match 4+ on your swap.');else if(res.combo)say(({"disco-all":'DISCO INFERNO! The entire drawer!',"disco-laser":'Laser disco! Absolutely irresponsible.',"disco-burst":'Disco fireworks! Mind the neighbours.',"disco-colour":'Disco Dong! Colour confiscated.',"double-bonk":'DOUBLE BONK! The council has been informed.',"wide-wobble":'WIDE WOBBLE! Clear the vicinity.',crossfire:'CROSSFIRE! A magnificent mess.'})[res.combo]||pick(messages.combo));else if(res.chain>=2)say(pick(messages.combo));else if(res.chain===1)say(pick(['A tidy bit of business.','Mind the good cushions!','That’s the Argos warranty void.','Honk if you’re rechargeable.','The vicar’s asked for a go.']))}
-async function doSwap(a,b){if(locked||!st||st.ended)return;if(hints.length)say('Here goes…');reserve=[];hints=[];const missed=cue?.reason==='pair'&&!(st.board[a]?.s&&st.board[b]?.s)?
+async function doSwap(a,b){if(locked||!st||st.ended)return;if(hints.length)say('Here goes…');reserve=[];hints=[];const missed=save.radarOn!==false&&cue?.reason==='pair'&&!(st.board[a]?.s&&st.board[b]?.s)?
   {turn:st.turn+1,move:cue.move,tiles:cue.move.map(i=>st.board[i])}:null;
 const res=E.play(st,a,b);if(missed&&res.valid)st.missed=missed;selected=-1;if(!res.valid){tone(110,.10);say(st.blockers[a]||st.blockers[b]?'Still wrapped, mate. Match through the stripes!':pick(messages.invalid));invalidNotice=true;render();for(const i of [a,b])if(E.adjacent(a,b))$('board').children[i].classList.add('invalid');return}tone(280);await showOutcome(res)}
 function select(i){if(locked||!st||st.ended)return;if(hammerMode){let res=E.bonk(st,i);if(res.valid){showOutcome(res);say('BONK! Straight to novelty jail.')}return}if(selected===i){selected=-1;say('Hands off. As you were.');render();return}if(selected>=0&&E.adjacent(selected,i)){doSwap(selected,i);return}if(invalidNotice||hints.length||selected>=0)say('Toy picked. Tap a neighbour or tap again to cancel.');
@@ -815,7 +825,7 @@ function iconFor(tile){
 function recap(res){
   const box=$('recap'),m=st.missed;
   box.hidden=true;box.replaceChildren();
-  if(res.won||!m)return;
+  if(res.won||!m||save.radarOn===false)return;
   const [a,b]=m.move,dir=b===a+1?'right':'down';
   box.hidden=false;
   box.innerHTML=(st.turn-m.turn>=5?'Earlier · move ':'Move ')+m.turn+' · Row '+(1+(a>>3))+', column '+(1+a%8)+
