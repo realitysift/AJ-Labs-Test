@@ -1,4 +1,4 @@
-# Dildo Dash overnight project register
+# Dildo Dash project register
 Authoritative ownership and immutable handoff evidence: native Concord workspace github.com/realitysift/aj-labs-test. This file is a recoverable project index, not a second ownership service. Branch dildo-dash-trial only.
 | Round | Source / evidence checkpoint | Research | Developer evidence | Independent QA |
 |---|---|---|---|---|
@@ -15,7 +15,8 @@ Authoritative ownership and immutable handoff evidence: native Concord workspace
 | 11 | 28b2e9566824289fcbf19e045b2a7175dae96366 | RESEARCH-ROUND11.md on backup recovery, input errors, contextual help and non-colour cues | QA-ROUND11.md. PASS 12 consecutive imports, repair, 200 campaign wins saved, 600 offline landscape openings. W2 random 610 to 481 and greedy 889 to 917 per 1,000. | [Claude #24](https://github.com/realitysift/AJ-Labs-Test/issues/24#issuecomment-7880537150) on 1460496661a6edb1fc7ea264b489276d18090a40. PASS regressions, save rotation and W2. P3 radar strength and paste tolerance. P4 recap and practice feedback. |
 | 12 | aa23291330e7e0eb3549f525e3e68a5b0738e215 | RESEARCH-ROUND12.md on assistance choice, quoting, soft hyphens, motion and focus | QA-ROUND12.md. PASS 200 campaign wins saved, 600 offline landscape openings, 17 paste variants, 32 loss layouts. Duet wins Off / Hearts / Full 0 / 217 / 369 per 420. | [Claude #25](https://github.com/realitysift/AJ-Labs-Test/issues/25#issuecomment-7881201963) on 5ff069076ed5bcaa2ddb11787e0d4ab5e47a78c4. PASS regressions, DD1 and radar. No P1–P3. P4 focus loss and unwanted Off recap. |
 | 13 | bef138efd2ef56fe8357b029089f699967c6e749 | RESEARCH-ROUND13.md on focus order, visibility and dialog return | QA-ROUND13.md and RELEASE-NOTES.md. PASS 200 saved campaign wins, 600 offline landscape openings, 1,000 board and map focus transitions each. Radar Off suppresses recaps. | [Claude #26](https://github.com/realitysift/AJ-Labs-Test/issues/26#issuecomment-7881853793) on 9c593a86f07963ba50f3f232a5f84986be6dc162. PASS both R12 fixes and all suites. No P1–P4 defects. Optional late Duet guide hint with Radar Off. |
-| 14 | a50211b9418120437e826a897fececed1c3ffdb9 | RESEARCH-ROUND14.md on independent puzzle assistance and verifying guide controls | QA-ROUND14.md and RELEASE-NOTES.md. PASS 168 guide checks, 35 recap checks, five JSON comparisons, 200 campaign wins saved, 600 offline openings and cross-file transfer. | PENDING DD-OVERNIGHT-QA-R14. Final candidate tip in native completion and issue. No further development slots. |
+| 14 | a50211b9418120437e826a897fececed1c3ffdb9 | RESEARCH-ROUND14.md on independent puzzle assistance and verifying guide controls | QA-ROUND14.md and RELEASE-NOTES.md. PASS 168 guide checks, 35 recap checks, five JSON comparisons, 200 campaign wins saved, 600 offline openings and cross-file transfer. | [Claude #27](https://github.com/realitysift/AJ-Labs-Test/issues/27#issuecomment-7882589104) approved private candidate 75ef5d8fd3fa1959d7b8299bc6e1370df96abd95 in headless Chromium. Overnight series complete. |
+| 15 | ad67b808acc0bfb566c1bfa6c1b79321c364c72a | RESEARCH-ROUND15.md · grid, keyboard, SVG and 50,000 raw draws | QA-ROUND15.md · 83 shaped levels, 10,000 live starts, 200 campaign wins saved, 28 losses, 600 offline openings, save compatibility and six policies. Short wins fell. Eventual random wins rose. | PENDING DD-DAY2-QA-R15. Native completion and issue identify the register-inclusive tip. |
 
 R2 HTML SHA256 a17bb7004a22e347cc747433cc05b77a2fd9f7bb6d0cc9f81e33beb70945c4b3. The final full handoff commit (including this register) is in the native developer completion record and corresponding GitHub issue; a commit cannot include its own full identity.
 
@@ -45,7 +46,13 @@ R13 HTML SHA-256 8c5345390bcd421d5ceb5349aa3885e043dca071c9ff6dd488ea1c448573b25
 
 R14 HTML SHA-256 89d6f9568a5f5956d4e0ee5f212b212c7439aa0c3f9dc1829dd76466efca896f. All five changed code, test, research and evidence files matched remote content and blob IDs on readback. The only game change governs opening demonstrations on later Duets.
 
-## Open checks
+## At the overnight freeze
 - DD1, local storage keys and engine frozen. Concurrent writes, file storage eviction and replaceable overflow snapshots remain limitations.
 - Independent final review needed for guide exits, keyboard and touch returns, Radar Off and independent idle lessons. No evidence of human learning from bot results.
 - Chromium only. TalkBack, physical Android, WebView restarts, device audio, packaging and human acceptance unverified. No public release.
+
+## Day two · DD-DAY2
+
+R15 · DD-DAY2-DEV-R15 · HTML SHA-256 cde954b45cb57264b49c3e56cd5d7f86ddcbf444d7264f77255211cf070736a3. All 14 source, test, result and evidence files at ad67b808acc0bfb566c1bfa6c1b79321c364c72a matched GitHub file contents and Git blob IDs on readback. This register is the only subsequent file in this handoff. Jay approved six bounded rounds after the overnight freeze. R14 remains available unchanged at 75ef5d8fd3fa1959d7b8299bc6e1370df96abd95.
+
+Wait for the independent review of the exact R15 tip before R16. Recheck the size and controls in gaps, gravity in the Waist, deterministic deadlock recovery and saves. Level 1 remains short in the hint study. Rework objectives with first-wave bulbs and deliberate crafts after QA. Watch Funnel 146, Square 197, eventual random wins and the late-world hint curve. The browser results leave human and device questions open.
