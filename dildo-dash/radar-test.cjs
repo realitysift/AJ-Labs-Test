@@ -87,6 +87,8 @@ console.table(results);
    assert.equal(await p.locator('.radar-pair').count(),mode==='off'?0:2);
    await p.evaluate(()=>begin(101));
    assert.equal(await p.locator('.radar-setup').count(),mode==='full'?2:0);
+   await p.tap('#duetHelp');await p.tap('#duetStart');
+   assert.equal(await p.locator('.cell.hint').count(),mode==='off'?0:2);
    await p.tap('#hint');assert.equal(await p.locator('.hint').count(),2);
    assert.equal(await p.locator('[class*="radar-"]').count(),0);
    assert.equal(await p.evaluate(()=>st.turn),0);

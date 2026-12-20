@@ -763,7 +763,7 @@ function dismissGuide(){
   if($('duetGuide').open)$('duetGuide').close();
   const idle=$('lessonOn').checked;
   if(!save.duetSeen||save.idleHints!==idle){save.duetSeen=true;save.idleHints=idle;persist()}
-  if(st&&st.cfg.mode==='duet'&&st.turn===0&&($('lessonOption').hidden||$('lessonOn').checked))showHint();
+  if(st&&st.cfg.mode==='duet'&&st.turn===0&&($('lessonOption').hidden ? save.radarOn!==false : idle))showHint();
 }
 $('duetStart').onclick=dismissGuide;
 $('duetGuide').addEventListener('cancel',e=>{e.preventDefault();dismissGuide()});

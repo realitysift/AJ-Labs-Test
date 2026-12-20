@@ -1,6 +1,6 @@
 # Dildo Dash · Private playtest notes and known limits
 
-AJ Labs · 20 December 2026 · Round 13 · 18+ comedy game
+AJ Labs · 20 December 2026 · Round 14 · 18+ comedy game
 
 Open **Dildo-Dash.html** in a browser that runs JavaScript. All 200 levels are in the file. The game needs no sign-in, purchase or network connection. Browser and device checks below describe the evidence for this build. Public release has not been approved.
 
@@ -8,7 +8,8 @@ Open **Dildo-Dash.html** in a browser that runs JavaScript. All 200 levels are i
 
 - Swipe between neighbours or tap two adjacent toys. Match three to clear them. Four makes a line blast, five a disco toy and a crossing match a bomb. Match through stripes to unwrap them.
 - When the goal includes Craft, make the special on your own swap. Cascades do not count towards Craft. Finish with more moves left for extra stars.
-- On a Duet, swap two adjacent specials. **Hearts** marks ready pairs by default. **Full** also suggests setups using the visible board. Refills can disrupt them. **Off** hides radar marks and missed-pair recaps. The six-second idle lesson on levels 61 and 81 has its own checkbox in **See how**. **Little nudge** remains unlimited.
+- On a Duet, swap two adjacent specials. **Hearts** marks ready pairs by default. **Full** also suggests setups using the visible board. Refills can disrupt them. **Off** hides radar marks and missed-pair recaps.
+- Want to read the rules without seeing a move? On levels 61 and 81, untick the six-second lesson in **See how**. That checkbox controls the opening demonstration and idle hints even with Radar off. On later Duets, set Radar to **Off** before opening **See how**. You can always ask for **Little nudge**.
 - Keyboard players can navigate tiles with arrow keys and select with Space or Enter. Leaving the result screen for the map now focuses Continue. Starting a board or retrying focuses the first tile.
 
 ## Keeping progress
