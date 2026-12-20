@@ -1,10 +1,15 @@
 'use strict';
-// CHROMIUM=... node sound-test.cjs. Offline Chromium, isolated storage.
+// CHROMIUM=... node sound-test.cjs [target.html]. Offline Chromium, isolated storage.
 // Vibration is instrumented, not a physical motor measurement.
 const assert=require('node:assert/strict'),{chromium}=require('playwright'),{pathToFileURL}=require('node:url');
+const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
+const target=path.resolve(process.argv[2]||path.join(__dirname,'Dildo-Dash.html'));
+const sha256=crypto.createHash('sha256').update(fs.readFileSync(target)).digest('hex');
+const url=pathToFileURL(target).href;
+if(process.env.EXPECT_SHA256)assert.equal(sha256,process.env.EXPECT_SHA256,'Unexpected sound test target');
 (async()=>{
  const browser=await chromium.launch({executablePath:process.env.CHROMIUM||undefined,args:['--no-sandbox']});
- const network=[],errors=[],report={};
+ const network=[],errors=[],report={target:path.basename(target),sha256};
  async function page(mode){
    const p=await browser.newPage({isMobile:true,hasTouch:true,viewport:{width:320,height:568}});
    p.on('pageerror',e=>errors.push(String(e)));
@@ -24,7 +29,7 @@ const assert=require('node:assert/strict'),{chromium}=require('playwright'),{pat
        resume(){return Promise.reject(Error('blocked'))}
      };
    },mode);
-   await p.goto(pathToFileURL(__dirname+'/Dildo-Dash.html').href);return p;
+   await p.goto(url);assert.equal(p.url(),url);return p;
  }
  try{
    const p=await page('normal');

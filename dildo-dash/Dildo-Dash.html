@@ -247,6 +247,44 @@ body{background:radial-gradient(ellipse 96% 470px at 85% 0,var(--ink),var(--deep
 .foot button{background:var(--deep);border-color:var(--tint)}
 @media(max-width:370px){.hero{padding:12px}.fare button{font-size:12px;padding:8px}.levels{gap:6px}.level{font-size:15px}.stop svg{width:12px;height:12px}}
 @media(max-height:500px) and (orientation:landscape){.playing #edition{font-size:8px}.playing #badge{width:15px;height:10px}}
+/* Reflow the map independently of the fixed game grid. Let reader spacing
+   and larger default type grow the card vertically without hiding actions. */
+.map .section,.fare,.ticketbar{flex-wrap:wrap}
+.map,.app:not(.playing) header{overflow-wrap:anywhere}
+#destination{font-size:clamp(max(23px,1.4375rem),7vw,max(34px,2.125rem));letter-spacing:normal}
+#notice{font-size:max(14px,.875rem)}
+#world{font-size:max(15px,.9375rem);min-width:0}
+.ticketbar,#progress,.map .legend{font-size:max(12px,.75rem)}
+.fare button,.map #practice{font-size:max(14px,.875rem);min-height:44px}
+.fare .primary{flex:2 1 11em}
+.fare .secondary{flex:1 1 6em}
+.worldnav button{flex:none}
+.levels{grid-template-columns:repeat(5,minmax(0,1fr))}
+.level{height:auto;min-width:0}
+@media(max-width:319px){
+ .app:not(.playing){padding-inline:10px}
+ .app:not(.playing) header{flex-wrap:wrap;gap:7px;justify-content:center;text-align:center}
+ .app:not(.playing) .age{max-width:none;font-size:10px}
+ .app:not(.playing) .settings{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+ .app:not(.playing) header .small{padding:5px 1px}
+ .hero{padding:10px}
+ .ticket{flex-direction:column-reverse}
+ #destination{max-width:100%;text-align:center}
+ #postmark{width:72px}
+ .fare{display:grid;grid-template-columns:minmax(0,1fr)}
+ .worldnav{display:grid;grid-template-columns:1fr 1fr}
+ #world{grid-row:1;grid-column:1/-1}
+ .levels{grid-template-columns:repeat(auto-fit,minmax(58px,1fr))}
+}
+.app:not(.playing) .brand{line-height:1.22}
+#destination,.ticketbar{line-height:1.4}
+#continue{scroll-margin-block:12px}
+@media(max-height:500px) and (orientation:landscape){
+ .hero{padding-block:10px}
+ #route{margin-block:7px}
+ #postmark{max-width:94px}
+ #notice{margin-block:6px}
+}
 </style></head>
 <body><svg aria-hidden="true" width="0" height="0" style="position:absolute"><defs><linearGradient id="gel0" x1="0" y1="0" x2=".93" y2=".4"><stop stop-color="#a60052"/><stop offset=".26" stop-color="#ff87c4"/><stop offset=".5" stop-color="#ff2881"/><stop offset=".8" stop-color="#ff2881"/><stop offset="1" stop-color="#a60052"/></linearGradient>
 <linearGradient id="gel1" x1="0" y1="0" x2=".93" y2=".4"><stop stop-color="#0053b4"/><stop offset=".26" stop-color="#82fbff"/><stop offset=".5" stop-color="#00c6ff"/><stop offset=".8" stop-color="#00c6ff"/><stop offset="1" stop-color="#0053b4"/></linearGradient>
