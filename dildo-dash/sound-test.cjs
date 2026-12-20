@@ -28,6 +28,13 @@ const assert=require('node:assert/strict'),{chromium}=require('playwright'),{pat
  }
  try{
    const p=await page('normal');
+   async function checkLabel(expected){
+     const button=p.locator('#sound');
+     assert.equal(await button.innerText(),expected);
+     assert((await button.getAttribute('aria-label')).startsWith(expected));
+     assert.equal(await p.getByRole('button',{name:new RegExp('^'+expected)}).count(),1);
+   }
+   await checkLabel('FX OFF');
    assert.deepEqual(await p.evaluate(()=>[save.sound,!!save.buzz,volume(),audio]),[false,false,65,null]);
    await p.tap('#mixer');await p.tap('#tryFx');
    assert.deepEqual(await p.evaluate(()=>[audio,pulses]),[null,[]]);
@@ -46,7 +53,7 @@ const assert=require('node:assert/strict'),{chromium}=require('playwright'),{pat
      });
      assert(box[0]&&box[1]<=1);report.layouts.push([width,height,...box]);
    }
-   await p.tap('#mixDone');await p.reload();
+   await p.tap('#mixDone');await p.reload();await checkLabel('FX ON');
    assert.deepEqual(await p.evaluate(()=>[save.sound,save.volume,save.buzz,audio]),[true,100,true,null]);
    await p.tap('#continue');await p.waitForFunction(()=>audio?.state==='running');
    await p.tap('#mixer');await p.keyboard.press('Escape');
@@ -94,7 +101,7 @@ const assert=require('node:assert/strict'),{chromium}=require('playwright'),{pat
    await p.tap('#mixer');await p.waitForFunction(()=>audio.state==='running'&&master.gain.value===1);
    await p.tap('#buzz');await p.locator('#volume').press('Home');await p.tap('#tryFx');
    assert.deepEqual(await p.evaluate(()=>[master.gain.value,!!save.buzz]),[0,false]);
-   await p.reload();assert.deepEqual(await p.evaluate(()=>[volume(),!!save.buzz]),[0,false]);
+   await p.reload();await checkLabel('FX 0%');assert.deepEqual(await p.evaluate(()=>[volume(),!!save.buzz]),[0,false]);
    await p.emulateMedia({reducedMotion:'reduce'});
    await p.tap('#continue');await p.waitForFunction(()=>audio?.state==='running');
    report.results=await p.evaluate(async()=>{

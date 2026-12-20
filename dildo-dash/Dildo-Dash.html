@@ -195,6 +195,58 @@ header .small{min-width:44px;min-height:44px}
  .app.playing .settings{gap:2px}
  .app.playing #mapBtn{padding-inline:4px}
 }
+/* Each postcard supplies the board surround and ink. Match, focus and
+   blocker states deliberately share the same visual language throughout. */
+body{background:radial-gradient(ellipse 96% 470px at 85% 0,var(--ink),var(--deep) 63%,#100e20)}
+.brand{color:var(--sun);text-shadow:0 2px var(--deep)}
+.brand em,.age,.worldlabel{color:var(--tint)}
+#badge{display:none}
+.playing .edition{display:flex;align-items:center;gap:4px}
+.playing #badge{display:block;width:19px;height:13px;flex:none}
+.playing #badge svg{display:block;width:100%}
+.playing #edition{font-weight:780;letter-spacing:0;line-height:1.04;font-size:10px}
+.hero{background:var(--deep);border:1px solid var(--tint);padding:16px;box-shadow:0 6px 0 #09071759}
+.ticket,.ticketbar,.fare{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ticketbar{font-size:12px;line-height:16px;font-weight:850;letter-spacing:1px;color:var(--sun)}
+#route{display:flex;gap:4px;margin:9px 0 14px}
+#route i{flex:1;background:#ffffff35;border-radius:4px;height:4px}
+#route i.open{background:var(--tint)}
+#route i.here{background:var(--sun);outline:1px solid var(--sun);outline-offset:2px}
+#destination{font-size:clamp(23px,7vw,34px);line-height:1.02;letter-spacing:-.04em;margin:0;color:white;max-width:62%}
+#postmark{position:relative;width:35%;max-width:130px;flex:none;isolation:isolate}
+#postmark:before{content:'';position:absolute;inset:2% 16%;border-radius:50%;background:var(--ink);border:1px dashed var(--tint);z-index:-1}
+#postmark svg{display:block;width:100%;filter:drop-shadow(0 3px 0 #0c081d66)}
+#postmark svg g>path:nth-child(even),#postmark svg g>circle:nth-child(even){fill:var(--sun)}
+#postmark [fill="none"]{fill:none!important}
+#notice{font-size:14px;line-height:1.33;margin:10px 0 14px;color:#fff4ed}
+.fare button,.worldnav button{min-height:44px;min-width:44px}
+.fare button{font-size:14px;margin:0;padding:10px}
+.fare .primary{flex:1}
+.primary,.level.current{background:var(--sun);color:#19122d;box-shadow:0 3px 0 var(--ink)}
+.secondary,.small{background:#241c36;color:#fff7ff;border-color:#aaa2bd}
+#world{font-size:15px}
+.worldnav{margin:8px 0}
+#progress,.legend{color:#e8dfef}
+.levels{gap:7px}
+.level{font-size:clamp(16px,4.7vw,23px);line-height:1.15;min-height:44px;padding:1px;gap:3px;border-radius:14px}
+.level.unlocked:not(.current){background:var(--deep);border-color:var(--tint)}
+.level:disabled{background:#201c2f;color:#c6bed7;border-color:#51485e;opacity:1;box-shadow:none}
+.level.current{outline:2px solid var(--sun);outline-offset:1px}
+.stop{display:flex;gap:3px;align-items:center}
+.stop svg{fill:currentColor;width:14px;height:14px;shape-rendering:crispEdges}
+.stars{color:var(--sun)}
+.level.current .stars{color:#362341}
+.map button:focus-visible,header button:focus-visible{outline:3px solid white;outline-offset:2px;box-shadow:0 0 0 3px #100e20}
+.visuallyHidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.stat{background:var(--deep);border-color:var(--ink)}
+.stat strong,.message{color:var(--sun)}
+.stat label{color:var(--tint)}
+.board{border-color:var(--tint);background:linear-gradient(145deg,var(--ink),#100e22 75%)}
+.cell:not(.selected,.hint,.reserve,.block){background:linear-gradient(145deg,#ffffff22,#0001),var(--ink)}
+.cell.pale:not(.selected,.hint,.reserve,.block){background:linear-gradient(145deg,#ffffff35,#fff1),var(--ink)}
+.foot button{background:var(--deep);border-color:var(--tint)}
+@media(max-width:370px){.hero{padding:12px}.fare button{font-size:12px;padding:8px}.levels{gap:6px}.level{font-size:15px}.stop svg{width:12px;height:12px}}
+@media(max-height:500px) and (orientation:landscape){.playing #edition{font-size:8px}.playing #badge{width:15px;height:10px}}
 </style></head>
 <body><svg aria-hidden="true" width="0" height="0" style="position:absolute"><defs><linearGradient id="gel0" x1="0" y1="0" x2=".93" y2=".4"><stop stop-color="#a60052"/><stop offset=".26" stop-color="#ff87c4"/><stop offset=".5" stop-color="#ff2881"/><stop offset=".8" stop-color="#ff2881"/><stop offset="1" stop-color="#a60052"/></linearGradient>
 <linearGradient id="gel1" x1="0" y1="0" x2=".93" y2=".4"><stop stop-color="#0053b4"/><stop offset=".26" stop-color="#82fbff"/><stop offset=".5" stop-color="#00c6ff"/><stop offset=".8" stop-color="#00c6ff"/><stop offset="1" stop-color="#0053b4"/></linearGradient>
@@ -210,8 +262,13 @@ header .small{min-width:44px;min-height:44px}
 <g id="shape5"><path d="M16 39 Q9 31 16 21 Q20 16 18 12 C15 1 32 -2 35 9 Q37 16 30 19 Q24 22 31 29 Q36 35 30 39 Z"/><path d="M17 21Q23 19 29 22 M14 29Q21 27 30 30" fill="none" stroke="#351542" stroke-opacity=".38" stroke-width="2.2"/><path d="M13 42Q14 38 19 37H29Q34 38 35 42Q34 46 24 46T13 42Z"/><ellipse cx="23" cy="8" rx="1.55" ry="3" transform="rotate(25 23 8)" fill="#fff" opacity=".8" stroke="none"/><path d="M17 41Q20 39 25 40" fill="none" stroke="#ffffff94" stroke-linecap="round" stroke-width="1.5"/></g>
 <g id="rocket"><path d="M16 33V14Q16 6 24 2Q32 6 32 14V33L36 42L24 38L12 42Z"/><path d="M24 8V32M19 14L24 8L29 14M19 26L24 32L29 26" stroke="#371740" stroke-width="3" stroke-linejoin="round" fill="none"/></g>
 <g id="bomb"><path d="M11 41Q5 34 9 14C12 0 23 5 24 14C25 5 36 0 39 14Q43 34 37 41Z"/><path d="M24 11L27 19L35 17L31 24L36 30L28 29L24 37L21 29L12 30L17 24L13 17L21 19Z" fill="#341738"/></g>
-<g id="disco"><path d="M14 39Q8 31 15 21Q6 5 24 2Q42 5 33 21Q40 31 34 39L37 44H11Z"/><path d="M24 8L27 20L36 23L27 26L24 36L21 26L12 23L21 20Z" fill="white" stroke="#3a1847"/></g></defs></svg><main class="app" id="app"><header><div><div class="brand">DILDO <em>DASH</em></div><div class="age">AJ LABS • PRIVATE 18+ COMEDY GAME</div></div><div class="settings"><button id="sound" class="small" aria-label="Sound effects" title="Toggle sound effects">OFF</button><button id="mixer" class="small" aria-label="Volume and vibration" aria-haspopup="dialog"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h3m6 0h9M3 18h9m6 0h3"/><circle cx="9" cy="6" r="3"/><circle cx="15" cy="18" r="3"/></svg></button><button id="mapBtn" class="small">Map</button></div></header><div role="status" id="saveWarning" hidden></div>
-<section class="map" id="map"><div class="hero"><span class="worldlabel">The Silicone Circuit</span><h1>Big moves.<br>Questionable taste.</h1><p>Match the colourful novelty toys. Collect outrageous variants. Try not to embarrass yourself.</p><button id="continue" class="primary">Start the chaos</button> <button id="backup" class="secondary">Save code</button></div><div class="section"><h2>Journey</h2><span id="progress" class="muted"></span></div><div class="worldnav"><button id="prev" class="small" aria-label="Previous world">‹</button><b id="world"></b><button id="next" class="small" aria-label="Next world">›</button></div><button id="practice" class="secondary" hidden>♥ Duet practice · No moves spent</button><div id="levels" class="levels"></div><div class="legend">200 original stages • No purchases • Completed rounds save in this browser when storage is available. Opening a downloaded file may lose progress on reload. Leaving mid-round restarts that board. If another tab saves, reload here before playing on.</div></section>
+<g id="disco"><path d="M14 39Q8 31 15 21Q6 5 24 2Q42 5 33 21Q40 31 34 39L37 44H11Z"/><path d="M24 8L27 20L36 23L27 26L24 36L21 26L12 23L21 20Z" fill="white" stroke="#3a1847"/></g></defs></svg><main class="app" id="app"><header><div><div class="brand">DILDO <em>DASH</em></div><div class="edition"><span id="badge" aria-hidden="true"></span><div class="age" id="edition" role="note">AJ LABS • PRIVATE 18+ COMEDY GAME</div></div></div><div class="settings"><button id="sound" class="small" aria-label="Sound effects" title="Toggle sound effects">OFF</button><button id="mixer" class="small" aria-label="Volume and vibration" aria-haspopup="dialog"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h3m6 0h9M3 18h9m6 0h3"/><circle cx="9" cy="6" r="3"/><circle cx="15" cy="18" r="3"/></svg></button><button id="mapBtn" class="small">Map</button></div></header><div role="status" id="saveWarning" hidden></div>
+<section class="map" id="map"><div class="hero">
+<div class="ticketbar"><span id="passport"></span><span id="localStars" role="img"></span></div>
+<div id="route" aria-hidden="true"></div>
+<div class="ticket"><h1 id="destination"></h1><div id="postmark" aria-hidden="true"></div></div>
+<p id="notice"></p>
+<div class="fare"><button id="continue" class="primary">Start the chaos</button> <button id="backup" class="secondary">Save code</button></div></div><div role="status" id="arrival" class="visuallyHidden"></div><div class="section"><h2>Journey</h2><span id="progress" class="muted"></span></div><div class="worldnav"><button id="prev" class="small" aria-label="Previous world">‹</button><b id="world"></b><button id="next" class="small" aria-label="Next world">›</button></div><button id="practice" class="secondary" hidden>♥ Duet practice · No moves spent</button><div id="levels" class="levels" role="group" aria-labelledby="destination world"></div><div class="legend">The tiny shape shows your board. Match 3 to pop, 4 to craft. • No purchases • Completed rounds save in this browser when storage is available. Opening a downloaded file may lose progress on reload. Leaving mid-round restarts that board. If another tab saves, reload here before playing on.</div></section>
 <section class="game" id="game"><div class="hud"><div class="stat"><label>Thrusts</label><strong id="moves">0</strong></div><div class="stat goal"><label id="levelLabel">Goal</label><strong id="goal"></strong></div><div class="stat"><label>Score</label><strong id="score">0</strong></div></div><div id="meters"><b id="mainLabel"></b><div class="scorebar"><i id="bar"></i></div><b id="craftLabel"></b><div aria-hidden="true" id="craftTrack" class="scorebar"><i id="craftBar"></i></div></div><div id="message" class="message" role="status" aria-live="polite"></div><div id="tutorial" class="tutorial hide"><span id="basicTip">Swipe or tap neighbours. Match 3 to pop, 4 for a rocket, 5 for disco. Crosses make bombs.</span><span id="duetTip" hidden><label id="radarControl"><span>Radar</span><select id="radarToggle" aria-label="Duet radar"><option value="hearts">Hearts</option><option value="full">Full</option><option value="off">Off</option></select></label><span id="radarText" role="status"></span><button class="small" id="duetHelp">See how</button></span></div><div class="board" id="board" role="group" aria-label="Match three board" aria-describedby="boardKeys"></div><span id="boardKeys" hidden>Use arrow keys to move. Enter or Space selects a toy. Pick its neighbour to swap. Tab goes to boosters.</span><div class="foot"><button id="hint" class="boost"><span>✦</span>Little nudge</button><button id="hammer" class="boost"><span>⚒ <b id="hammerCount">1</b></span>Bonk</button><button id="shuffle" class="boost"><span>⤨ <b id="shuffleCount">1</b></span>Good wiggle</button></div><div class="legend">Gold frames mark specials • ✦ Disco<span class="longName"> Dong</span> clears a colour • ↔ Row<span class="longName"> (Rocket Dong)</span> • ↕ Column<span class="longName"> (Tower of Power)</span> • ✶ Bomb<span class="longName"> (Double Trouble)</span>. Match or bonk stripes to unlock. Craft counts 4+ on your swap only.</div></section></main>
 <canvas hidden aria-hidden="true" id="sparks"></canvas>
 <dialog id="mix" class="dialog" aria-labelledby="mixTitle">
@@ -272,7 +329,7 @@ function layout(l){
   const chapter=Math.floor((l-1)/20),beat=(l-1)%20;
   const order=['Marquee','Waist','Funnel','Pocket'];
   const k=[5,6,8,10,12,14,15,18].indexOf(beat);
-  const name=({2:'Marquee',3:'Waist',4:'Funnel'})[l]||
+  const name=({2:'Marquee',3:'Waist',4:'Funnel',40:'Marquee',92:'Waist',164:'Waist',172:'Marquee',180:'Waist'})[l]||
     (k<0?'Square':order[(k+chapter+3)%4]);
   const rows=layouts[name],side=rows.length;
   const slots=rows.flatMap((w,y)=>Array.from({length:w},(_,x)=>y*N+(side-w)/2+x));
@@ -305,7 +362,7 @@ if(l===91)relief+=3;
 if(l===191||l===199)relief+=2;
 const funnel=shape.name==='Funnel'&&world>=3;
 // Late planning space. Identical brief on every retry.
-if([192,195,200].includes(l))relief+=2;
+if([92,151,164,172,180,192,195,200].includes(l))relief+=2;
 // Give the longer special-creation puzzles room for planning.
 if(mode==='combo'&&world<5&&(!compact||colors===6))relief+=2;
 const budget=l<=3?[18,18,17][l-1]:25-Math.floor((world+1)/2)+pace+(world===1?2:0)+(mode==='duet'?2:0)+allowance+curve+relief+(funnel?2:0);
@@ -325,20 +382,22 @@ const baseGoal=mode==='sign'?bulbs:!compact?quota:mode==='unwrap'?Math.min(quota
   small?quota+(mode==='combo'?1:2):
   mode==='collect'?Math.ceil(quota*.78)-(l===91?1:0):mode==='combo'?Math.max(3,quota-(funnel?2:1)):quota;
 // Wider boards can produce a special in almost every opening move.
-const comboFloor=compact?(colors===5?5:4):6;
-const target=mode==='combo'?Math.max(baseGoal,comboFloor):
+// Two early lessons emphasise making specials on the swap, not waiting for drops.
+const workshop=l===17||l===25;
+const comboFloor=workshop?5:compact?(colors===5?5:4):6;
+const target=l===92?baseGoal-1:mode==='combo'?Math.max(baseGoal,comboFloor):
   l===5?baseGoal+8:l===8?baseGoal+1:baseGoal;
 const goalColor=rnd(r,colors),blockers=Array(S).fill(0);
 const count=mode==='unwrap'?baseGoal+(compact?(l===9?4:3):5):mode!=='duet'&&world>0?(compact?2+step%2:2+Math.floor(world/2)+step%3):0;
 const slots=shape.slots.slice();
 for(let n=0;n<count;n++)blockers[slots.splice(rnd(r,slots.length),1)[0]]=1;
 // Only first-clear specials count toward Craft. Separate steps from the main quota.
-const required=mode==='sign'?(l===1?1:world<4?2:3):
+const required=workshop?4:mode==='sign'?(l===1?1:world<4?2:3):
   mode==='combo'?Math.min(target,compact&&colors===6&&world<4?2:3):
   l===7||l===8?4:[5,9,11].includes(l)?3:
   world===0?2:
   small&&mode==='unwrap'&&world<4?3:
-  mode==='duet'?3:[192,195,200].includes(l)?3:late>=5?4:late>=2?3:2;
+  mode==='duet'?3:[151,164,172,180,192,195,200].includes(l)?3:late>=5?4:late>=2?3:2;
 return {l,world,mode,shape,required:compact&&colors===6?Math.min(required,3):required,colors,moves,target,goalColor,blockers,seed:(0x1234567^Math.imul(l,0x45d9f3b))>>>0}}
 function runs(b){const out=[];for(let y=0;y<N;y++){for(let x=0;x<N;){let i=y*N+x,c=b[i]?.c,j=x+1;while(j<N&&c!=null&&c>=0&&b[y*N+j]?.c===c)j++; if(j-x>=3)out.push({dir:'h',ids:Array.from({length:j-x},(_,k)=>i+k)});x=j}}
 for(let x=0;x<N;x++){for(let y=0;y<N;){let i=y*N+x,c=b[i]?.c,j=y+1;while(j<N&&c!=null&&c>=0&&b[j*N+x]?.c===c)j++;if(j-y>=3)out.push({dir:'v',ids:Array.from({length:j-y},(_,k)=>i+N*k)});y=j}}return out}
@@ -555,7 +614,105 @@ root.DashEngine={settle,radarMode,radarSignal,radar,advice,preview,hint,N,S,COLO
 })(typeof globalThis!=='undefined'?globalThis:this);
 </script>
 <script id="ui">
-'use strict';const E=DashEngine,$=s=>document.getElementById(s),specialNames={row:'Rocket Dong',col:'Tower of Power',bomb:'Double Trouble',rainbow:'Disco Dong'},names=['Rose','Ice','Gold','Lime','Grape','Flame'],symbols=['●','◆','★','▲','✚','■'],colors=['#ff69b0','#50d9ea','#f6cb54','#83df74','#ad8aff','#ff8266'],worlds=['Silicone Street','The Wiggly Wharf','Dong Kong','Batteries Not Included','The Glitter Pit','The Bonk Borough','Rumble & Tumble','The Forbidden Drawer','The Golden Cabinet','Final Form'];
+'use strict';const E=DashEngine,$=s=>document.getElementById(s),specialNames={row:'Rocket Dong',col:'Tower of Power',bomb:'Double Trouble',rainbow:'Disco Dong'},names=['Rose','Ice','Gold','Lime','Grape','Flame'],symbols=['●','◆','★','▲','✚','■'],colors=['#ff69b0','#50d9ea','#f6cb54','#83df74','#ad8aff','#ff8266'];
+// Postcards from the Silicone Circuit. A place has its own skyline, punchline
+// and ink colours. Tile art, meanings and input targets stay constant.
+const places=[
+ ['Silicone Street','High St','351535','6b264c','ff9fc6','ffe29d',
+ 'The high street’s buzzing. Someone’s left the window display on.',
+ 'A standing ovation in the Post Office!',
+ 'Even the mannequins are blushing.',
+ '<path d="M12 46V23L31 9l19 14v23M52 50V16h30v34"/><path fill="var(--deep)" d="M21 50V31h11v19m27-26h16v13H59z"/><path d="M47 24h40l-5 9H52Z"/><path d="M36 9V3h7v13"/><path d="M60 13h14"/>'],
+ ['The Wiggly Wharf','Wharf','092838','195462','73f2e7','ffcf8a',
+ 'Two buoys, one dinghy and a very stern letter from the harbourmaster.',
+ 'The tide’s in. So is your order.',
+ 'Mind the slippery end of the pier.',
+ '<path d="M16 40h58L62 51H27Z"/><path d="M44 38V5L20 35H44Zm5-27v24h19Z"/><path fill="none" d="M5 54q8-5 16 0t16 0 16 0 16 0 16 0M72 12q5-6 10 0 5-6 10 0"/>'],
+ ['Tea & Tremors','Tea room','342035','63354b','ffb0ac','a0ffe0',
+ 'One lump or two? The saucers have started doing the cha-cha.',
+ 'A proper result. Get the good biscuits.',
+ 'The vicar’s dunked his cuff again.',
+ '<path d="M14 23h54Q66 51 41 51T14 23Z"/><path fill="none" d="M67 26q23-6 13 9l-16 7M10 52h68M31 17C17 8 39 9 30 1m15 16C31 8 53 9 44 1m14 16C44 8 66 9 57 1"/><path d="M32 31q4-6 9 0 5-6 9 0t-9 12Q28 37 32 31"/>'],
+ ['Batteries Not Included','Power works','142845','24467a','9adfff','fcf471',
+ 'The meter’s gone backwards. Doris has plugged the whole street into her handbag.',
+ 'Enough charge to light up Blackpool!',
+ 'Check the fuse in your knickers.',
+ '<g transform="rotate(-15 45 30)"><rect x="18" y="12" width="60" height="36" rx="6"/><path d="M79 23h6v14h-6"/><path d="M50 6L34 32h12l-3 20 18-27H49Z" fill="var(--sun)"/></g>'],
+ ['The Glitter Pit','Glitter Pit','2e1643','623284','efafff','a4f6ff',
+ 'A disco in a disused quarry. Hard hats on, trousers entirely up to you.',
+ 'The glitter’s reached the parish records.',
+ 'Time to hoover the ceiling.',
+ '<circle cx="47" cy="30" r="23"/><g fill="none"><ellipse cx="47" cy="30" rx="11" ry="23"/><path d="M47 0v52M24 30h46M28 17q19 7 38 0M28 43q19-7 38 0M8 16h10m-5-5v10M77 41h12m-6-6v12"/></g>'],
+ ['The Bonk Borough','Town hall','142e30','205e4b','a6f7a7','ffda8b',
+ 'Planning permission granted. The council’s still arguing about the width.',
+ 'Passed unanimously, bar one abstention.',
+ 'Back to the length subcommittee.',
+ '<path d="M10 54h73M17 53V26h58v27M10 26L46 6l37 20ZM46 7V0h13v6H46"/><path d="M24 33v15m15-15v15m15-15v15m14-15v15" fill="none" stroke-width="6"/><circle cx="46" cy="18" r="4"/>'],
+ ['Rumble & Tumble','Spin cycle','192344','394d89','b7d4ff','ffbfe0',
+ 'Launderette rules. Check your pockets before the spin cycle checks them for you.',
+ 'That’s the duvet sorted till Easter.',
+ 'Still a bit damp round the edges.',
+ '<rect x="22" y="3" width="46" height="52" rx="5"/><path d="M23 15h44M29 9h11"/><circle cx="60" cy="9" r="2"/><circle cx="45" cy="35" r="15"/><path d="M31 33Q39 28 45 35T59 34" fill="none"/><circle cx="77" cy="22" r="5"/><circle cx="83" cy="9" r="3"/>'],
+ ['The Forbidden Drawer','After hours','321b27','763648','ffad96','ffd785',
+ 'It sticks a bit. Give it a wiggle and don’t tell the letting agent.',
+ 'The deposit lives to see another day.',
+ 'That noise was definitely the pipes.',
+ '<path d="M15 27V12h59v15M15 27L6 36h76l-8-9M6 36v16h76V36"/><circle cx="44" cy="44" r="3"/><path d="M25 35V21l38-9 4 22"/><path d="M44 22q4-6 7 0 5-6 8 0t-8 9Q41 26 44 22"/>'],
+ ['The Golden Cabinet','Crown jewels','322333','64432a','ffda74','fff4ad',
+ 'The Crown Jewels are on loan. Please return them wiped and in the original tin.',
+ 'Knighted for services to the drawer.',
+ 'The corgis have lodged a complaint.',
+ '<path d="M20 43l-9-28 22 13L46 6l14 22 22-13-10 28Z"/><rect x="19" y="44" width="54" height="8" rx="3"/><path d="M46 23l7 8-7 8-7-8Z"/><circle cx="11" cy="14" r="3"/><circle cx="82" cy="14" r="3"/>'],
+ ['Final Form','Orbit','1e1743','3d287c','c6baff','75ffe5',
+ 'One small step for man. One giant leap for a bloke in Slough with a suction cup.',
+ 'Houston, we’ve achieved lift-off.',
+ 'Re-entry postponed due to leaves on the line.',
+ '<g transform="rotate(-26 45 30)"><circle cx="45" cy="30" r="22"/><ellipse cx="45" cy="30" rx="42" ry="7" fill="none"/><path d="M36 15l4 4m13 24 6-3"/></g><path d="M75 5h10m-5-5v10M6 22h8m-4-4v8"/>']
+];
+function stamp(w){
+  return '<svg viewBox="0 -3 94 64" aria-hidden="true" focusable="false"><g fill="var(--tint)" stroke="var(--deep)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">'+places[w][9]+'</g></svg>';
+}
+function setPlace(w,playing){
+  const [name,short,deep,ink,tint,sun,copy]=places[w];
+  const body=document.body;
+  if(body.dataset.region!==String(w)){
+    body.dataset.region=String(w);
+    for(const [k,v] of Object.entries({deep,ink,tint,sun}))body.style.setProperty?.('--'+k,'#'+v);
+    $('postmark').innerHTML=stamp(w);
+    $('badge').innerHTML=stamp(w);
+  }
+  $('edition').textContent=playing?'W'+(w+1)+' · '+short:'AJ LABS • PRIVATE 18+ COMEDY GAME';
+  $('edition').setAttribute('aria-label',playing?'World '+(w+1)+', '+name:$('edition').textContent);
+  if(playing)return;
+  $('destination').textContent=name;
+  $('notice').textContent=copy;
+  const start=w*20+1;
+  let points=0,done=0;
+  for(let i=start;i<start+20;i++){points+=save.stars[i]||0;if(save.stars[i])done++}
+  $('passport').textContent='World '+(w+1)+' / 10';
+  $('localStars').textContent='★ '+points+' / 60';
+  $('localStars').setAttribute('aria-label',points+' of 60 stars earned here');
+  $('world').textContent='Levels '+start+'–'+(start+19)+' · '+done+'/20';
+  $('arrival').textContent='World '+(w+1)+', '+name+'. '+done+' of 20 levels complete. '+points+' of 60 stars.';
+  $('route').innerHTML=places.map((_,j)=>'<i class="'+(j===w?'here':j*20<save.unlocked?'open':'')+'"></i>').join('');
+}
+function levelCard(b,i){
+  const c=E.levelConfig(i),count=save.stars[i]||0;
+  const task=({sign:'Light the sign',collect:'Collect',unwrap:'Unwrap',score:'Score',combo:'Make specials',duet:'Duet'})[c.mode];
+  const mask=c.shape.slots;
+  const step=16/c.shape.side;
+  const rows=Array.from({length:c.shape.side},(_,y)=>{
+    const row=mask.filter(j=>(j>>3)===y);
+    return '<rect x="'+(row[0]%8*step)+'" y="'+(y*step)+'" width="'+(row.length*step)+'" height="'+step+'"/>';
+  }).join('');
+  const state=b.disabled?', locked':', '+count+' of 3 stars';
+  b.setAttribute('aria-label','Level '+i+', '+task+', '+c.shape.name+state);
+  b.title=task+' · '+c.shape.name;
+  if(i===save.unlocked)b.setAttribute('aria-current','step');
+  b.innerHTML='<span class="stop">'+i+'<svg viewBox="0 0 16 16" aria-hidden="true">'+rows+'</svg></span><span class="stars" aria-hidden="true">'+(b.disabled?'🔒':'★'.repeat(count)+'☆'.repeat(3-count))+'</span>';
+  b.onclick=()=>begin(i);
+}
+
 const messages={start:['Steady on, you absolute weapon.','Ready for irresponsible decisions?','Warm up the wobble!','This is a very respectable hobby.'],invalid:['Not quite, champ. Try another neighbour.','That was painfully awkward.','Wrong hole in the logic.','No match. Absolute scenes.'],combo:['Lovely bit of knobsmanship.','Look at the size of that combo!','The neighbours are concerned.','Absolute DONGAGE!','Certified wobble wizard!'],big:['GOOD GRIEF.','Call the council!','Absolutely outrageous scenes!'],win:['Sensational performance!','Certified knob wizard!','That was alarmingly impressive.','The silicone gods applaud.'],lose:['You have run out of thrusts!','Performance anxiety?','Premature disappointment.','Oh dear. Back to the drawer.'],shuffle:['Give it a good wiggle!','Emergency redistribution of nonsense.']};
 let reserve=[],storageOK=true;
 let save={unlocked:1,stars:{},best:{},sound:false,attempts:{}},world=0,st=null,selected=-1,locked=false,hammerMode=false,hints=[],token=0,view='map',audio=null,gesture=null;
@@ -801,7 +958,7 @@ const hasBuzz=()=>typeof navigator!=='undefined'&&typeof navigator.vibrate==='fu
 function soundState(){
   $('sound').setAttribute('aria-pressed',String(save.sound));
   $('sound').textContent=save.sound?(volume()?'FX ON':'FX 0%'):'FX OFF';
-  $('sound').setAttribute('aria-label','Sound effects at '+volume()+' percent');
+  $('sound').setAttribute('aria-label',$('sound').textContent+', sound effects at '+volume()+' percent');
 }
 function panel(){
   soundState();
@@ -919,7 +1076,7 @@ function showMap(){stopMotion();silence();
   // Only gameplay exits transfer focus. Startup and save previews stay put.
   if(returning)$('continue').focus();
 }
-function renderMap(){$('practice').hidden=world<2||save.unlocked<41;const completed=Object.keys(save.stars).filter(k=>save.stars[k]>0).length;$('progress').textContent=completed+' / 200 cleared';$('world').textContent=(world+1)+'. '+worlds[world];$('prev').disabled=world===0;$('next').disabled=world===9;$('continue').textContent=save.unlocked===1?'Start the chaos':'Continue • Level '+save.unlocked;const root=$('levels');root.replaceChildren();for(let i=world*20+1;i<=world*20+20;i++){const b=document.createElement('button');b.className='level'+(i<=save.unlocked?' unlocked':'')+(i===save.unlocked?' current':'');b.disabled=i>save.unlocked;b.setAttribute('aria-label','Level '+i+(b.disabled?', locked':''));b.append(document.createTextNode(b.disabled?'🔒':i));let s=document.createElement('span');s.className='stars';s.textContent='★'.repeat(save.stars[i]||0)+'☆'.repeat(3-(save.stars[i]||0));b.append(s);b.onclick=()=>begin(i);root.append(b)}}
+function renderMap(){$('practice').hidden=world<2||save.unlocked<41;const completed=Object.keys(save.stars).filter(k=>save.stars[k]>0).length;$('progress').textContent=completed+' / 200 cleared';setPlace(world,false);$('prev').disabled=world===0;$('next').disabled=world===9;$('continue').textContent=save.unlocked===1?'Start the chaos':'Continue • Level '+save.unlocked;const root=$('levels');root.replaceChildren();for(let i=world*20+1;i<=world*20+20;i++){const b=document.createElement('button');b.className='level'+(i<=save.unlocked?' unlocked':'')+(i===save.unlocked?' current':'');b.disabled=i>save.unlocked;levelCard(b,i);root.append(b)}}
 // Tiny scripted lesson. Isolated from level seeds, attempts and player storage.
 function lesson(step=0,picked=-1){
   const tiles=[1,3,'col',5,0,0,1,'bomb',4,2,0,3];
@@ -1112,12 +1269,15 @@ function starterTip(l){
     'That '+axis+' rocket’s voided the warranty.'
   ][Math.floor((l-21)/2)%5];
 }
-function begin(l){stopMotion();hush();quietBuzz();gain();lastTap=null;$('app').classList.add('playing');boardIndex=0;window.scrollTo?.(0,0);token++;view='game';gesture=null;selected=-1;reserve=[];hints=[];hammerMode=false;locked=false;const attempt=save.attempts[l]||0;st=E.create(l,attempt);boardIndex=st.cfg.shape.slots[0];cue=E.radar(st);st.attempt=attempt;$('map').style.display='none';$('game').style.display='block';$('game').classList.add('active');$('mapBtn').disabled=false;$('app').inert=false;$('modal').classList.remove('open');const duet=st.cfg.mode==='duet';
+function begin(l){stopMotion();hush();quietBuzz();gain();lastTap=null;$('app').classList.add('playing');boardIndex=0;window.scrollTo?.(0,0);token++;view='game';gesture=null;selected=-1;reserve=[];hints=[];hammerMode=false;locked=false;const attempt=save.attempts[l]||0;st=E.create(l,attempt);setPlace(st.cfg.world,true);boardIndex=st.cfg.shape.slots[0];cue=E.radar(st);st.attempt=attempt;$('map').style.display='none';$('game').style.display='block';$('game').classList.add('active');$('mapBtn').disabled=false;$('app').inert=false;$('modal').classList.remove('open');const duet=st.cfg.mode==='duet';
 $('tutorial').classList.toggle('duet',duet);$('basicTip').hidden=duet;$('duetTip').hidden=!duet;
 $('basicTip').textContent=l===1?'Tap or swipe neighbours. Match 3 to light bulbs. Craft a special with 4+ on your swap.':
   'Each toy hit in the first burst lights one bulb. Falls add points. Match 4 for a rocket, 5 for disco.';
 $('tutorial').classList.toggle('hide',l>2&&!duet);say(l===1?'Light the sign! Only the first burst counts.':l===2?'Mind the gaps. Rockets fly straight across!':l===3?'Mint arrows refill each pocket. Very civilised.':st.cfg.mode==='sign'?'First burst lights bulbs. Craft with 4+!':st.cfg.mode==='duet'?'Swap gold neighbours or craft them side by side!':
-[7,8,9].includes(l)?'Match through stripes. Make '+st.cfg.required+' specials with 4+!':st.cfg.world===1?starterTip(l):st.cfg.required?'Craft gold-framed toys on your swap, before cascades.':st.cfg.mode==='combo'?'Match 4, 5 or a cross for a gold-framed toy.':st.blockers.some(Boolean)?'Stripes won’t budge. Match through them!':pick(messages.start));render();feedback('tap');
+[7,8,9].includes(l)?'Match through stripes. Make '+st.cfg.required+' specials with 4+!':
+l===17||l===25?'Make 5 specials. Craft 4 on your swaps.':
+st.cfg.mode==='unwrap'&&st.cfg.world!==1?'Match stripes or hit them with a blast!':
+st.cfg.mode==='combo'&&st.cfg.world!==1?'Match 4+ to craft. Falls add to the total.':st.cfg.world===1?starterTip(l):st.cfg.required?'Craft gold-framed toys on your swap, before cascades.':st.cfg.mode==='combo'?'Match 4, 5 or a cross for a gold-framed toy.':st.blockers.some(Boolean)?'Stripes won’t budge. Match through them!':pick(messages.start));render();feedback('tap');
   // Give the automatic lesson a visible return target before it opens.
   $('board').children[boardIndex].focus({preventScroll:true});
   if(l===61&&!save.duetSeen)showDuetGuide();
@@ -1408,7 +1568,8 @@ function recap(res){
   box.innerHTML=(st.turn-m.turn>=5?'Earlier · move ':'Move ')+m.turn+' · Row '+(1+(a>>3))+', column '+(1+a%8)+
     '<div>Swap '+dir+' <span aria-hidden="true">'+iconFor(m.tiles[0])+(dir==='right'?'↔':'↕')+iconFor(m.tiles[1])+'</span> for one pair.</div>';
 }
-function end(res){if($('mix').open)$('mix').close();recap(res);const l=st.cfg.l;if(res.won){if(moving())for(let i=0;i<24;i++){let d=document.createElement('i');d.className='confetti';d.style.cssText='left:'+Math.random()*100+'vw;top:-20px;background:'+colors[i%6]+';--dx:'+(Math.random()*180-90)+'px;animation-delay:'+Math.random()*.25+'s';document.body.append(d);setTimeout(()=>d.remove(),1400)}feedback('win',24)}else feedback('loss');$('modalStars').textContent=res.won?'★'.repeat(res.stars)+'☆'.repeat(3-res.stars):'✦';$('modalTitle').textContent=pick(res.won?messages.win:messages.lose);$('modalCopy').textContent=res.won?(l===200?'All 200 stages conquered. The drawer is yours.':'Level '+l+' conquered • '+st.score.toLocaleString()+' points.'):('Level '+l+' • '+[st.progress<st.cfg.target?goalText(st.progress)+' left':'',st.made<st.cfg.required?'Craft '+(st.cfg.required-st.made)+' more':''].filter(Boolean).join(' • ')+'. No extra thrusts for sale.');if(!storageOK)$('modalCopy').textContent+=' Storage unavailable. This result is in memory only.';$('modalMain').textContent=res.won&&l<200?'Next level':'Try again';$('modalMain').onclick=()=>begin(res.won&&l<200?l+1:l);$('modal').classList.add('open');$('app').inert=true;$('modalMain').focus()}
+function end(res){if($('mix').open)$('mix').close();recap(res);const l=st.cfg.l;if(res.won){if(moving())for(let i=0;i<24;i++){let d=document.createElement('i');d.className='confetti';d.style.cssText='left:'+Math.random()*100+'vw;top:-20px;background:'+colors[i%6]+';--dx:'+(Math.random()*180-90)+'px;animation-delay:'+Math.random()*.25+'s';document.body.append(d);setTimeout(()=>d.remove(),1400)}feedback('win',24)}else feedback('loss');$('modalStars').textContent=res.won?'★'.repeat(res.stars)+'☆'.repeat(3-res.stars):'✦';$('modalTitle').textContent=l%3===0&&l%20!==0?pick(res.won?messages.win:messages.lose):places[st.cfg.world][res.won?7:8];$('modalCopy').textContent=res.won?(l===200?'All 200 stages conquered. The drawer is yours.':'Level '+l+' conquered • '+st.score.toLocaleString()+' points.'):('Level '+l+' • '+[st.progress<st.cfg.target?goalText(st.progress)+' left':'',st.made<st.cfg.required?'Craft '+(st.cfg.required-st.made)+' more':''].filter(Boolean).join(' • ')+'. No extra thrusts for sale.');if(res.won&&l%20===0&&l<200)$('modalCopy').textContent+=' Next stop · '+places[l/20][0]+'.';
+if(!storageOK)$('modalCopy').textContent+=' Storage unavailable. This result is in memory only.';$('modalMain').textContent=res.won&&l<200?'Next level':'Try again';$('modalMain').onclick=()=>begin(res.won&&l<200?l+1:l);$('modal').classList.add('open');$('app').inert=true;$('modalMain').focus()}
 $('modal').addEventListener('keydown',e=>{
   if(e.key!=='Tab')return;
   e.preventDefault();

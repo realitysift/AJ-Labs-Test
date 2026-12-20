@@ -11,9 +11,9 @@
   "uniqueBoards": 200,
   "reproducible": 200,
   "invalidRollback": 200,
-  "simulatedTurns": 3699,
+  "simulatedTurns": 3684,
   "boardsStableAfterEveryMove": true,
-  "greedyWins": 134,
+  "greedyWins": 136,
   "modeStats": {
     "sign": {
       "levels": 41,
@@ -21,11 +21,11 @@
     },
     "collect": {
       "levels": 51,
-      "wins": 30
+      "wins": 31
     },
     "unwrap": {
       "levels": 51,
-      "wins": 36
+      "wins": 37
     },
     "combo": {
       "levels": 40,
