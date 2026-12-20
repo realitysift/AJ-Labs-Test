@@ -6,15 +6,15 @@
     97,
     95,
     96,
-    92,
-    88,
+    91,
     86,
+    84,
     77,
-    69,
+    68,
     82,
-    72
+    73
   ],
-  "wins": 854,
+  "wins": 849,
   "byMode": {
     "sign": [
       191,
@@ -25,11 +25,11 @@
       255
     ],
     "unwrap": [
-      202,
+      203,
       255
     ],
     "combo": [
-      173,
+      167,
       200
     ],
     "score": [
@@ -52,10 +52,10 @@
   },
   "craft": {
     "games": 1000,
-    "won": 854,
-    "missedGoal": 51,
-    "missedCraft": 52,
-    "missedBoth": 43
+    "won": 849,
+    "missedGoal": 57,
+    "missedCraft": 53,
+    "missedBoth": 41
   },
   "watch": {
     "142": 5,
@@ -63,7 +63,7 @@
     "178": 4
   },
   "zeroWins": [],
-  "turns": 14581,
+  "turns": 14969,
   "setups": 38,
   "landed": 38
 }

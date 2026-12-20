@@ -167,9 +167,34 @@ header .small{min-width:44px;min-height:44px}
 #meters.sign #mainLabel{color:#ffe187}
 
 #sparks{position:fixed;z-index:5;pointer-events:none;border-radius:16px}
-#board.inFlight .cell{overflow:visible}
-#board.inFlight .cell .toy,#board.inFlight .cell .tile-mark{z-index:1}
+.cell{overflow:visible}
+.cell .toy{z-index:1}
+.blocktag{z-index:2}
 @media(prefers-reduced-motion:reduce){#sparks,.confetti{display:none!important}}
+#sound,#mixer{padding:0;width:44px;display:grid;place-items:center}
+#sound{font-size:10px;letter-spacing:.03em}
+#sound[aria-pressed=true]{background:#98ffda;color:#202043}
+#mix{color:#fff3dc;width:min(92vw,355px);padding:16px 21px;max-height:94dvh;overflow:auto;text-align:left}
+#mix::backdrop{background:#100924db}
+#mix h2{margin:0;color:#ffdd91;font-size:23px}
+#mix label{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:700}
+#mix label[for]{min-height:22px;justify-content:space-between}
+#mix input{accent-color:#82ffe2;margin:0;width:22px;height:22px}
+#mix input[type=range]{width:100%;height:44px;display:block}
+#mix p{font-size:13px;margin:6px 0 12px;color:#ffdeb3}
+#mix div{display:flex;gap:10px}
+#mix button{flex:1;padding:8px;min-height:44px;margin:0}
+@media(max-height:380px){#mix{padding:7px 16px}#mix p{margin:3px 0 6px}}
+@media(max-width:380px),(max-height:500px) and (orientation:landscape){
+ .settings{gap:3px}header .small{padding:4px 7px}.brand,.app.playing .brand{font-size:19px;letter-spacing:-1px}
+ .age,.app.playing .age{font-size:7px;letter-spacing:0;max-width:118px}
+}
+@media(orientation:landscape) and (max-height:500px){
+ .app.playing .brand{font-size:16px;white-space:nowrap;letter-spacing:-1.3px}
+ .app.playing .age{max-width:95px}
+ .app.playing .settings{gap:2px}
+ .app.playing #mapBtn{padding-inline:4px}
+}
 </style></head>
 <body><svg aria-hidden="true" width="0" height="0" style="position:absolute"><defs><linearGradient id="gel0" x1="0" y1="0" x2=".93" y2=".4"><stop stop-color="#a60052"/><stop offset=".26" stop-color="#ff87c4"/><stop offset=".5" stop-color="#ff2881"/><stop offset=".8" stop-color="#ff2881"/><stop offset="1" stop-color="#a60052"/></linearGradient>
 <linearGradient id="gel1" x1="0" y1="0" x2=".93" y2=".4"><stop stop-color="#0053b4"/><stop offset=".26" stop-color="#82fbff"/><stop offset=".5" stop-color="#00c6ff"/><stop offset=".8" stop-color="#00c6ff"/><stop offset="1" stop-color="#0053b4"/></linearGradient>
@@ -185,10 +210,19 @@ header .small{min-width:44px;min-height:44px}
 <g id="shape5"><path d="M16 39 Q9 31 16 21 Q20 16 18 12 C15 1 32 -2 35 9 Q37 16 30 19 Q24 22 31 29 Q36 35 30 39 Z"/><path d="M17 21Q23 19 29 22 M14 29Q21 27 30 30" fill="none" stroke="#351542" stroke-opacity=".38" stroke-width="2.2"/><path d="M13 42Q14 38 19 37H29Q34 38 35 42Q34 46 24 46T13 42Z"/><ellipse cx="23" cy="8" rx="1.55" ry="3" transform="rotate(25 23 8)" fill="#fff" opacity=".8" stroke="none"/><path d="M17 41Q20 39 25 40" fill="none" stroke="#ffffff94" stroke-linecap="round" stroke-width="1.5"/></g>
 <g id="rocket"><path d="M16 33V14Q16 6 24 2Q32 6 32 14V33L36 42L24 38L12 42Z"/><path d="M24 8V32M19 14L24 8L29 14M19 26L24 32L29 26" stroke="#371740" stroke-width="3" stroke-linejoin="round" fill="none"/></g>
 <g id="bomb"><path d="M11 41Q5 34 9 14C12 0 23 5 24 14C25 5 36 0 39 14Q43 34 37 41Z"/><path d="M24 11L27 19L35 17L31 24L36 30L28 29L24 37L21 29L12 30L17 24L13 17L21 19Z" fill="#341738"/></g>
-<g id="disco"><path d="M14 39Q8 31 15 21Q6 5 24 2Q42 5 33 21Q40 31 34 39L37 44H11Z"/><path d="M24 8L27 20L36 23L27 26L24 36L21 26L12 23L21 20Z" fill="white" stroke="#3a1847"/></g></defs></svg><main class="app" id="app"><header><div><div class="brand">DILDO <em>DASH</em></div><div class="age">AJ LABS • PRIVATE 18+ COMEDY GAME</div></div><div class="settings"><button id="sound" class="small" aria-label="Toggle sound">♪</button><button id="mapBtn" class="small">Map</button></div></header><div role="status" id="saveWarning" hidden></div>
+<g id="disco"><path d="M14 39Q8 31 15 21Q6 5 24 2Q42 5 33 21Q40 31 34 39L37 44H11Z"/><path d="M24 8L27 20L36 23L27 26L24 36L21 26L12 23L21 20Z" fill="white" stroke="#3a1847"/></g></defs></svg><main class="app" id="app"><header><div><div class="brand">DILDO <em>DASH</em></div><div class="age">AJ LABS • PRIVATE 18+ COMEDY GAME</div></div><div class="settings"><button id="sound" class="small" aria-label="Sound effects" title="Toggle sound effects">OFF</button><button id="mixer" class="small" aria-label="Volume and vibration" aria-haspopup="dialog"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h3m6 0h9M3 18h9m6 0h3"/><circle cx="9" cy="6" r="3"/><circle cx="15" cy="18" r="3"/></svg></button><button id="mapBtn" class="small">Map</button></div></header><div role="status" id="saveWarning" hidden></div>
 <section class="map" id="map"><div class="hero"><span class="worldlabel">The Silicone Circuit</span><h1>Big moves.<br>Questionable taste.</h1><p>Match the colourful novelty toys. Collect outrageous variants. Try not to embarrass yourself.</p><button id="continue" class="primary">Start the chaos</button> <button id="backup" class="secondary">Save code</button></div><div class="section"><h2>Journey</h2><span id="progress" class="muted"></span></div><div class="worldnav"><button id="prev" class="small" aria-label="Previous world">‹</button><b id="world"></b><button id="next" class="small" aria-label="Next world">›</button></div><button id="practice" class="secondary" hidden>♥ Duet practice · No moves spent</button><div id="levels" class="levels"></div><div class="legend">200 original stages • No purchases • Completed rounds save in this browser when storage is available. Opening a downloaded file may lose progress on reload. Leaving mid-round restarts that board. If another tab saves, reload here before playing on.</div></section>
 <section class="game" id="game"><div class="hud"><div class="stat"><label>Thrusts</label><strong id="moves">0</strong></div><div class="stat goal"><label id="levelLabel">Goal</label><strong id="goal"></strong></div><div class="stat"><label>Score</label><strong id="score">0</strong></div></div><div id="meters"><b id="mainLabel"></b><div class="scorebar"><i id="bar"></i></div><b id="craftLabel"></b><div aria-hidden="true" id="craftTrack" class="scorebar"><i id="craftBar"></i></div></div><div id="message" class="message" role="status" aria-live="polite"></div><div id="tutorial" class="tutorial hide"><span id="basicTip">Swipe or tap neighbours. Match 3 to pop, 4 for a rocket, 5 for disco. Crosses make bombs.</span><span id="duetTip" hidden><label id="radarControl"><span>Radar</span><select id="radarToggle" aria-label="Duet radar"><option value="hearts">Hearts</option><option value="full">Full</option><option value="off">Off</option></select></label><span id="radarText" role="status"></span><button class="small" id="duetHelp">See how</button></span></div><div class="board" id="board" role="group" aria-label="Match three board" aria-describedby="boardKeys"></div><span id="boardKeys" hidden>Use arrow keys to move. Enter or Space selects a toy. Pick its neighbour to swap. Tab goes to boosters.</span><div class="foot"><button id="hint" class="boost"><span>✦</span>Little nudge</button><button id="hammer" class="boost"><span>⚒ <b id="hammerCount">1</b></span>Bonk</button><button id="shuffle" class="boost"><span>⤨ <b id="shuffleCount">1</b></span>Good wiggle</button></div><div class="legend">Gold frames mark specials • ✦ Disco<span class="longName"> Dong</span> clears a colour • ↔ Row<span class="longName"> (Rocket Dong)</span> • ↕ Column<span class="longName"> (Tower of Power)</span> • ✶ Bomb<span class="longName"> (Double Trouble)</span>. Match or bonk stripes to unlock. Craft counts 4+ on your swap only.</div></section></main>
 <canvas hidden aria-hidden="true" id="sparks"></canvas>
+<dialog id="mix" class="dialog" aria-labelledby="mixTitle">
+<h2 id="mixTitle">Noise complaints</h2>
+<label><input id="fxOn" type="checkbox"> Sound effects</label>
+<label for="volume">Volume <output id="amount" for="volume"></output></label>
+<input id="volume" type="range" min="0" max="100" step="5">
+<label><input type="checkbox" id="buzz"><span id="buzzLabel">Vibrate on big hits</span></label>
+<p id="soundNote" role="status"></p>
+<div><button id="tryFx" class="secondary">Test</button><button id="mixDone" class="primary">Done</button></div>
+</dialog>
 <dialog id="school" class="dialog" aria-labelledby="schoolTitle">
 <h2 id="schoolTitle">The pair necessities</h2>
 <p id="schoolText" role="status"></p><div id="demo"></div>
@@ -270,11 +304,15 @@ if(world===9){
 if(l===91)relief+=3;
 if(l===191||l===199)relief+=2;
 const funnel=shape.name==='Funnel'&&world>=3;
+// Late planning space. Identical brief on every retry.
+if([192,195,200].includes(l))relief+=2;
+// Give the longer special-creation puzzles room for planning.
+if(mode==='combo'&&world<5&&(!compact||colors===6))relief+=2;
 const budget=l<=3?[18,18,17][l-1]:25-Math.floor((world+1)/2)+pace+(world===1?2:0)+(mode==='duet'?2:0)+allowance+curve+relief+(funnel?2:0);
 const small=compact&&colors===5;
 const finale=world===9&&mode!=='duet'?1:0;
 const moves=l<=3?budget:mode==='sign'?finale+22-Math.floor(world/4)+pace+(compact&&!small?(funnel?3:2):0):
-  l<=9?20:
+  l<=9?(l===9?23:l>=7?24:l===5?22:20):
   budget+finale-(small?2:0)-(world===1&&mode!=='combo'?3:0)+(mode==='collect'&&compact&&!small&&world>2?1:0);
 const quota=mode==='score'?9800+world*735+step*65:
   mode==='collect'?17+world+Math.floor(step/6):
@@ -283,19 +321,24 @@ const quota=mode==='score'?9800+world*735+step*65:
 // Less space for a chain. Keep enough unsealed neighbours on the smallest stages.
 // Bulb quotas reflect available targets and the size of line and colour clears.
 const bulbs=l<=3?[64,64,60][l-1]:Math.round(moves*(colors===5?3.85:compact?3.1:3.35)+world*.65);
-const target=mode==='sign'?bulbs:!compact?quota:mode==='unwrap'?Math.min(quota,Math.floor(shape.slots.length*.28)):
+const baseGoal=mode==='sign'?bulbs:!compact?quota:mode==='unwrap'?Math.min(quota,Math.floor(shape.slots.length*.28)):
   small?quota+(mode==='combo'?1:2):
   mode==='collect'?Math.ceil(quota*.78)-(l===91?1:0):mode==='combo'?Math.max(3,quota-(funnel?2:1)):quota;
+// Wider boards can produce a special in almost every opening move.
+const comboFloor=compact?(colors===5?5:4):6;
+const target=mode==='combo'?Math.max(baseGoal,comboFloor):
+  l===5?baseGoal+8:l===8?baseGoal+1:baseGoal;
 const goalColor=rnd(r,colors),blockers=Array(S).fill(0);
-const count=mode==='unwrap'?target+(compact?3:5):mode!=='duet'&&world>0?(compact?2+step%2:2+Math.floor(world/2)+step%3):0;
+const count=mode==='unwrap'?baseGoal+(compact?(l===9?4:3):5):mode!=='duet'&&world>0?(compact?2+step%2:2+Math.floor(world/2)+step%3):0;
 const slots=shape.slots.slice();
 for(let n=0;n<count;n++)blockers[slots.splice(rnd(r,slots.length),1)[0]]=1;
 // Only first-clear specials count toward Craft. Separate steps from the main quota.
 const required=mode==='sign'?(l===1?1:world<4?2:3):
-  mode==='combo'?Math.min(target,world<5?2:3):
+  mode==='combo'?Math.min(target,compact&&colors===6&&world<4?2:3):
+  l===7||l===8?4:[5,9,11].includes(l)?3:
   world===0?2:
   small&&mode==='unwrap'&&world<4?3:
-  mode==='duet'?3:late>=5?4:late>=2?3:2;
+  mode==='duet'?3:[192,195,200].includes(l)?3:late>=5?4:late>=2?3:2;
 return {l,world,mode,shape,required:compact&&colors===6?Math.min(required,3):required,colors,moves,target,goalColor,blockers,seed:(0x1234567^Math.imul(l,0x45d9f3b))>>>0}}
 function runs(b){const out=[];for(let y=0;y<N;y++){for(let x=0;x<N;){let i=y*N+x,c=b[i]?.c,j=x+1;while(j<N&&c!=null&&c>=0&&b[y*N+j]?.c===c)j++; if(j-x>=3)out.push({dir:'h',ids:Array.from({length:j-x},(_,k)=>i+k)});x=j}}
 for(let x=0;x<N;x++){for(let y=0;y<N;){let i=y*N+x,c=b[i]?.c,j=y+1;while(j<N&&c!=null&&c>=0&&b[j*N+x]?.c===c)j++;if(j-y>=3)out.push({dir:'v',ids:Array.from({length:j-y},(_,k)=>i+N*k)});y=j}}return out}
@@ -515,7 +558,7 @@ root.DashEngine={settle,radarMode,radarSignal,radar,advice,preview,hint,N,S,COLO
 'use strict';const E=DashEngine,$=s=>document.getElementById(s),specialNames={row:'Rocket Dong',col:'Tower of Power',bomb:'Double Trouble',rainbow:'Disco Dong'},names=['Rose','Ice','Gold','Lime','Grape','Flame'],symbols=['●','◆','★','▲','✚','■'],colors=['#ff69b0','#50d9ea','#f6cb54','#83df74','#ad8aff','#ff8266'],worlds=['Silicone Street','The Wiggly Wharf','Dong Kong','Batteries Not Included','The Glitter Pit','The Bonk Borough','Rumble & Tumble','The Forbidden Drawer','The Golden Cabinet','Final Form'];
 const messages={start:['Steady on, you absolute weapon.','Ready for irresponsible decisions?','Warm up the wobble!','This is a very respectable hobby.'],invalid:['Not quite, champ. Try another neighbour.','That was painfully awkward.','Wrong hole in the logic.','No match. Absolute scenes.'],combo:['Lovely bit of knobsmanship.','Look at the size of that combo!','The neighbours are concerned.','Absolute DONGAGE!','Certified wobble wizard!'],big:['GOOD GRIEF.','Call the council!','Absolutely outrageous scenes!'],win:['Sensational performance!','Certified knob wizard!','That was alarmingly impressive.','The silicone gods applaud.'],lose:['You have run out of thrusts!','Performance anxiety?','Premature disappointment.','Oh dear. Back to the drawer.'],shuffle:['Give it a good wiggle!','Emergency redistribution of nonsense.']};
 let reserve=[],storageOK=true;
-let save={unlocked:1,stars:{},best:{},sound:true,attempts:{}},world=0,st=null,selected=-1,locked=false,hammerMode=false,hints=[],token=0,view='map',audio=null,gesture=null;
+let save={unlocked:1,stars:{},best:{},sound:false,attempts:{}},world=0,st=null,selected=-1,locked=false,hammerMode=false,hints=[],token=0,view='map',audio=null,gesture=null;
 const SAVE_KEY='dildoDash.v1';
 let loadedRaw,damaged=false;
 function storageStatus(ok,message=''){
@@ -543,7 +586,10 @@ function loadProgress(){
   }
   if(['sound','duetSeen','idleHints','radarOn'].some(k=>k in x&&typeof x[k]!=='boolean'))damaged=true;
   if(typeof x.radarOn==='boolean')save.radarOn=x.radarOn;
-  save.unlocked=x.unlocked;save.sound=x.sound!==false;save.duetSeen=x.duetSeen===true;save.idleHints=x.idleHints!==false;
+  save.unlocked=x.unlocked;save.sound=x.sound===true;
+  if(typeof x.buzz==='boolean')save.buzz=x.buzz;
+  if(Number.isInteger(x.volume)&&x.volume>=0&&x.volume<=100)save.volume=x.volume;
+  save.duetSeen=x.duetSeen===true;save.idleHints=x.idleHints!==false;
   for(const key of fields){
     const values=x[key];
     if(values===undefined)continue;
@@ -717,8 +763,157 @@ $('lessonOn').checked=save.idleHints!==false;
 function pick(a){return a[Math.floor(Math.random()*a.length)]}
 let boardIndex=0,invalidNotice=false;
 function say(t){invalidNotice=false;$('message').textContent=t}
-function tone(freq=440,dur=.085,vol=.035){if(!save.sound)return;try{audio??=new (window.AudioContext||window.webkitAudioContext)();if(audio.state==='suspended')audio.resume();const o=audio.createOscillator(),g=audio.createGain();o.type='sine';o.frequency.setValueAtTime(freq,audio.currentTime);o.frequency.exponentialRampToValueAtTime(freq*1.35,audio.currentTime+dur);g.gain.setValueAtTime(vol,audio.currentTime);g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+dur);o.connect(g);g.connect(audio.destination);o.start();o.stop(audio.currentTime+dur)}catch{}}
-function showMap(){stopMotion();
+// Short, non-musical foley. Layer a rubber impact, filtered air and grit in
+// one reusable mono buffer per event. No game randomness, fetches or loops.
+const recipes={
+ // ms, impact, slide, air, grit, volume
+ tap:[42,390,-260,.13,.08,.42],swap:[83,230,-125,.36,.05,.48],
+ miss:[74,114,-61,.12,.17,.48],pop:[105,550,-465,.18,.12,.85],
+ craft:[150,275,-183,.32,.28,.84],fall:[68,155,-87,.15,.19,.32],
+ jet:[190,160,-105,1,.05,.88],blast:[215,106,-76,.56,.14,.95],
+ fizz:[224,340,-210,.45,.54,.79],pair:[235,128,-96,.84,.35,1],
+ chain:[119,394,-318,.26,.18,.72],shuffle:[150,110,-55,.65,.1,.6],
+ win:[310,198,-155,.43,.85,.96],loss:[112,96,-44,.17,.05,.46]
+};
+function makeEffect(ctx,key){
+  const [ms,hz,slide,air,grit,level]=recipes[key],rate=24000;
+  const buf=ctx.createBuffer(1,ms*24,rate),out=buf.getChannelData(0);
+  let seed=ms*37,low=0,last=0,phase=0,crackle=0;
+  for(let i=0;i<out.length;i++){
+    const u=i/out.length,t=i/rate;
+    seed=(Math.imul(seed,1664525)+1013904223)>>>0;
+    const noise=seed/2147483648-1;
+    low+=(noise-low)*(.04+.29*(1-u));
+    phase+=2*Math.PI*(hz+slide*(1-(1-u)**5))/rate;
+    const rubber=Math.sin(phase)*Math.exp(-u*7)*.64;
+    const rush=low*air*(.42+Math.sin(Math.PI*u));
+    crackle=noise>.981?1:crackle*.94;
+    const flecks=(noise-last)*grit*crackle*.64;last=noise;
+    const envelope=Math.min(1,t*900)*(1-u)**1.4;
+    out[i]=.29*level*envelope*Math.tanh(rubber+rush+flecks);
+  }
+  return buf;
+}
+const voices=new Set(),fxBuffers=new Map();
+let master=null,resuming=false,lastFx=-Infinity,lastBuzz=-Infinity,mutedByBrowser=false;
+const volume=()=>save.volume??65;
+const hasBuzz=()=>typeof navigator!=='undefined'&&typeof navigator.vibrate==='function';
+function soundState(){
+  $('sound').setAttribute('aria-pressed',String(save.sound));
+  $('sound').textContent=save.sound?(volume()?'FX ON':'FX 0%'):'FX OFF';
+  $('sound').setAttribute('aria-label','Sound effects at '+volume()+' percent');
+}
+function panel(){
+  soundState();
+  $('fxOn').checked=save.sound;
+  $('volume').value=volume();$('amount').textContent=volume()+'%';
+  $('buzz').disabled=!hasBuzz();$('buzz').checked=hasBuzz()&&!!save.buzz;
+  $('buzzLabel').textContent=hasBuzz()?'Vibrate on big hits':'Vibration unavailable';
+  $('soundNote').textContent=mutedByBrowser&&save.sound?'Audio unavailable. Tap Test to retry.':
+    !save.sound?'Muted. The neighbours send their thanks.':'Sound effects only. No backing band.';
+}
+function hush(suspend=false){
+  if(master)master.gain.value=0;
+  for(const node of voices){try{node.stop();node.disconnect()}catch{}}
+  voices.clear();lastFx=-Infinity;
+  if(suspend&&audio?.state==='running')try{audio.suspend().catch(()=>{})}catch{}
+}
+function quietBuzz(){
+  if(lastBuzz!==-Infinity&&hasBuzz())try{navigator.vibrate(0)}catch{}
+  lastBuzz=-Infinity;
+}
+function silence(){hush(true);quietBuzz()}
+function gain(){if(master)master.gain.value=save.sound&&!document.hidden?(volume()/100)**1.5:0}
+function unavailable(){if(!mutedByBrowser){mutedByBrowser=true;panel()}}
+// Opportunistically prepare one buffer at a time away from busy frames.
+// Browsers without idle callbacks use the same lazy path as an early tap.
+function warm(ctx){
+  if(typeof window.requestIdleCallback!=='function')return;
+  const todo=Object.keys(recipes);
+  function next(){
+    if(!save.sound||audio!==ctx||document.hidden)return;
+    const k=todo.shift();
+    try{if(!fxBuffers.has(k))fxBuffers.set(k,makeEffect(ctx,k))}catch{return}
+    if(todo.length)window.requestIdleCallback(next);
+  }
+  window.requestIdleCallback(next);
+}
+function unlockAudio(){
+  if(!save.sound||document.hidden)return;
+  try{
+    if(!audio||audio.state==='closed'){
+      const Context=window.AudioContext||window.webkitAudioContext;
+      if(!Context)return unavailable();
+      const ctx=new Context({latencyHint:'interactive'}),bus=ctx.createGain();
+      bus.connect(ctx.destination);audio=ctx;master=bus;fxBuffers.clear();warm(ctx);
+    }
+    gain();
+    if(audio.state!=='running'&&!resuming){
+      resuming=true;
+      audio.resume().then(()=>{
+        resuming=false;
+        if(!save.sound||document.hidden)return hush(true);
+        if(audio.state!=='running')return unavailable();
+        mutedByBrowser=false;gain();panel();
+      },()=>{resuming=false;unavailable()});
+    }else if(audio.state==='running'&&mutedByBrowser){mutedByBrowser=false;panel()}
+  }catch{resuming=false;unavailable()}
+}
+function feedback(key,pulse=0,preview=false){
+  if(document.hidden||$('leave').open||($('mix').open&&!preview))return;
+  const now=window.performance?.now()??Date.now();
+  if(pulse&&save.buzz&&hasBuzz()&&now-lastBuzz>=240){
+    try{if(navigator.vibrate(pulse)!==false)lastBuzz=now}catch{}
+  }
+  if(!save.sound||!volume()||!audio||audio.state!=='running'||!master)return;
+  if(now-lastFx<42&&!['win','loss','pair','blast','jet','fizz'].includes(key))return;
+  try{
+    if(voices.size>=3){
+      const oldest=voices.values().next().value;
+      oldest.stop();oldest.disconnect();voices.delete(oldest);
+    }
+    if(!fxBuffers.has(key))fxBuffers.set(key,makeEffect(audio,key));
+    const node=audio.createBufferSource();
+    node.buffer=fxBuffers.get(key);node.connect(master);
+    node.onended=()=>{voices.delete(node);node.disconnect()};
+    node.start();voices.add(node);lastFx=now;
+  }catch{unavailable()}
+}
+function clearSound(f,combo){
+  const kinds=f.fired.map(t=>t.kind);
+  const event=combo&&combo!=='disco-colour'?'pair':kinds.includes('rainbow')?'fizz':
+    kinds.includes('bomb')?'blast':kinds.length?'jet':f.affected.some(i=>f.board[i]?.s)?'craft':
+    f.chain>1?'chain':'pop';
+  feedback(event,f.chain===1?(event==='pair'?22:kinds.length?14:event==='craft'?9:0):0);
+}
+function setSound(on){
+  save.sound=on;
+  if(on){unlockAudio();feedback('pop',0,true)}else hush(true);
+  panel();persist();
+}
+$('sound').onclick=()=>setSound(!save.sound);
+$('mixer').onclick=()=>{panel();$('mix').showModal();armLesson()};
+$('mixDone').onclick=()=>$('mix').close();
+$('mix').addEventListener('close',()=>{$('mixer').focus();armLesson()});
+$('fxOn').onchange=e=>setSound(e.target.checked);
+$('volume').oninput=e=>{
+  save.volume=Number(e.target.value);
+  $('amount').textContent=volume()+'%';gain();soundState();
+};
+$('volume').onchange=()=>{persist();if(save.sound){unlockAudio();feedback('pop',0,true)}};
+$('buzz').onchange=e=>{save.buzz=e.target.checked;if(!save.buzz)quietBuzz();persist()};
+$('tryFx').onclick=()=>{unlockAudio();feedback('pop',14,true);panel()};
+for(const event of ['pointerup','keydown','click'])document.addEventListener?.(event,e=>{
+  if(e.isTrusted&&save.sound&&!resuming&&e.target!==$('sound')){
+    if(audio?.state!=='running')unlockAudio();
+    else if(master?.gain.value===0&&volume())gain();
+  }
+},true);
+document.addEventListener?.('visibilitychange',()=>{if(document.hidden)silence()});
+window.addEventListener('pagehide',silence);
+window.addEventListener('resize',()=>{hush();gain();quietBuzz()});
+panel();
+function showMap(){stopMotion();silence();
   const returning=view==='game';
   lastTap=null;$('app').classList.remove('playing');token++;view='map';locked=false;st=null;armLesson();gesture=null;$('app').inert=false;$('modal').classList.remove('open');$('game').style.display='none';$('game').classList.remove('active');$('map').style.display='block';$('mapBtn').disabled=true;world=Math.floor((save.unlocked-1)/20);renderMap();
   // Only gameplay exits transfer focus. Startup and save previews stay put.
@@ -808,7 +1003,7 @@ function paintCells(root,frame){
       const d=document.createElement('div'),mark=document.createElement('span'),tag=document.createElement('span');
       d.innerHTML='<svg aria-hidden="true" viewBox="0 0 48 48"><use stroke="#fffa" stroke-width=".7"/></svg>';
       tag.className='blocktag';tag.textContent='▧';
-      cell.append(d,mark,tag);
+      d.append(mark);cell.append(d,tag);
       cell.art={d,mark,tag,use:d.querySelector?.('use')};
     }
     const {d,mark,tag,use}=cell.art;
@@ -851,7 +1046,7 @@ let lessonTimer;
 function canTeach(){
   return st&&(st.cfg.l===61||st.cfg.l===81)&&$('lessonOn').checked&&
     !locked&&!st.ended&&!craftPending(st)&&!hints.length&&selected<0&&!hammerMode&&!gesture&&
-    !document.hidden&&!$('duetGuide').open&&!$('leave').open;
+    !document.hidden&&!$('mix').open&&!$('duetGuide').open&&!$('leave').open;
 }
 function armLesson(){
   if(lessonTimer)clearTimeout(lessonTimer);
@@ -867,7 +1062,7 @@ $('leave').addEventListener('close',armLesson);
 $('duetGuide').addEventListener('close',armLesson);
 document.addEventListener?.('visibilitychange',armLesson);
 function requestLeave(){
-  if(!st||$('leave').open||$('duetGuide').open)return;
+  if(!st||$('mix').open||$('leave').open||$('duetGuide').open)return;
   if(st.ended){if(!locked)showMap();return}
   gesture=null;
   if(typeof $('leave').showModal==='function')$('leave').showModal();
@@ -903,7 +1098,8 @@ function starterTip(l){
   const axis=l%2?'column':'row';
   const starter=st.board.some(t=>t.s);
   if(st.cfg.mode==='sign')return 'Light the sign. Only the first burst counts!';
-  if(st.cfg.mode==='combo')return 'Make '+st.cfg.target+' specials. '+(starter?'The freebie doesn’t count!':'Match four or more.');
+  if(st.cfg.mode==='combo'&&starter)return 'Make '+st.cfg.required+' specials by hand, '+st.cfg.target+' total. No freebie credit!';
+  if(st.cfg.mode==='combo')return 'Make '+st.cfg.target+' specials. Match four or more.';
   if(st.cfg.mode==='unwrap')return 'Match through stripes. Craft with 4+!';
   if(l===22||l===23||l===31)return 'Craft '+st.cfg.required+' by matching 4+ on your swap.';
   if(!starter)return 'Collect the target colour. Mind the curtains!';
@@ -916,11 +1112,12 @@ function starterTip(l){
     'That '+axis+' rocket’s voided the warranty.'
   ][Math.floor((l-21)/2)%5];
 }
-function begin(l){stopMotion();lastTap=null;$('app').classList.add('playing');boardIndex=0;window.scrollTo?.(0,0);token++;view='game';gesture=null;selected=-1;reserve=[];hints=[];hammerMode=false;locked=false;const attempt=save.attempts[l]||0;st=E.create(l,attempt);boardIndex=st.cfg.shape.slots[0];cue=E.radar(st);st.attempt=attempt;$('map').style.display='none';$('game').style.display='block';$('game').classList.add('active');$('mapBtn').disabled=false;$('app').inert=false;$('modal').classList.remove('open');const duet=st.cfg.mode==='duet';
+function begin(l){stopMotion();hush();quietBuzz();gain();lastTap=null;$('app').classList.add('playing');boardIndex=0;window.scrollTo?.(0,0);token++;view='game';gesture=null;selected=-1;reserve=[];hints=[];hammerMode=false;locked=false;const attempt=save.attempts[l]||0;st=E.create(l,attempt);boardIndex=st.cfg.shape.slots[0];cue=E.radar(st);st.attempt=attempt;$('map').style.display='none';$('game').style.display='block';$('game').classList.add('active');$('mapBtn').disabled=false;$('app').inert=false;$('modal').classList.remove('open');const duet=st.cfg.mode==='duet';
 $('tutorial').classList.toggle('duet',duet);$('basicTip').hidden=duet;$('duetTip').hidden=!duet;
 $('basicTip').textContent=l===1?'Tap or swipe neighbours. Match 3 to light bulbs. Craft a special with 4+ on your swap.':
   'Each toy hit in the first burst lights one bulb. Falls add points. Match 4 for a rocket, 5 for disco.';
-$('tutorial').classList.toggle('hide',l>2&&!duet);say(l===1?'Light the sign! Only the first burst counts.':l===2?'Mind the gaps. Rockets fly straight across!':l===3?'Mint arrows refill each pocket. Very civilised.':st.cfg.mode==='sign'?'First burst lights bulbs. Craft with 4+!':st.cfg.mode==='duet'?'Swap gold neighbours or craft them side by side!':st.cfg.world===1?starterTip(l):st.cfg.required?'Craft gold-framed toys on your swap, before cascades.':st.cfg.mode==='combo'?'Match 4, 5 or a cross for a gold-framed toy.':st.blockers.some(Boolean)?'Stripes won’t budge. Match through them!':pick(messages.start));render();tone(320);
+$('tutorial').classList.toggle('hide',l>2&&!duet);say(l===1?'Light the sign! Only the first burst counts.':l===2?'Mind the gaps. Rockets fly straight across!':l===3?'Mint arrows refill each pocket. Very civilised.':st.cfg.mode==='sign'?'First burst lights bulbs. Craft with 4+!':st.cfg.mode==='duet'?'Swap gold neighbours or craft them side by side!':
+[7,8,9].includes(l)?'Match through stripes. Make '+st.cfg.required+' specials with 4+!':st.cfg.world===1?starterTip(l):st.cfg.required?'Craft gold-framed toys on your swap, before cascades.':st.cfg.mode==='combo'?'Match 4, 5 or a cross for a gold-framed toy.':st.blockers.some(Boolean)?'Stripes won’t budge. Match through them!':pick(messages.start));render();feedback('tap');
   // Give the automatic lesson a visible return target before it opens.
   $('board').children[boardIndex].focus({preventScroll:true});
   if(l===61&&!save.duetSeen)showDuetGuide();
@@ -930,13 +1127,14 @@ const motionQuery=matchMedia('(prefers-reduced-motion: reduce)');
 const moving=()=>!motionQuery.matches&&!document.hidden;
 let finishStep=null;
 function stopMotion(){
+  metrics={};
   finishStep?.();
   document.querySelectorAll?.('.confetti').forEach(el=>el.remove());
 }
 motionQuery.addEventListener?.('change',stopMotion);
 document.addEventListener?.('visibilitychange',stopMotion);
 window.addEventListener('resize',stopMotion);
-window.addEventListener('scroll',()=>finishStep?.(),{passive:true});
+window.addEventListener('scroll',()=>{metrics={};finishStep?.()},{passive:true});
 
 // Compute movement by occupied slot, never by colour. Each inlet starts a new segment.
 function drops(board){
@@ -955,6 +1153,7 @@ function drops(board){
   }
   return paths;
 }
+let metrics={};
 function animateStep(frame,prev,result,pair){
   // Yield to touchend before a newly exposed result button can receive a click.
   if(!moving())return new Promise(done=>setTimeout(done,0));
@@ -972,24 +1171,27 @@ function animateStep(frame,prev,result,pair){
       finishStep=null;clearTimeout(timer);
       if(raf)cancelAnimationFrame(raf);
       for(const a of animations)a.cancel();
-      root.classList.remove('inFlight');
+
       canvas.hidden=true;resolve();
     };
     finishStep=finish;
     timer=setTimeout(finish,duration);
     try{
-      const rect=root.getBoundingClientRect(),side=st.cfg.shape.side;
-      const css=getComputedStyle(root);
-      const pitch=(rect.width-2*(parseFloat(css.borderLeftWidth)+parseFloat(css.paddingLeft))+parseFloat(css.columnGap))/side;
+      const side=st.cfg.shape.side;
+      if(!metrics.rect){
+        metrics.rect=root.getBoundingClientRect();
+        const css=getComputedStyle(root);
+        metrics.pitch=(metrics.rect.width-2*(parseFloat(css.borderLeftWidth)+parseFloat(css.paddingLeft))+parseFloat(css.columnGap))/side;
+      }
+      const {rect,pitch}=metrics;
       const inset=(rect.width-pitch*(side-1))/2;
       if(!(pitch>0))return finish();
       const slide=(i,keys)=>{
         const art=root.children[i].art;
-        for(const node of [art.d,art.mark])if(node.animate)
-          animations.push(node.animate(keys,{duration,easing:'cubic-bezier(.2,.72,.35,1)'}));
+        if(art.d.animate)animations.push(art.d.animate(keys,{duration,easing:'cubic-bezier(.2,.72,.35,1)'}));
       };
       if(type==='swap'||type==='fall'){
-        root.classList.add('inFlight');
+
         if(type==='swap'){
           pair.forEach((i,k)=>{
             const j=pair[1-k];
@@ -1009,16 +1211,18 @@ function animateStep(frame,prev,result,pair){
       for(const i of formed)slide(i,[{transform:'scale(.16)'},{transform:'scale(1.12)',offset:.69},{transform:'none'}]);
       const ctx=canvas.getContext('2d');
       if(!ctx)return;
-      const size=Math.round(rect.width*Math.min(2,window.devicePixelRatio||1)),scale=size/rect.width;
+      const size=Math.round(rect.width*Math.min(1.25,window.devicePixelRatio||1)),scale=size/rect.width;
       if(canvas.width!==size)canvas.width=canvas.height=size;
       Object.assign(canvas.style,{left:rect.left+'px',top:rect.top+'px',width:rect.width+'px',height:rect.height+'px'});
       canvas.hidden=false;
       const paint=burstPainter(ctx,frame,prev,result,pair,formed,combo,side);
-      const start=performance.now();
+      const start=performance.now();let last=start;
       const tick=stamp=>{
         if(finishStep!==finish)return;
         try{
           const t=Math.max(0,Math.min(1,(stamp-start)/duration));
+          if(stamp>start&&stamp-last<10){raf=requestAnimationFrame(tick);return}
+          last=stamp;
           ctx.resetTransform();ctx.clearRect(0,0,size,size);
           ctx.setTransform(scale*pitch,0,0,scale*pitch,inset*scale,inset*scale);
           paint(t);
@@ -1098,12 +1302,20 @@ function burstPainter(g,f,prev,res,pair,formed,combo,side){
       ring(between(a,b,.5),.35+power*(f.link?.52:1.2),gold,.09,fade);
     }
     if(combo==='disco-all'){
-      for(const i of pair)colors.forEach((c,k)=>ring(xy(i),.18+power*(4+k*.45),c,.095,fade*.8));
+      // One expanding spectrum, no repeated concentric high-contrast sweeps.
+      const centre=between(xy(pair[0]),xy(pair[1]),.5);
+      colors.forEach((c,k)=>{
+        g.lineWidth=.16;g.globalAlpha=fade*.72;g.strokeStyle=c;g.beginPath();
+        g.arc(...centre,.18+power*4.85,tau*k/6,tau*(k+1)/6);g.stroke();
+      });
     }
     for(const [a,b,c] of rays){
       const head=between(a,b,power),tail=between(a,b,t*t);
       const dx=Math.sign(b[0]-a[0]),dy=Math.sign(b[1]-a[1]);
       line(tail,head,c,.39,.45*fade);line(tail,head,c,.19,fade);line(tail,head,white,.065,fade);
+      // Keep rocket tips on individual launches. Compound lasers already
+      // have a dense moving network, so use a single unbroken coloured beam.
+      if(combo==='disco-laser')continue;
       for(const sign of [-1,1]){
         const wing=[head[0]-dx*.27+sign*dy*.18,head[1]-dy*.27+sign*dx*.18];
         line(head,wing,c,.16,fade);line(head,wing,white,.07,fade);
@@ -1128,10 +1340,14 @@ function burstPainter(g,f,prev,res,pair,formed,combo,side){
       }
       const lag=delay[i]||0,local=Math.max(0,(t-lag)/(1-lag)),out=1-local;
       const radius=1-out**3,big=f.affected.length>14;
-      if(t<lag){ring(at,.16,c,.055,.65);continue}
+      if(combo==='disco-laser'){
+        star(at,.19*out,c,out*.85);
+        continue;
+      }
+      if(t<lag){ring(at,.16,c,.055,.48);continue}
       ring(at,.09+radius*.42,c,(big?.062:.11)*out+.018,out);
-      star(at,(big?.23:.41)*out,white,out);
-      const count=big?3:6;
+      star(at,(big?.19:.37)*out,white,big?out*.62:out);
+      const count=big?1:3;
       for(let k=0;k<count;k++){
         const a=i*2.39+k*tau/count,r=.11+radius*(.37+.14*(k%3));
         star([x+r*Math.cos(a),y+r*Math.sin(a)+local*local*.22],(.09+.038*(k%2))*out,k%2?white:c,out);
@@ -1152,12 +1368,12 @@ function burstPainter(g,f,prev,res,pair,formed,combo,side){
     }
   };
 }
-async function showOutcome(res,pair=[]){recordResult(res);let my=token;locked=true;selected=-1;reserve=[];hints=[];hammerMode=false;for(const f of res.frames){if(my!==token||!st)return;const previous=painted;render(f);if(f.type==='clear'){
+async function showOutcome(res,pair=[]){recordResult(res);metrics={};let my=token;locked=true;selected=-1;reserve=[];hints=[];hammerMode=false;for(const f of res.frames){if(my!==token||!st)return;const previous=painted;render(f);if(f.type==='clear'){
   if(st.cfg.mode==='sign'&&f.chain===1){
     const lit=Math.min(st.cfg.target,f.progress)-Math.min(st.cfg.target,f.progress-f.affected.length);
     say(lit?'First burst • +'+lit+(lit===1?' bulb':' bulbs'):'Sign lit! Craft with 4+.');
   }
-  tone(350+Math.min(f.chain,7)*85);if(f.link)say('Pair made! Two’s company, three’s a warranty claim.');else if(f.chain>2)say(pick(messages.big));else if(f.chain>1)say(pick(messages.combo))}else if(f.type==='shuffle')say(pick(messages.shuffle));await animateStep(f,previous,res,pair)}
+  clearSound(f,f.chain===1?res.combo:'');if(f.link)say('Pair made! Two’s company, three’s a warranty claim.');else if(f.chain>2)say(pick(messages.big));else if(f.chain>1)say(pick(messages.combo))}else if(f.type==='shuffle'){feedback('shuffle');say(pick(messages.shuffle))}else if(f.type==='fall'&&moving())feedback('fall');await animateStep(f,previous,res,pair)}
 if(my===token&&st&&res.won)await animateStep({type:'win'},painted,res,pair);
 if(my!==token||!st)return;locked=false;cue=E.radar(st);render();if(res.won||res.lost)end(res);else if(st.cfg.l===61&&$('lessonOn').checked&&st.progress===1&&(res.combo||E.advice(st)?.reason==='pair'))showHint();else if(res.frames[1]?.link)say('Pair made! Side by side. Very civilised.');else if(craftPending(st))say('Goal met! Craft '+(st.cfg.required-st.made)+' more. Match 4+ on your swap.');else if(st.cfg.mode==='sign'&&res.chain&&!res.combo){
   const n=res.frames.find(f=>f.type==='clear').affected.length;
@@ -1166,9 +1382,9 @@ if(my!==token||!st)return;locked=false;cue=E.radar(st);render();if(res.won||res.
 }else if(res.combo)say(({"disco-all":'DISCO INFERNO! The entire drawer!',"disco-laser":'Laser disco! Absolutely irresponsible.',"disco-burst":'Disco fireworks! Mind the neighbours.',"disco-colour":'Disco Dong! Colour confiscated.',"double-bonk":'DOUBLE BONK! The council has been informed.',"wide-wobble":'WIDE WOBBLE! Clear the vicinity.',crossfire:'CROSSFIRE! A magnificent mess.'})[res.combo]||pick(messages.combo));else if(res.chain>=2)say(pick(messages.combo));else if(res.chain===1)say(pick(['A tidy bit of business.','Mind the good cushions!','That’s the Argos warranty void.','Honk if you’re rechargeable.','The vicar’s asked for a go.']))}
 async function doSwap(a,b){if(locked||!st||st.ended)return;if(hints.length)say('Here goes…');reserve=[];hints=[];const missed=save.radarOn!==false&&cue?.reason==='pair'&&!(st.board[a]?.s&&st.board[b]?.s)?
   {turn:st.turn+1,move:cue.move,tiles:cue.move.map(i=>st.board[i])}:null;
-const res=E.play(st,a,b);if(missed&&res.valid&&!res.frames[1]?.link)st.missed=missed;selected=-1;if(!res.valid){tone(110,.10);say(st.blockers[a]||st.blockers[b]?'Still wrapped, mate. Match through the stripes!':pick(messages.invalid));invalidNotice=true;render();for(const i of [a,b])if(E.adjacent(a,b))$('board').children[i].classList.add('invalid');return}tone(280);await showOutcome(res,[a,b])}
+const res=E.play(st,a,b);if(missed&&res.valid&&!res.frames[1]?.link)st.missed=missed;selected=-1;if(!res.valid){feedback('miss');say(st.blockers[a]||st.blockers[b]?'Still wrapped, mate. Match through the stripes!':pick(messages.invalid));invalidNotice=true;render();for(const i of [a,b])if(E.adjacent(a,b))$('board').children[i].classList.add('invalid');return}feedback('swap');await showOutcome(res,[a,b])}
 function select(i){if(locked||!st||!st.cfg.shape.open[i]||st.ended)return;if(hammerMode){let res=E.bonk(st,i);if(res.valid){showOutcome(res);say('BONK! Straight to novelty jail.')}return}if(selected===i){selected=-1;say('Hands off. As you were.');render();return}if(selected>=0&&E.adjacent(selected,i)){doSwap(selected,i);return}if(invalidNotice||hints.length||selected>=0)say('Toy picked. Tap a neighbour or tap again to cancel.');
-selected=i;reserve=[];hints=[];tone(180,.05,.016);render()}
+selected=i;reserve=[];hints=[];feedback('tap');render()}
 function recordResult(res){
   if(!st||st.recorded||!(res.won||res.lost))return;
   const l=st.cfg.l;st.recorded=true;save.attempts[l]=Math.min(st.attempt+1,Number.MAX_SAFE_INTEGER-1);
@@ -1192,13 +1408,13 @@ function recap(res){
   box.innerHTML=(st.turn-m.turn>=5?'Earlier · move ':'Move ')+m.turn+' · Row '+(1+(a>>3))+', column '+(1+a%8)+
     '<div>Swap '+dir+' <span aria-hidden="true">'+iconFor(m.tiles[0])+(dir==='right'?'↔':'↕')+iconFor(m.tiles[1])+'</span> for one pair.</div>';
 }
-function end(res){recap(res);const l=st.cfg.l;if(res.won){if(moving())for(let i=0;i<24;i++){let d=document.createElement('i');d.className='confetti';d.style.cssText='left:'+Math.random()*100+'vw;top:-20px;background:'+colors[i%6]+';--dx:'+(Math.random()*180-90)+'px;animation-delay:'+Math.random()*.25+'s';document.body.append(d);setTimeout(()=>d.remove(),1400)}tone(660,.25,.06)}else tone(100,.22,.025);$('modalStars').textContent=res.won?'★'.repeat(res.stars)+'☆'.repeat(3-res.stars):'✦';$('modalTitle').textContent=pick(res.won?messages.win:messages.lose);$('modalCopy').textContent=res.won?(l===200?'All 200 stages conquered. The drawer is yours.':'Level '+l+' conquered • '+st.score.toLocaleString()+' points.'):('Level '+l+' • '+[st.progress<st.cfg.target?goalText(st.progress)+' left':'',st.made<st.cfg.required?'Craft '+(st.cfg.required-st.made)+' more':''].filter(Boolean).join(' • ')+'. No extra thrusts for sale.');if(!storageOK)$('modalCopy').textContent+=' Storage unavailable. This result is in memory only.';$('modalMain').textContent=res.won&&l<200?'Next level':'Try again';$('modalMain').onclick=()=>begin(res.won&&l<200?l+1:l);$('modal').classList.add('open');$('app').inert=true;$('modalMain').focus()}
+function end(res){if($('mix').open)$('mix').close();recap(res);const l=st.cfg.l;if(res.won){if(moving())for(let i=0;i<24;i++){let d=document.createElement('i');d.className='confetti';d.style.cssText='left:'+Math.random()*100+'vw;top:-20px;background:'+colors[i%6]+';--dx:'+(Math.random()*180-90)+'px;animation-delay:'+Math.random()*.25+'s';document.body.append(d);setTimeout(()=>d.remove(),1400)}feedback('win',24)}else feedback('loss');$('modalStars').textContent=res.won?'★'.repeat(res.stars)+'☆'.repeat(3-res.stars):'✦';$('modalTitle').textContent=pick(res.won?messages.win:messages.lose);$('modalCopy').textContent=res.won?(l===200?'All 200 stages conquered. The drawer is yours.':'Level '+l+' conquered • '+st.score.toLocaleString()+' points.'):('Level '+l+' • '+[st.progress<st.cfg.target?goalText(st.progress)+' left':'',st.made<st.cfg.required?'Craft '+(st.cfg.required-st.made)+' more':''].filter(Boolean).join(' • ')+'. No extra thrusts for sale.');if(!storageOK)$('modalCopy').textContent+=' Storage unavailable. This result is in memory only.';$('modalMain').textContent=res.won&&l<200?'Next level':'Try again';$('modalMain').onclick=()=>begin(res.won&&l<200?l+1:l);$('modal').classList.add('open');$('app').inert=true;$('modalMain').focus()}
 $('modal').addEventListener('keydown',e=>{
   if(e.key!=='Tab')return;
   e.preventDefault();
   (e.target===$('modalMain')?$('modalAlt'):$('modalMain')).focus();
 });
-$('modalAlt').onclick=showMap;$('mapBtn').onclick=requestLeave;$('continue').onclick=()=>begin(save.unlocked);$('prev').onclick=()=>{world--;renderMap()};$('next').onclick=()=>{world++;renderMap()};$('sound').onclick=()=>{save.sound=!save.sound;persist();$('sound').textContent=save.sound?'♪':'♪̸';$('sound').setAttribute('aria-pressed',String(save.sound));if(save.sound)tone(440)};$('sound').textContent=save.sound?'♪':'♪̸';$('hint').onclick=showHint;$('hammer').onclick=()=>{if(locked||!st||st.ended||!st.hammer)return;hammerMode=!hammerMode;selected=-1;reserve=[];hints=[];say(hammerMode?'Select one for the mighty bonk.':'Bonk cancelled. Very mature.');render()};$('shuffle').onclick=()=>{if(locked||!st||st.ended)return;const r=E.wiggle(st);if(r.valid){say(pick(messages.shuffle));showOutcome(r)}};
+$('modalAlt').onclick=showMap;$('mapBtn').onclick=requestLeave;$('continue').onclick=()=>begin(save.unlocked);$('prev').onclick=()=>{world--;renderMap()};$('next').onclick=()=>{world++;renderMap()};$('hint').onclick=showHint;$('hammer').onclick=()=>{if(locked||!st||st.ended||!st.hammer)return;hammerMode=!hammerMode;selected=-1;reserve=[];hints=[];say(hammerMode?'Select one for the mighty bonk.':'Bonk cancelled. Very mature.');render()};$('shuffle').onclick=()=>{if(locked||!st||st.ended)return;const r=E.wiggle(st);if(r.valid){say(pick(messages.shuffle));showOutcome(r)}};
 // A quick tap after a swipe can deliver touchend with no compatibility click.
 // Own single-touch booster taps only. Mouse, keyboard and assistive clicks stay native.
 for(const id of ['hint','hammer','shuffle']){
@@ -1251,6 +1467,8 @@ $('board').addEventListener('keydown',e=>{
   const cell=e.target.closest('.cell');
   if(!cell||e.altKey||e.metaKey||e.shiftKey)return;
   const i=Number(cell.dataset.i),{slots}=st.cfg.shape;
+  // Chrome can omit Space's click while a touch highlight is active.
+  if(e.key===' '){e.preventDefault();if(!e.repeat)select(i);return}
   const row=slots.filter(j=>(j>>3)===(i>>3)),col=slots.filter(j=>j%8===i%8);
   const scope=e.ctrlKey?slots:row;
   const dest=({ArrowLeft:row[row.indexOf(i)-1],ArrowRight:row[row.indexOf(i)+1],
@@ -1281,5 +1499,5 @@ $('board').addEventListener('click',e=>{
   if(tap&&tap.state===st&&tap.i===i&&Date.now()<tap.until)return;
   select(i);
 });
-window.addEventListener('keydown',e=>{if(e.key==='Escape'&&view==='game'&&!$('leave').open&&!$('duetGuide').open){e.preventDefault();requestLeave()}});showMap();
+window.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('mix').open&&view==='game'&&!$('leave').open&&!$('duetGuide').open){e.preventDefault();requestLeave()}});showMap();
 </script></body></html>
