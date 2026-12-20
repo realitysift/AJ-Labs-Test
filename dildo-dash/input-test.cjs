@@ -67,6 +67,18 @@ const testOrigin=require('./test-origin.cjs');
    assert.deepEqual(await p.evaluate(()=>[gesture,selected,st.turn]),[null,-1,0]);
    await client.detach();
    await p.evaluate(()=>begin(1));
+   const first=p.locator('.cell').first(),bonk=p.locator('#hammer');
+   for(const expected of ['true','false']){
+    await bonk.tap();assert.equal(await bonk.getAttribute('aria-pressed'),expected);
+   }
+   await first.tap();
+   await first.evaluate(b=>b.click()); // zero-detail echo from the same tap
+   assert.equal(await p.evaluate(()=>selected),0);
+   await first.press('Space'); // actual keyboard activation must still work
+   assert.equal(await p.evaluate(()=>selected),-1);
+   await first.tap();
+   await p.waitForTimeout(450);await first.evaluate(b=>b.click());
+   assert.equal(await p.evaluate(()=>selected),-1);
    const focus=()=>p.evaluate(()=>Number(document.activeElement.dataset.i));
    await p.locator('#mapBtn').focus();await p.keyboard.press('Tab');assert.equal(await focus(),0);
    await p.keyboard.press('ArrowLeft');assert.equal(await focus(),0);
@@ -95,7 +107,11 @@ const testOrigin=require('./test-origin.cjs');
    for(let l=21;l<=40;l++){
     begin(l);
     const special=st.board.flatMap((t,i)=>t.s?[i]:[]);
-    if(special.length!==1||st.blockers[special[0]]||st.board[special[0]].s!==(l%2?'col':'row'))throw Error('starter '+l);
+    const starter=l<=30||st.cfg.mode==='score',copy=$('message').textContent;
+    if(special.length!==Number(starter)||starter&&(st.blockers[special[0]]||st.board[special[0]].s!==(l%2?'col':'row')))throw Error('starter '+l);
+    if(!starter&&/freebie|rocket/i.test(copy))throw Error('phantom starter '+l);
+    if(l===21&&!/Make 3 specials.*freebie/.test(copy))throw Error(copy);
+    if(st.cfg.mode==='unwrap'&&!copy.includes('stripes'))throw Error(copy);
     if($('message').scrollHeight>$('message').clientHeight)throw Error('clipped '+l);
    }
   });

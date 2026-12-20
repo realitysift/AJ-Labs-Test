@@ -8,8 +8,8 @@
   "random": {
     "total": {
       "games": 1000,
-      "wins": 225,
-      "turns": 21205
+      "wins": 221,
+      "turns": 21277
     },
     "worlds": [
       {
@@ -19,13 +19,13 @@
       },
       {
         "games": 100,
-        "wins": 59,
-        "turns": 1967
+        "wins": 54,
+        "turns": 2018
       },
       {
         "games": 100,
-        "wins": 29,
-        "turns": 2404
+        "wins": 30,
+        "turns": 2425
       },
       {
         "games": 100,
@@ -71,18 +71,18 @@
       },
       "collect": {
         "games": 255,
-        "wins": 68,
-        "turns": 5469
+        "wins": 62,
+        "turns": 5510
       },
       "unwrap": {
         "games": 255,
         "wins": 54,
-        "turns": 5436
+        "turns": 5434
       },
       "combo": {
         "games": 200,
-        "wins": 32,
-        "turns": 4257
+        "wins": 34,
+        "turns": 4290
       },
       "duet": {
         "games": 35,
@@ -95,7 +95,6 @@
       41,
       44,
       45,
-      53,
       64,
       66,
       68,
@@ -199,8 +198,8 @@
   "greedy": {
     "total": {
       "games": 1000,
-      "wins": 667,
-      "turns": 16347
+      "wins": 665,
+      "turns": 16491
     },
     "worlds": [
       {
@@ -210,13 +209,13 @@
       },
       {
         "games": 100,
-        "wins": 94,
-        "turns": 1233
+        "wins": 92,
+        "turns": 1375
       },
       {
         "games": 100,
         "wins": 89,
-        "turns": 1558
+        "turns": 1560
       },
       {
         "games": 100,
@@ -263,17 +262,17 @@
       "collect": {
         "games": 255,
         "wins": 173,
-        "turns": 4480
+        "turns": 4498
       },
       "unwrap": {
         "games": 255,
-        "wins": 169,
-        "turns": 4021
+        "wins": 168,
+        "turns": 4116
       },
       "combo": {
         "games": 200,
-        "wins": 138,
-        "turns": 2953
+        "wins": 137,
+        "turns": 2984
       },
       "duet": {
         "games": 35,
