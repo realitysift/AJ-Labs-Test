@@ -175,10 +175,10 @@ await page.locator('#mapBtn').tap();await page.locator('#quit').tap();
 await page.evaluate(()=>begin(1));const restarted=await state();
 await page.waitForTimeout(650);assert.deepEqual(await state(),restarted);
 assert.equal(await page.evaluate(()=>save.attempts[1]),1);
-// Interrupt an actual multi-clear winning animation. Only the near-win starting progress is injected.
+// Interrupt an actual multi-clear winning animation. Only the near-win starting progress and completed Craft quota are injected.
 const fast=await page.evaluate(()=>{
-  save.unlocked=5;persist();begin(5);st.progress=st.cfg.target-1;
-  const m=E.moves(st.board).find(m=>{const test=E.create(5);test.progress=st.progress;
+  save.unlocked=5;persist();begin(5);st.progress=st.cfg.target-1;st.made=st.cfg.required;
+  const m=E.moves(st.board).find(m=>{const test=E.create(5);test.progress=st.progress;test.made=st.made;
     const r=E.play(test,...m);return r.won&&r.chain>1});
   if(!m)throw Error('missing cascade fixture');
   doSwap(...m);const disk=JSON.parse(localStorage.getItem('dildoDash.v1'));

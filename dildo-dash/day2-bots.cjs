@@ -9,10 +9,21 @@ function median(xs){
   xs.sort((a,b)=>a-b);
   return (xs[Math.floor(xs.length/2)]+xs[Math.floor((xs.length-1)/2)])/2;
 }
+// Group R14 by the later level assignments for a matched comparison.
+const labels=new Map();
+if(!E.levelConfig(1).shape){
+  const context={};
+  const source=require('fs').readFileSync(__dirname+'/Dildo-Dash.html','utf8');
+  require('vm').runInNewContext(source.split('<script id="engine">')[1].split('</script>')[0],context);
+  for(let l=1;l<=200;l++)labels.set(l,context.DashEngine.levelConfig(l).shape.name);
+}
 function sweep(name){
+  const shapes={};
   const worlds=Array(10).fill(0),winTurns=[],allTurns=[],zero=[],opening=[];
   for(let l=1;l<=200;l++){
     let wins=0;
+    const label=labels.get(l)||E.levelConfig(l).shape.name;
+    const g=shapes[label]??={games:0,within1:0,within5:0,wins:0,stars:[0,0,0],retryLosses:0,unbeaten:0};
     for(let n=offset;n<offset+attempts;n++){
       const s=E.create(l,n),r=E.rng(0xcd921^Math.imul(l,65167)^Math.imul(n,1297));
       while(!s.ended){
@@ -23,15 +34,20 @@ function sweep(name){
           name==='hint'?E.hint(s)[0]:plan(s,ms,seed,name==='planner');
         assert(E.play(s,...m).valid);assert(s.turn<=s.cfg.moves);
       }
-      allTurns.push(s.turn);
+      allTurns.push(s.turn);g.games++;
+      const status=E.status(s);
+      if(status.won){
+        g.wins++;g.within1+=Number(s.turn===1);g.within5+=Number(s.turn<=5);
+        g.stars[status.stars-1]++;
+      }else if(!wins)g.retryLosses++;
       if(E.status(s).won){winTurns.push(s.turn);worlds[s.cfg.world]++;wins++}
       if(l<=3)opening.push([l,n,s.turn,E.status(s).won]);
     }
-    if(!wins)zero.push(l);
+    if(!wins){zero.push(l);g.unbeaten++}
   }
   return {games:allTurns.length,within1:winTurns.filter(t=>t===1).length,
     within5:winTurns.filter(t=>t<=5).length,wins:winTurns.length,median:median(allTurns),
-    winMedian:median(winTurns),worlds,zero,opening};
+    winMedian:median(winTurns),worlds,shapes,zero,opening};
 }
 function study(){
   const s=E.create(1),choices=E.moves(s.board,s.blockers);
@@ -43,8 +59,8 @@ function study(){
       let within1=0,within5=0,wins=0;
       for(let n=1000;n<1100;n++){
         const s=E.create(l,n),sign=arm==='sign'||arm==='oneCraft';
-        if(arm==='scoreOnly')s.cfg.target=7000+l*2000;
-        if(sign){s.cfg.target=1e9;s.cfg.required=l===1||arm==='oneCraft'&&l===2?1:2}
+        if(arm==='scoreOnly'){s.cfg.mode='score';s.cfg.required=0;s.cfg.target=7000+l*2000;s.movesLeft=s.cfg.moves=24}
+        if(sign){s.movesLeft=s.cfg.moves=24;s.cfg.mode='score';s.cfg.target=1e9;s.cfg.required=l===1||arm==='oneCraft'&&l===2?1:2}
         let lit=0;
         const max=sign?[18,18,17][l-1]:s.movesLeft;
         for(let turn=1;turn<=max;turn++){

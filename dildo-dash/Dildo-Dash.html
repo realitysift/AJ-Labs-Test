@@ -53,7 +53,8 @@
 }
 @media(max-height:355px){
  #duetGuide .worldlabel{display:none}
- #duetGuide svg{width:204px}
+ #duetGuide{padding:4px 10px 8px}
+ #duetGuide svg{width:204px;margin:2px auto}
 }
 header .small{min-width:44px;min-height:44px}
 /* Short landscape phones need the full height on the board side. */
@@ -155,6 +156,15 @@ header .small{min-width:44px;min-height:44px}
 .cell.inlet:after{content:"";position:absolute;top:-9px;left:34%;width:32%;height:6px;background:#a5fff2;clip-path:polygon(0 0,100% 0,50% 100%);pointer-events:none}
 .tile-mark{font-weight:800;right:1px;bottom:1px;line-height:1.04;text-shadow:0 1px 2px #0f092c,0 0 2px #0f092c}
 .toy:not(.special){background:radial-gradient(ellipse 42% 12% at 50% 88%,#09052799,transparent)}
+/* A lit fraction is always printed. The row of lamps is a progress gauge. */
+#goal.sign{color:#fff5be;font-variant-numeric:tabular-nums;white-space:nowrap}
+#goal.sign:before{content:"";display:inline-block;width:.62em;height:.69em;margin-right:.42em;
+  border-radius:55% 55% 42% 42%;background:radial-gradient(circle at 35% 30%,white,#ffe778 47%,#ffab33);
+  box-shadow:0 .27em 0 -.16em #ffbf63,0 0 .58em #ffb93099;vertical-align:.06em}
+#meters.sign #bar{background:linear-gradient(90deg,#ffac27,#fff4ad);box-shadow:0 0 7px #ffae00}
+#meters.sign .scorebar:first-of-type{background:#634557;border:0;height:10px;
+  mask:radial-gradient(circle,#000 50%,transparent 60%) 0 50% / 10px 10px repeat-x}
+#meters.sign #mainLabel{color:#ffe187}
 </style></head>
 <body><svg aria-hidden="true" width="0" height="0" style="position:absolute"><defs><linearGradient id="gel0" x1="0" y1="0" x2=".93" y2=".4"><stop stop-color="#a60052"/><stop offset=".26" stop-color="#ff87c4"/><stop offset=".5" stop-color="#ff2881"/><stop offset=".8" stop-color="#ff2881"/><stop offset="1" stop-color="#a60052"/></linearGradient>
 <linearGradient id="gel1" x1="0" y1="0" x2=".93" y2=".4"><stop stop-color="#0053b4"/><stop offset=".26" stop-color="#82fbff"/><stop offset=".5" stop-color="#00c6ff"/><stop offset=".8" stop-color="#00c6ff"/><stop offset="1" stop-color="#0053b4"/></linearGradient>
@@ -172,7 +182,7 @@ header .small{min-width:44px;min-height:44px}
 <g id="bomb"><path d="M11 41Q5 34 9 14C12 0 23 5 24 14C25 5 36 0 39 14Q43 34 37 41Z"/><path d="M24 11L27 19L35 17L31 24L36 30L28 29L24 37L21 29L12 30L17 24L13 17L21 19Z" fill="#341738"/></g>
 <g id="disco"><path d="M14 39Q8 31 15 21Q6 5 24 2Q42 5 33 21Q40 31 34 39L37 44H11Z"/><path d="M24 8L27 20L36 23L27 26L24 36L21 26L12 23L21 20Z" fill="white" stroke="#3a1847"/></g></defs></svg><main class="app" id="app"><header><div><div class="brand">DILDO <em>DASH</em></div><div class="age">AJ LABS • PRIVATE 18+ COMEDY GAME</div></div><div class="settings"><button id="sound" class="small" aria-label="Toggle sound">♪</button><button id="mapBtn" class="small">Map</button></div></header><div role="status" id="saveWarning" hidden></div>
 <section class="map" id="map"><div class="hero"><span class="worldlabel">The Silicone Circuit</span><h1>Big moves.<br>Questionable taste.</h1><p>Match the colourful novelty toys. Collect outrageous variants. Try not to embarrass yourself.</p><button id="continue" class="primary">Start the chaos</button> <button id="backup" class="secondary">Save code</button></div><div class="section"><h2>Journey</h2><span id="progress" class="muted"></span></div><div class="worldnav"><button id="prev" class="small" aria-label="Previous world">‹</button><b id="world"></b><button id="next" class="small" aria-label="Next world">›</button></div><button id="practice" class="secondary" hidden>♥ Duet practice · No moves spent</button><div id="levels" class="levels"></div><div class="legend">200 original stages • No purchases • Completed rounds save in this browser when storage is available. Opening a downloaded file may lose progress on reload. Leaving mid-round restarts that board. If another tab saves, reload here before playing on.</div></section>
-<section class="game" id="game"><div class="hud"><div class="stat"><label>Thrusts</label><strong id="moves">0</strong></div><div class="stat goal"><label id="levelLabel">Goal</label><strong id="goal"></strong></div><div class="stat"><label>Score</label><strong id="score">0</strong></div></div><div id="meters"><b id="mainLabel"></b><div class="scorebar"><i id="bar"></i></div><b id="craftLabel"></b><div id="craftTrack" class="scorebar"><i id="craftBar"></i></div></div><div id="message" class="message" role="status" aria-live="polite"></div><div id="tutorial" class="tutorial hide"><span id="basicTip">Swipe or tap neighbours. Match 3 to pop, 4 for a rocket, 5 for disco. Crosses make bombs.</span><span id="duetTip" hidden><label id="radarControl"><span>Radar</span><select id="radarToggle" aria-label="Duet radar"><option value="hearts">Hearts</option><option value="full">Full</option><option value="off">Off</option></select></label><span id="radarText" role="status"></span><button class="small" id="duetHelp">See how</button></span></div><div class="board" id="board" role="group" aria-label="Match three board" aria-describedby="boardKeys"></div><span id="boardKeys" hidden>Use arrow keys to move. Enter or Space selects a toy. Pick its neighbour to swap. Tab goes to boosters.</span><div class="foot"><button id="hint" class="boost"><span>✦</span>Little nudge</button><button id="hammer" class="boost"><span>⚒ <b id="hammerCount">1</b></span>Bonk</button><button id="shuffle" class="boost"><span>⤨ <b id="shuffleCount">1</b></span>Good wiggle</button></div><div class="legend">Gold frames mark specials • ✦ Disco<span class="longName"> Dong</span> clears a colour • ↔ Row<span class="longName"> (Rocket Dong)</span> • ↕ Column<span class="longName"> (Tower of Power)</span> • ✶ Bomb<span class="longName"> (Double Trouble)</span>. Match or bonk stripes to unlock. Craft counts your swap only.</div></section></main>
+<section class="game" id="game"><div class="hud"><div class="stat"><label>Thrusts</label><strong id="moves">0</strong></div><div class="stat goal"><label id="levelLabel">Goal</label><strong id="goal"></strong></div><div class="stat"><label>Score</label><strong id="score">0</strong></div></div><div id="meters"><b id="mainLabel"></b><div class="scorebar"><i id="bar"></i></div><b id="craftLabel"></b><div id="craftTrack" class="scorebar"><i id="craftBar"></i></div></div><div id="message" class="message" role="status" aria-live="polite"></div><div id="tutorial" class="tutorial hide"><span id="basicTip">Swipe or tap neighbours. Match 3 to pop, 4 for a rocket, 5 for disco. Crosses make bombs.</span><span id="duetTip" hidden><label id="radarControl"><span>Radar</span><select id="radarToggle" aria-label="Duet radar"><option value="hearts">Hearts</option><option value="full">Full</option><option value="off">Off</option></select></label><span id="radarText" role="status"></span><button class="small" id="duetHelp">See how</button></span></div><div class="board" id="board" role="group" aria-label="Match three board" aria-describedby="boardKeys"></div><span id="boardKeys" hidden>Use arrow keys to move. Enter or Space selects a toy. Pick its neighbour to swap. Tab goes to boosters.</span><div class="foot"><button id="hint" class="boost"><span>✦</span>Little nudge</button><button id="hammer" class="boost"><span>⚒ <b id="hammerCount">1</b></span>Bonk</button><button id="shuffle" class="boost"><span>⤨ <b id="shuffleCount">1</b></span>Good wiggle</button></div><div class="legend">Gold frames mark specials • ✦ Disco<span class="longName"> Dong</span> clears a colour • ↔ Row<span class="longName"> (Rocket Dong)</span> • ↕ Column<span class="longName"> (Tower of Power)</span> • ✶ Bomb<span class="longName"> (Double Trouble)</span>. Match or bonk stripes to unlock. Craft counts 4+ on your swap only.</div></section></main>
 <dialog id="school" class="dialog" aria-labelledby="schoolTitle">
 <h2 id="schoolTitle">The pair necessities</h2>
 <p id="schoolText" role="status"></p><div id="demo"></div>
@@ -230,9 +240,11 @@ function layout(l){
   for(const i of slots)open[i]=true;
   return {name,side,slots,open};
 }
-function levelConfig(l){if(!Number.isInteger(l)||l<1||l>200)throw Error('level range');const world=Math.floor((l-1)/20),r=rng(0x9e3779b9^Math.imul(l,4099));const mode=l<=3?'score':l<=6?'collect':l<=9?'unwrap':l>=60&&l%20===1?'duet':MODES[(l-10)%4];
+function levelConfig(l){if(!Number.isInteger(l)||l<1||l>200)throw Error('level range');const world=Math.floor((l-1)/20),r=rng(0x9e3779b9^Math.imul(l,4099));const objective=l<=3?'score':l<=6?'collect':l<=9?'unwrap':l>=60&&l%20===1?'duet':MODES[(l-10)%4];
 // A short rise and breather inside each world. Same brief on every retry.
 const shape=layout(l),compact=shape.side<N;
+// Score challenges remain on selected full boards. Signs count the first clear only.
+const mode=objective==='score'&&l%20!==14?'sign':objective;
 const colors=l<12||shape.name==='Pocket'||shape.name==='Waist'?5:6,step=(l-1)%20,late=Math.max(0,world-2);
 const pace=[0,1,-1,0,1][Math.floor(step/4)];
 // Ease the first three-Craft world and the tightest final Craft quotas.
@@ -249,21 +261,32 @@ if(world===9){
 }
 // Short bottom rows leave fewer chances to pivot. Fixed by layout, never by play history.
 const funnel=shape.name==='Funnel'&&world>=3;
-const moves=l<=3?24:25-Math.floor((world+1)/2)+pace+(world===1?2:0)+(mode==='duet'?2:0)+allowance+curve+relief+(funnel?2:0);
-const quota=mode==='score'?(l<=3?9000+(l-1)*2000:9800+world*735+step*65):
+const budget=l<=3?[18,18,17][l-1]:25-Math.floor((world+1)/2)+pace+(world===1?2:0)+(mode==='duet'?2:0)+allowance+curve+relief+(funnel?2:0);
+const small=compact&&colors===5;
+const finale=world===9&&mode!=='duet'?1:0;
+const moves=l<=3?budget:mode==='sign'?finale+22-Math.floor(world/4)+pace+(compact&&!small?(funnel?3:2):0):
+  l<=9?20:
+  budget+finale-(small?2:0)-(world===1&&mode!=='combo'?3:0)+(mode==='collect'&&compact&&!small&&world>2?1:0);
+const quota=mode==='score'?9800+world*735+step*65:
   mode==='collect'?17+world+Math.floor(step/6):
   mode==='unwrap'?8+world+Math.floor(step/7):
   mode==='duet'?2:3+Math.floor((world+1)/3)+(step>=12?1:0);
 // Less space for a chain. Keep enough unsealed neighbours on the smallest stages.
-const target=!compact?quota:mode==='unwrap'?Math.min(quota,Math.floor(shape.slots.length*.28)):
-  colors===5||l<=3?quota:mode==='score'?Math.round(quota*.85/50)*50:
-  mode==='collect'?Math.ceil(quota*.85):mode==='combo'?Math.max(3,quota-(funnel?2:1)):quota;
+// Bulb quotas reflect available targets and the size of line and colour clears.
+const bulbs=l<=3?[64,64,60][l-1]:Math.round(moves*(colors===5?3.85:compact?3.1:3.35)+world*.65);
+const target=mode==='sign'?bulbs:!compact?quota:mode==='unwrap'?Math.min(quota,Math.floor(shape.slots.length*.28)):
+  small?quota+(mode==='combo'?1:2):
+  mode==='collect'?Math.ceil(quota*.78):mode==='combo'?Math.max(3,quota-(funnel?2:1)):quota;
 const goalColor=rnd(r,colors),blockers=Array(S).fill(0);
 const count=mode==='unwrap'?target+(compact?3:5):mode!=='duet'&&world>0?(compact?2+step%2:2+Math.floor(world/2)+step%3):0;
 const slots=shape.slots.slice();
 for(let n=0;n<count;n++)blockers[slots.splice(rnd(r,slots.length),1)[0]]=1;
 // Only first-clear specials count toward Craft. Separate steps from the main quota.
-const required=world===1&&mode!=='combo'?(step<10?1:2):world>=2&&['score','unwrap','collect'].includes(mode)?(late>=5?4:late>=2?3:2):0;
+const required=mode==='sign'?(l===1?1:world<4?2:3):
+  mode==='combo'?Math.min(target,world<5?2:3):
+  world===0?2:
+  small&&mode==='unwrap'&&world<4?3:
+  mode==='duet'?0:late>=5?4:late>=2?3:2;
 return {l,world,mode,shape,required:compact&&colors===6?Math.min(required,3):required,colors,moves,target,goalColor,blockers,seed:(0x1234567^Math.imul(l,0x45d9f3b))>>>0}}
 function runs(b){const out=[];for(let y=0;y<N;y++){for(let x=0;x<N;){let i=y*N+x,c=b[i]?.c,j=x+1;while(j<N&&c!=null&&c>=0&&b[y*N+j]?.c===c)j++; if(j-x>=3)out.push({dir:'h',ids:Array.from({length:j-x},(_,k)=>i+k)});x=j}}
 for(let x=0;x<N;x++){for(let y=0;y<N;){let i=y*N+x,c=b[i]?.c,j=y+1;while(j<N&&c!=null&&c>=0&&b[j*N+x]?.c===c)j++;if(j-y>=3)out.push({dir:'v',ids:Array.from({length:j-y},(_,k)=>i+N*k)});y=j}}return out}
@@ -292,7 +315,7 @@ function moves(b,mask=seals.get(b)){const out=[];for(let i=0;i<S;i++){
 function generate(r,colors,mask,shape,minimum=1){for(let attempts=0;attempts<500;attempts++){const b=[];for(let i=0;i<S;i++){if(shape&&!shape.open[i]){b.push(tile(-2));continue}const bad=new Set();if(i%N>=2&&b[i-1].c===b[i-2].c)bad.add(b[i-1].c);if(i>=2*N&&b[i-N].c===b[i-2*N].c)bad.add(b[i-N].c);const choices=Array.from({length:colors},(_,j)=>j).filter(j=>!bad.has(j));b.push(tile(choices[rnd(r,choices.length)]))}if(moves(b,mask).length>=minimum)return bindBoard(b,mask)}throw Error('board generation exhausted')}
 function create(l,attempt=0){const cfg=levelConfig(l),random=rng(cfg.seed^Math.imul(attempt,123457));const blockers=cfg.blockers.slice(),board=generate(random,cfg.colors,blockers,cfg.shape,3);
 // Introduce a single unlocked line toy, alternating axis. Keep the refill RNG independent.
-if(cfg.world===1&&(l<=30||cfg.mode==='score')){
+if(cfg.world===1&&(l<=30||cfg.mode==='score'||cfg.mode==='sign')){
   const pos=rng(cfg.seed^0x55af);
   let a=9+rnd(pos,6)+8*rnd(pos,6);
   while(blockers[a]||!cfg.shape.open[a])a=(a+1)%64;
@@ -355,6 +378,7 @@ for(const q of effect(b,i,colour)){if(!hit.has(q)){hit.add(q);queue.push(q)}}}
 let cleared=0,unwrapped=0,collected=0;for(const i of hit){if(st.blockers[i]>0){st.blockers[i]--;unwrapped++}if(keep.has(i))continue;const t=b[i];if(t){cleared++;if(t.c===st.cfg.goalColor)collected++;b[i]=null}}
 for(const [i,t] of keep)b[i]=t;
 if(chain===1)st.made+=keep.size;st.score+=cleared*60*chain+keep.size*650+unwrapped*30;
+if(chain===1&&st.cfg.mode==='sign')st.progress+=hit.size;
 if(st.cfg.mode==='score')st.progress=st.score;if(st.cfg.mode==='collect')st.progress+=collected;if(st.cfg.mode==='unwrap')st.progress+=unwrapped;if(st.cfg.mode==='combo')st.progress+=keep.size;
 if(!frames){settle(st,false);return cleared}
 frames.push({...snapshot(st),type:'clear',affected:[...hit],chain});settle(st);frames.push({...snapshot(st),type:'fall',chain});return cleared}
@@ -432,6 +456,8 @@ function advice(st){
       const need=Math.max(0,c.required-st.made);
       const urgency=need/Math.max(1,st.movesLeft);
       value=(t.score-st.score)/120;
+      // Use visible cascade points only to break ties below the value of one bulb.
+      if(c.mode==='sign')value=gain*5+made*10+Math.min(4,value*.05);
       if(c.mode==='collect'||c.mode==='unwrap')value+=progress*12;
       if(c.mode==='combo'&&progress)value+=progress*60;
       if(made&&(craft||c.mode==='combo')){
@@ -702,7 +728,7 @@ function lesson(step=0,picked=-1){
 }
 $('practice').onclick=()=>{lesson();$('school').showModal()};
 $('schoolClose').onclick=()=>$('school').close();
-function goalText(p){const c=st.cfg,remaining=Math.max(0,c.target-p);if(c.mode==='score')return remaining+(remaining===1?' point':' points');if(c.mode==='collect')return remaining+' '+symbols[c.goalColor]+' '+names[c.goalColor];if(c.mode==='unwrap')return remaining+(remaining===1?' wrap':' wraps');if(c.mode==='duet')return remaining+(remaining===1?' pair':' pairs');return remaining+(remaining===1?' special':' specials')}
+function goalText(p){const c=st.cfg,remaining=Math.max(0,c.target-p);if(c.mode==='sign')return remaining+(remaining===1?' bulb':' bulbs');if(c.mode==='score')return remaining+(remaining===1?' point':' points');if(c.mode==='collect')return remaining+' '+symbols[c.goalColor]+' '+names[c.goalColor];if(c.mode==='unwrap')return remaining+(remaining===1?' wrap':' wraps');if(c.mode==='duet')return remaining+(remaining===1?' pair':' pairs');return remaining+(remaining===1?' special':' specials')}
 let cue=null;
 $('radarToggle').onchange=()=>{
   if(locked||!st||st.ended||st.cfg.mode!=='duet')return;
@@ -781,10 +807,13 @@ function paintCells(root,frame){
 function craftPending(f){return f.progress>=st.cfg.target&&f.made<st.cfg.required}
 function render(frame=E.snapshot(st)){if(!st)return;$('moves').textContent=frame.movesLeft;$('score').textContent=frame.score.toLocaleString();const cfg=st.cfg,pending=craftPending(frame),made=Math.min(frame.made,cfg.required);
 $('bar').style.transition=$('craftBar').style.transition=st.turn?'':'none';
-const label=({score:'Score',collect:'Collect',unwrap:'Unwrap',duet:'Pairs',combo:'Specials'})[cfg.mode];
-$('goal').textContent=pending?'Craft '+made+'/'+cfg.required:goalText(frame.progress);
+const sign=cfg.mode==='sign';
+$('meters').classList.toggle('sign',sign);
+$('goal').classList.toggle('sign',sign&&!pending);
+const label=({sign:'Bulbs',score:'Score',collect:'Collect',unwrap:'Unwrap',duet:'Pairs',combo:'Specials'})[cfg.mode];
+$('goal').textContent=pending?'Craft '+made+'/'+cfg.required:sign?Math.min(frame.progress,cfg.target)+'/'+cfg.target+' lit':goalText(frame.progress);
 $('goal').classList.toggle('pending',pending);
-$('levelLabel').textContent='Level '+cfg.l+(pending?' • '+label+' ✓':' • Goal');
+$('levelLabel').textContent='Level '+cfg.l+(pending?' • '+label+' ✓':sign?' • Sign':' • Goal');
 $('bar').style.width=Math.min(100,frame.progress/cfg.target*100)+'%';
 $('mainLabel').textContent=cfg.required?label+(frame.progress>=cfg.target?' ✓':''):'';
 $('mainLabel').hidden=!cfg.required;
@@ -843,7 +872,7 @@ function showHint(){
   if(locked||!st||st.ended)return;
   const tip=E.advice(st);if(!tip)return;
   hints=tip.move;reserve=tip.reserve;selected=-1;hammerMode=false;
-  const reasons={pair:'Swap the gold-framed pair. It’s a date!',setup:'Swap solid outlines. Watch for gold frames to meet.',make:'Swap solid outlines to make a gold-framed toy.',unwrap:'This match will open the striped wrapping.',collect:'This clears '+names[st.cfg.goalColor]+' toys for your goal.',score:'This swap scores towards your target.',combo:'This swap makes a special.'};
+  const reasons={sign:'First burst lights bulbs. Falls add points.',pair:'Swap the gold-framed pair. It’s a date!',setup:'Swap solid outlines. Watch for gold frames to meet.',make:'Swap solid outlines to make a gold-framed toy.',unwrap:'This match will open the striped wrapping.',collect:'This clears '+names[st.cfg.goalColor]+' toys for your goal.',score:'This swap scores towards your target.',combo:'This swap makes a special.'};
   if(tip.reason==='setup'&&reserve.length===2&&Math.max(...reserve)+8<=Math.min(...hints))reasons.setup='Swap below. The dashed pair above can drop together.';
   say(reasons[tip.reason]||(st.cfg.mode==='duet'?'Try this clear, then look for gold neighbours.':'Try these two. The neighbours won’t mind.'));
   render();
@@ -851,6 +880,7 @@ function showHint(){
 function starterTip(l){
   const axis=l%2?'column':'row';
   const starter=st.board.some(t=>t.s);
+  if(st.cfg.mode==='sign')return 'Light the sign. Only the first burst counts!';
   if(st.cfg.mode==='combo')return 'Make '+st.cfg.target+' specials. '+(starter?'The freebie doesn’t count!':'Match four or more.');
   if(st.cfg.mode==='unwrap')return 'Match through stripes. Craft with 4+!';
   if(l===22||l===23||l===31)return 'Craft '+st.cfg.required+' by matching 4+ on your swap.';
@@ -866,14 +896,25 @@ function starterTip(l){
 }
 function begin(l){lastTap=null;$('app').classList.add('playing');boardIndex=0;window.scrollTo?.(0,0);token++;view='game';gesture=null;selected=-1;reserve=[];hints=[];hammerMode=false;locked=false;const attempt=save.attempts[l]||0;st=E.create(l,attempt);boardIndex=st.cfg.shape.slots[0];cue=E.radar(st);st.attempt=attempt;$('map').style.display='none';$('game').style.display='block';$('game').classList.add('active');$('mapBtn').disabled=false;$('app').inert=false;$('modal').classList.remove('open');const duet=st.cfg.mode==='duet';
 $('tutorial').classList.toggle('duet',duet);$('basicTip').hidden=duet;$('duetTip').hidden=!duet;
-$('tutorial').classList.toggle('hide',l>2&&!duet);say(l===2?'Mind the gaps. Rockets fly straight across!':l===3?'Mint arrows refill each pocket. Very civilised.':st.cfg.mode==='duet'?'Swap gold-framed neighbours twice. Double date!':st.cfg.world===1?starterTip(l):st.cfg.required?'Craft gold-framed toys on your swap, before cascades.':st.cfg.mode==='combo'?'Match 4, 5 or a cross for a gold-framed toy.':st.blockers.some(Boolean)?'Stripes won’t budge. Match through them!':pick(messages.start));render();tone(320);
+$('basicTip').textContent=l===1?'Tap or swipe neighbours. Match 3 to light bulbs. Craft a special with 4+ on your swap.':
+  'Each toy hit in the first burst lights one bulb. Falls add points. Match 4 for a rocket, 5 for disco.';
+$('tutorial').classList.toggle('hide',l>2&&!duet);say(l===1?'Light the sign! Only the first burst counts.':l===2?'Mind the gaps. Rockets fly straight across!':l===3?'Mint arrows refill each pocket. Very civilised.':st.cfg.mode==='sign'?'First burst lights bulbs. Craft with 4+!':st.cfg.mode==='duet'?'Swap gold-framed neighbours twice. Double date!':st.cfg.world===1?starterTip(l):st.cfg.required?'Craft gold-framed toys on your swap, before cascades.':st.cfg.mode==='combo'?'Match 4, 5 or a cross for a gold-framed toy.':st.blockers.some(Boolean)?'Stripes won’t budge. Match through them!':pick(messages.start));render();tone(320);
   // Give the automatic lesson a visible return target before it opens.
   $('board').children[boardIndex].focus({preventScroll:true});
   if(l===61&&!save.duetSeen)showDuetGuide();
 }
 const delay=ms=>new Promise(r=>setTimeout(r,matchMedia('(prefers-reduced-motion: reduce)').matches?0:ms));
-async function showOutcome(res){recordResult(res);let my=token;locked=true;selected=-1;reserve=[];hints=[];hammerMode=false;for(const f of res.frames){if(my!==token||!st)return;render(f);if(f.type==='clear'){tone(350+Math.min(f.chain,7)*85);if(f.chain>2)say(pick(messages.big));else if(f.chain>1)say(pick(messages.combo))}else if(f.type==='shuffle')say(pick(messages.shuffle));await delay(f.type==='clear'?180:f.type==='fall'?105:90)}
-if(my!==token||!st)return;locked=false;cue=E.radar(st);render();if(res.won||res.lost)end(res);else if(st.cfg.l===61&&$('lessonOn').checked&&st.progress===1&&(res.combo||E.advice(st)?.reason==='pair'))showHint();else if(craftPending(st))say('Goal met! Craft '+(st.cfg.required-st.made)+' more. Match 4+ on your swap.');else if(res.combo)say(({"disco-all":'DISCO INFERNO! The entire drawer!',"disco-laser":'Laser disco! Absolutely irresponsible.',"disco-burst":'Disco fireworks! Mind the neighbours.',"disco-colour":'Disco Dong! Colour confiscated.',"double-bonk":'DOUBLE BONK! The council has been informed.',"wide-wobble":'WIDE WOBBLE! Clear the vicinity.',crossfire:'CROSSFIRE! A magnificent mess.'})[res.combo]||pick(messages.combo));else if(res.chain>=2)say(pick(messages.combo));else if(res.chain===1)say(pick(['A tidy bit of business.','Mind the good cushions!','That’s the Argos warranty void.','Honk if you’re rechargeable.','The vicar’s asked for a go.']))}
+async function showOutcome(res){recordResult(res);let my=token;locked=true;selected=-1;reserve=[];hints=[];hammerMode=false;for(const f of res.frames){if(my!==token||!st)return;render(f);if(f.type==='clear'){
+  if(st.cfg.mode==='sign'&&f.chain===1){
+    const lit=Math.min(st.cfg.target,f.progress)-Math.min(st.cfg.target,f.progress-f.affected.length);
+    say(lit?'First burst • +'+lit+(lit===1?' bulb':' bulbs'):'Sign lit! Craft with 4+.');
+  }
+  tone(350+Math.min(f.chain,7)*85);if(f.chain>2)say(pick(messages.big));else if(f.chain>1)say(pick(messages.combo))}else if(f.type==='shuffle')say(pick(messages.shuffle));await delay(f.type==='clear'?180:f.type==='fall'?105:90)}
+if(my!==token||!st)return;locked=false;cue=E.radar(st);render();if(res.won||res.lost)end(res);else if(st.cfg.l===61&&$('lessonOn').checked&&st.progress===1&&(res.combo||E.advice(st)?.reason==='pair'))showHint();else if(craftPending(st))say('Goal met! Craft '+(st.cfg.required-st.made)+' more. Match 4+ on your swap.');else if(st.cfg.mode==='sign'&&res.chain&&!res.combo){
+  const n=res.frames.find(f=>f.type==='clear').affected.length;
+  const gain='+'+n+(n===1?' bulb':' bulbs');
+  say(gain+' • '+(res.chain>1?'Falls add points only.':pick(['Blackpool’s on the phone.','Mind the fuse, love.','The meter’s gone feral.','That’ll wake the parish.'])));
+}else if(res.combo)say(({"disco-all":'DISCO INFERNO! The entire drawer!',"disco-laser":'Laser disco! Absolutely irresponsible.',"disco-burst":'Disco fireworks! Mind the neighbours.',"disco-colour":'Disco Dong! Colour confiscated.',"double-bonk":'DOUBLE BONK! The council has been informed.',"wide-wobble":'WIDE WOBBLE! Clear the vicinity.',crossfire:'CROSSFIRE! A magnificent mess.'})[res.combo]||pick(messages.combo));else if(res.chain>=2)say(pick(messages.combo));else if(res.chain===1)say(pick(['A tidy bit of business.','Mind the good cushions!','That’s the Argos warranty void.','Honk if you’re rechargeable.','The vicar’s asked for a go.']))}
 async function doSwap(a,b){if(locked||!st||st.ended)return;if(hints.length)say('Here goes…');reserve=[];hints=[];const missed=save.radarOn!==false&&cue?.reason==='pair'&&!(st.board[a]?.s&&st.board[b]?.s)?
   {turn:st.turn+1,move:cue.move,tiles:cue.move.map(i=>st.board[i])}:null;
 const res=E.play(st,a,b);if(missed&&res.valid)st.missed=missed;selected=-1;if(!res.valid){tone(110,.10);say(st.blockers[a]||st.blockers[b]?'Still wrapped, mate. Match through the stripes!':pick(messages.invalid));invalidNotice=true;render();for(const i of [a,b])if(E.adjacent(a,b))$('board').children[i].classList.add('invalid');return}tone(280);await showOutcome(res)}
@@ -902,7 +943,7 @@ function recap(res){
   box.innerHTML=(st.turn-m.turn>=5?'Earlier · move ':'Move ')+m.turn+' · Row '+(1+(a>>3))+', column '+(1+a%8)+
     '<div>Swap '+dir+' <span aria-hidden="true">'+iconFor(m.tiles[0])+(dir==='right'?'↔':'↕')+iconFor(m.tiles[1])+'</span> for one pair.</div>';
 }
-function end(res){recap(res);const l=st.cfg.l;if(res.won){for(let i=0;i<24;i++){let d=document.createElement('i');d.className='confetti';d.style.cssText='left:'+Math.random()*100+'vw;top:-20px;background:'+colors[i%6]+';--dx:'+(Math.random()*180-90)+'px;animation-delay:'+Math.random()*.25+'s';document.body.append(d);setTimeout(()=>d.remove(),1400)}tone(660,.25,.06)}else tone(100,.22,.025);$('modalStars').textContent=res.won?'★'.repeat(res.stars)+'☆'.repeat(3-res.stars):'✦';$('modalTitle').textContent=pick(res.won?messages.win:messages.lose);$('modalCopy').textContent=res.won?(l===200?'All 200 stages conquered. The drawer is yours.':'Level '+l+' conquered • '+st.score.toLocaleString()+' points.'):('Level '+l+' • '+goalText(st.progress)+' left'+(st.cfg.required?' • Craft '+Math.max(0,st.cfg.required-st.made)+' more':'')+'. No extra thrusts for sale.');if(!storageOK)$('modalCopy').textContent+=' Storage unavailable. This result is in memory only.';$('modalMain').textContent=res.won&&l<200?'Next level':'Try again';$('modalMain').onclick=()=>begin(res.won&&l<200?l+1:l);$('modal').classList.add('open');$('app').inert=true;$('modalMain').focus()}
+function end(res){recap(res);const l=st.cfg.l;if(res.won){for(let i=0;i<24;i++){let d=document.createElement('i');d.className='confetti';d.style.cssText='left:'+Math.random()*100+'vw;top:-20px;background:'+colors[i%6]+';--dx:'+(Math.random()*180-90)+'px;animation-delay:'+Math.random()*.25+'s';document.body.append(d);setTimeout(()=>d.remove(),1400)}tone(660,.25,.06)}else tone(100,.22,.025);$('modalStars').textContent=res.won?'★'.repeat(res.stars)+'☆'.repeat(3-res.stars):'✦';$('modalTitle').textContent=pick(res.won?messages.win:messages.lose);$('modalCopy').textContent=res.won?(l===200?'All 200 stages conquered. The drawer is yours.':'Level '+l+' conquered • '+st.score.toLocaleString()+' points.'):('Level '+l+' • '+[st.progress<st.cfg.target?goalText(st.progress)+' left':'',st.made<st.cfg.required?'Craft '+(st.cfg.required-st.made)+' more':''].filter(Boolean).join(' • ')+'. No extra thrusts for sale.');if(!storageOK)$('modalCopy').textContent+=' Storage unavailable. This result is in memory only.';$('modalMain').textContent=res.won&&l<200?'Next level':'Try again';$('modalMain').onclick=()=>begin(res.won&&l<200?l+1:l);$('modal').classList.add('open');$('app').inert=true;$('modalMain').focus()}
 $('modal').addEventListener('keydown',e=>{
   if(e.key!=='Tab')return;
   e.preventDefault();

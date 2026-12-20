@@ -107,7 +107,7 @@ const testOrigin=require('./test-origin.cjs');
    for(let l=21;l<=40;l++){
     begin(l);
     const special=st.board.flatMap((t,i)=>t.s?[i]:[]);
-    const starter=l<=30||st.cfg.mode==='score',copy=$('message').textContent;
+    const starter=l<=30||st.cfg.mode==='score'||st.cfg.mode==='sign',copy=$('message').textContent;
     if(special.length!==Number(starter)||starter&&(st.blockers[special[0]]||st.board[special[0]].s!==(l%2?'col':'row')))throw Error('starter '+l);
     if(!starter&&/freebie|rocket/i.test(copy))throw Error('phantom starter '+l);
     if(l===21&&!/Make 3 specials.*freebie/.test(copy))throw Error(copy);

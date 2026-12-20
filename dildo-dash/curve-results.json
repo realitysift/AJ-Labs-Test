@@ -1,0 +1,539 @@
+{
+  "offset": 490000,
+  "checks": {
+    "91": {
+      "games": 100,
+      "within1": 0,
+      "within5": 0,
+      "wins": 73,
+      "shortGoalOnly": 5,
+      "shortCraftOnly": 18,
+      "shortBoth": 4,
+      "median": 22
+    },
+    "146": {
+      "games": 100,
+      "within1": 0,
+      "within5": 0,
+      "wins": 80,
+      "shortGoalOnly": 0,
+      "shortCraftOnly": 18,
+      "shortBoth": 2,
+      "median": 21
+    },
+    "186": {
+      "games": 100,
+      "within1": 0,
+      "within5": 0,
+      "wins": 84,
+      "shortGoalOnly": 0,
+      "shortCraftOnly": 12,
+      "shortBoth": 4,
+      "median": 19
+    },
+    "197": {
+      "games": 100,
+      "within1": 0,
+      "within5": 1,
+      "wins": 79,
+      "shortGoalOnly": 15,
+      "shortCraftOnly": 0,
+      "shortBoth": 6,
+      "median": 14
+    }
+  },
+  "arms": {
+    "random": {
+      "live1": {
+        "games": 100,
+        "within1": 0,
+        "within5": 0,
+        "wins": 48,
+        "shortGoalOnly": 32,
+        "shortCraftOnly": 9,
+        "shortBoth": 11,
+        "median": 18
+      },
+      "study1": {
+        "games": 100,
+        "within1": 0,
+        "within5": 1,
+        "wins": 80,
+        "shortGoalOnly": 0,
+        "shortCraftOnly": 20,
+        "shortBoth": 0,
+        "median": 12.5
+      },
+      "live2": {
+        "games": 100,
+        "within1": 0,
+        "within5": 0,
+        "wins": 31,
+        "shortGoalOnly": 8,
+        "shortCraftOnly": 23,
+        "shortBoth": 38,
+        "median": 18
+      },
+      "study2": {
+        "games": 100,
+        "within1": 0,
+        "within5": 0,
+        "wins": 39,
+        "shortGoalOnly": 0,
+        "shortCraftOnly": 61,
+        "shortBoth": 0,
+        "median": 18
+      },
+      "live3": {
+        "games": 100,
+        "within1": 0,
+        "within5": 0,
+        "wins": 27,
+        "shortGoalOnly": 10,
+        "shortCraftOnly": 17,
+        "shortBoth": 46,
+        "median": 17
+      },
+      "study3": {
+        "games": 100,
+        "within1": 0,
+        "within5": 0,
+        "wins": 32,
+        "shortGoalOnly": 5,
+        "shortCraftOnly": 34,
+        "shortBoth": 29,
+        "median": 17
+      },
+      "oneCraft2": {
+        "games": 100,
+        "within1": 0,
+        "within5": 0,
+        "wins": 51,
+        "shortGoalOnly": 22,
+        "shortCraftOnly": 3,
+        "shortBoth": 24,
+        "median": 18
+      },
+      "twoCraft2": {
+        "games": 100,
+        "within1": 0,
+        "within5": 0,
+        "wins": 31,
+        "shortGoalOnly": 8,
+        "shortCraftOnly": 23,
+        "shortBoth": 38,
+        "median": 18
+      }
+    },
+    "beginner": {
+      "live1": {
+        "games": 100,
+        "within1": 0,
+        "within5": 0,
+        "wins": 99,
+        "shortGoalOnly": 1,
+        "shortCraftOnly": 0,
+        "shortBoth": 0,
+        "median": 14
+      },
+      "study1": {
+        "games": 100,
+        "within1": 0,
+        "within5": 1,
+        "wins": 100,
+        "shortGoalOnly": 0,
+        "shortCraftOnly": 0,
+        "shortBoth": 0,
+        "median": 8
+      },
+      "live2": {
+        "games": 100,
+        "within1": 0,
+        "within5": 0,
+        "wins": 89,
+        "shortGoalOnly": 6,
+        "shortCraftOnly": 4,
+        "shortBoth": 1,
+        "median": 15
+      },
+      "study2": {
+        "games": 100,
+        "within1": 0,
+        "within5": 0,
+        "wins": 95,
+        "shortGoalOnly": 0,
+        "shortCraftOnly": 5,
+        "shortBoth": 0,
+        "median": 12
+      },
+      "live3": {
+        "games": 100,
+        "within1": 0,
+        "within5": 0,
+        "wins": 73,
+        "shortGoalOnly": 9,
+        "shortCraftOnly": 10,
+        "shortBoth": 8,
+        "median": 16
+      },
+      "study3": {
+        "games": 100,
+        "within1": 0,
+        "within5": 0,
+        "wins": 81,
+        "shortGoalOnly": 1,
+        "shortCraftOnly": 14,
+        "shortBoth": 4,
+        "median": 15
+      },
+      "oneCraft2": {
+        "games": 100,
+        "within1": 0,
+        "within5": 0,
+        "wins": 93,
+        "shortGoalOnly": 7,
+        "shortCraftOnly": 0,
+        "shortBoth": 0,
+        "median": 15
+      },
+      "twoCraft2": {
+        "games": 100,
+        "within1": 0,
+        "within5": 0,
+        "wins": 89,
+        "shortGoalOnly": 6,
+        "shortCraftOnly": 4,
+        "shortBoth": 1,
+        "median": 15
+      }
+    },
+    "greedy": {
+      "live1": {
+        "games": 100,
+        "within1": 0,
+        "within5": 1,
+        "wins": 100,
+        "shortGoalOnly": 0,
+        "shortCraftOnly": 0,
+        "shortBoth": 0,
+        "median": 9
+      },
+      "study1": {
+        "games": 100,
+        "within1": 0,
+        "within5": 30,
+        "wins": 100,
+        "shortGoalOnly": 0,
+        "shortCraftOnly": 0,
+        "shortBoth": 0,
+        "median": 6
+      },
+      "live2": {
+        "games": 100,
+        "within1": 0,
+        "within5": 0,
+        "wins": 97,
+        "shortGoalOnly": 1,
+        "shortCraftOnly": 1,
+        "shortBoth": 1,
+        "median": 12
+      },
+      "study2": {
+        "games": 100,
+        "within1": 0,
+        "within5": 5,
+        "wins": 98,
+        "shortGoalOnly": 0,
+        "shortCraftOnly": 2,
+        "shortBoth": 0,
+        "median": 10
+      },
+      "live3": {
+        "games": 100,
+        "within1": 0,
+        "within5": 0,
+        "wins": 83,
+        "shortGoalOnly": 3,
+        "shortCraftOnly": 6,
+        "shortBoth": 8,
+        "median": 13
+      },
+      "study3": {
+        "games": 100,
+        "within1": 0,
+        "within5": 1,
+        "wins": 85,
+        "shortGoalOnly": 1,
+        "shortCraftOnly": 13,
+        "shortBoth": 1,
+        "median": 13
+      },
+      "oneCraft2": {
+        "games": 100,
+        "within1": 0,
+        "within5": 0,
+        "wins": 98,
+        "shortGoalOnly": 2,
+        "shortCraftOnly": 0,
+        "shortBoth": 0,
+        "median": 12
+      },
+      "twoCraft2": {
+        "games": 100,
+        "within1": 0,
+        "within5": 0,
+        "wins": 97,
+        "shortGoalOnly": 1,
+        "shortCraftOnly": 1,
+        "shortBoth": 1,
+        "median": 12
+      }
+    },
+    "casual": {
+      "live1": {
+        "games": 100,
+        "within1": 0,
+        "within5": 4,
+        "wins": 100,
+        "shortGoalOnly": 0,
+        "shortCraftOnly": 0,
+        "shortBoth": 0,
+        "median": 9
+      },
+      "study1": {
+        "games": 100,
+        "within1": 0,
+        "within5": 34,
+        "wins": 100,
+        "shortGoalOnly": 0,
+        "shortCraftOnly": 0,
+        "shortBoth": 0,
+        "median": 6
+      },
+      "live2": {
+        "games": 100,
+        "within1": 0,
+        "within5": 0,
+        "wins": 99,
+        "shortGoalOnly": 0,
+        "shortCraftOnly": 1,
+        "shortBoth": 0,
+        "median": 11
+      },
+      "study2": {
+        "games": 100,
+        "within1": 0,
+        "within5": 3,
+        "wins": 99,
+        "shortGoalOnly": 0,
+        "shortCraftOnly": 1,
+        "shortBoth": 0,
+        "median": 9
+      },
+      "live3": {
+        "games": 100,
+        "within1": 0,
+        "within5": 0,
+        "wins": 88,
+        "shortGoalOnly": 3,
+        "shortCraftOnly": 4,
+        "shortBoth": 5,
+        "median": 12
+      },
+      "study3": {
+        "games": 100,
+        "within1": 0,
+        "within5": 1,
+        "wins": 91,
+        "shortGoalOnly": 0,
+        "shortCraftOnly": 7,
+        "shortBoth": 2,
+        "median": 11
+      },
+      "oneCraft2": {
+        "games": 100,
+        "within1": 0,
+        "within5": 0,
+        "wins": 100,
+        "shortGoalOnly": 0,
+        "shortCraftOnly": 0,
+        "shortBoth": 0,
+        "median": 11
+      },
+      "twoCraft2": {
+        "games": 100,
+        "within1": 0,
+        "within5": 0,
+        "wins": 99,
+        "shortGoalOnly": 0,
+        "shortCraftOnly": 1,
+        "shortBoth": 0,
+        "median": 11
+      }
+    },
+    "planner": {
+      "live1": {
+        "games": 100,
+        "within1": 0,
+        "within5": 7,
+        "wins": 100,
+        "shortGoalOnly": 0,
+        "shortCraftOnly": 0,
+        "shortBoth": 0,
+        "median": 8
+      },
+      "study1": {
+        "games": 100,
+        "within1": 0,
+        "within5": 42,
+        "wins": 100,
+        "shortGoalOnly": 0,
+        "shortCraftOnly": 0,
+        "shortBoth": 0,
+        "median": 6
+      },
+      "live2": {
+        "games": 100,
+        "within1": 0,
+        "within5": 0,
+        "wins": 100,
+        "shortGoalOnly": 0,
+        "shortCraftOnly": 0,
+        "shortBoth": 0,
+        "median": 10
+      },
+      "study2": {
+        "games": 100,
+        "within1": 0,
+        "within5": 6,
+        "wins": 100,
+        "shortGoalOnly": 0,
+        "shortCraftOnly": 0,
+        "shortBoth": 0,
+        "median": 8
+      },
+      "live3": {
+        "games": 100,
+        "within1": 0,
+        "within5": 1,
+        "wins": 99,
+        "shortGoalOnly": 1,
+        "shortCraftOnly": 0,
+        "shortBoth": 0,
+        "median": 11.5
+      },
+      "study3": {
+        "games": 100,
+        "within1": 0,
+        "within5": 1,
+        "wins": 100,
+        "shortGoalOnly": 0,
+        "shortCraftOnly": 0,
+        "shortBoth": 0,
+        "median": 11
+      },
+      "oneCraft2": {
+        "games": 100,
+        "within1": 0,
+        "within5": 0,
+        "wins": 100,
+        "shortGoalOnly": 0,
+        "shortCraftOnly": 0,
+        "shortBoth": 0,
+        "median": 10
+      },
+      "twoCraft2": {
+        "games": 100,
+        "within1": 0,
+        "within5": 0,
+        "wins": 100,
+        "shortGoalOnly": 0,
+        "shortCraftOnly": 0,
+        "shortBoth": 0,
+        "median": 10
+      }
+    },
+    "hint": {
+      "live1": {
+        "games": 100,
+        "within1": 0,
+        "within5": 6,
+        "wins": 100,
+        "shortGoalOnly": 0,
+        "shortCraftOnly": 0,
+        "shortBoth": 0,
+        "median": 9
+      },
+      "study1": {
+        "games": 100,
+        "within1": 0,
+        "within5": 38,
+        "wins": 100,
+        "shortGoalOnly": 0,
+        "shortCraftOnly": 0,
+        "shortBoth": 0,
+        "median": 6
+      },
+      "live2": {
+        "games": 100,
+        "within1": 0,
+        "within5": 0,
+        "wins": 100,
+        "shortGoalOnly": 0,
+        "shortCraftOnly": 0,
+        "shortBoth": 0,
+        "median": 11
+      },
+      "study2": {
+        "games": 100,
+        "within1": 0,
+        "within5": 4,
+        "wins": 100,
+        "shortGoalOnly": 0,
+        "shortCraftOnly": 0,
+        "shortBoth": 0,
+        "median": 9
+      },
+      "live3": {
+        "games": 100,
+        "within1": 0,
+        "within5": 0,
+        "wins": 96,
+        "shortGoalOnly": 0,
+        "shortCraftOnly": 3,
+        "shortBoth": 1,
+        "median": 12
+      },
+      "study3": {
+        "games": 100,
+        "within1": 0,
+        "within5": 1,
+        "wins": 96,
+        "shortGoalOnly": 0,
+        "shortCraftOnly": 4,
+        "shortBoth": 0,
+        "median": 11
+      },
+      "oneCraft2": {
+        "games": 100,
+        "within1": 0,
+        "within5": 0,
+        "wins": 100,
+        "shortGoalOnly": 0,
+        "shortCraftOnly": 0,
+        "shortBoth": 0,
+        "median": 11
+      },
+      "twoCraft2": {
+        "games": 100,
+        "within1": 0,
+        "within5": 0,
+        "wins": 100,
+        "shortGoalOnly": 0,
+        "shortCraftOnly": 0,
+        "shortBoth": 0,
+        "median": 11
+      }
+    }
+  }
+}
