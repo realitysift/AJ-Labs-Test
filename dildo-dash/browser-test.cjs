@@ -133,6 +133,9 @@ assert(await page.evaluate(()=>hints.length===2&&hints.every(i=>st.board[i].s)))
 for(const i of await page.evaluate(()=>hints.slice()))await page.locator('.cell').nth(i).tap();
 await page.waitForFunction(()=>!locked);
 assert.equal(await page.evaluate(()=>st.progress),2);
+assert(await page.evaluate(()=>!st.ended&&st.cfg.required===3&&craftPending(st)&&!cue));
+assert.match(await page.innerText('#goal'),/^Craft/);
+assert.equal(await page.getAttribute('#craftTrack','aria-hidden'),'true');
 // L81 has the second teaching pair. Wait for a real timer, without spending a move.
 await page.evaluate(()=>begin(81));
 const initial81=await state();

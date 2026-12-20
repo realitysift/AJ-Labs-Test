@@ -85,7 +85,8 @@ for(let l=61;l<=181;l+=20){
 assert.equal(starts.size,7);assert.equal(freebies,3);
 const duet=E.create(61);assert.equal(duet.cfg.mode,'duet');
 assert(E.play(duet,...E.hint(duet)[0]).valid);assert.equal(duet.progress,1);assert(!duet.ended);
-duet.board[0].s='bomb';duet.board[1].s='row';assert(E.play(duet,0,1).won);assert.equal(duet.progress,2);
+assert.equal(duet.cfg.required,3);duet.board[0].s='bomb';duet.board[1].s='row';assert(!E.play(duet,0,1).won);assert.equal(duet.progress,2);assert(!duet.ended);assert(!E.radar(duet));
+while(!duet.ended)assert(E.play(duet,...E.hint(duet)[0]).valid);assert(E.status(duet).won&&duet.made>=3);
 assert(!E.play(duet,0,1).valid&&!E.bonk(duet,0).valid&&!E.wiggle(duet).valid);
 const craft=E.create(42);assert.equal(craft.cfg.required,2);craft.progress=craft.cfg.target;
 assert(!E.status(craft).won);craft.made=2;assert(E.status(craft).won);
@@ -100,7 +101,7 @@ let forecasts=0,unpaired=0;
 for(let l=1;l<=200;l++){
   const s=E.create(l),tip=E.advice(s);
   assert.deepEqual(E.hint(s),[tip.move]);assert(E.legalMove(s.board,...tip.move));
-  if(s.cfg.mode==='duet'&&tip.reason!=='pair'){assert.equal(tip.reason,'setup');unpaired++}
+  if(s.cfg.mode==='duet'&&tip.reason!=='pair'){if(l===141){assert.equal(tip.reason,'link');assert.equal(E.preview(s,tip.move).progress,1)}else assert.equal(tip.reason,'setup');unpaired++}
   const real=E.preview(s,tip.move),result=E.play(s,...tip.move);
   const clear=result.frames.find(f=>f.type==='clear'),fall=result.frames.find(f=>f.type==='fall');
   for(const key of ['score','progress','made','blockers'])assert.deepEqual(real[key],clear[key]);
@@ -128,4 +129,4 @@ for(const l of [42,43,44]){
   E.play(s,...a);E.play(twin,...a);assert.deepEqual(E.snapshot(s),E.snapshot(twin));
 }
 assert.throws(()=>E.levelConfig(0));assert.throws(()=>E.levelConfig(201));
-console.log(JSON.stringify({teachingOpenings:100,craftUrgency:true,firstClearForecasts:forecasts,duetSetupOpenings:unpaired,duetLayouts:starts.size,openingDuetPairs:freebies,openingEdgesChecked:22400,openingBoards:legal,uniqueBoards:seen.size,reproducible:200,invalidRollback:invalid,simulatedTurns:turns,boardsStableAfterEveryMove:true,greedyWins:wins,modeStats,cascades,maxCascade,specialTests:['row+column','rainbow+color','double rainbow','bomb via bonk','one-use shuffle','forced deadlock recovery','four -> row','five -> rainbow','cross -> bomb','disco bonk dominant colour','cascade rainbow ignores stale target','symmetric compound plan','line crossfire','double bomb union','bomb + line wide sweep','rainbow + line laser','rainbow + bomb burst','edge-clipped compound','D2b secondary rainbow','80 bounded disco effects','sealed rollback and bonk','duet objective and terminal guards','craft excludes cascades']},null,2));
+console.log(JSON.stringify({teachingOpenings:100,craftUrgency:true,firstClearForecasts:forecasts,duetSetupOpenings:unpaired-1,duetCraftLinkOpenings:1,duetLayouts:starts.size,openingDuetPairs:freebies,openingEdgesChecked:22400,openingBoards:legal,uniqueBoards:seen.size,reproducible:200,invalidRollback:invalid,simulatedTurns:turns,boardsStableAfterEveryMove:true,greedyWins:wins,modeStats,cascades,maxCascade,specialTests:['row+column','rainbow+color','double rainbow','bomb via bonk','one-use shuffle','forced deadlock recovery','four -> row','five -> rainbow','cross -> bomb','disco bonk dominant colour','cascade rainbow ignores stale target','symmetric compound plan','line crossfire','double bomb union','bomb + line wide sweep','rainbow + line laser','rainbow + bomb burst','edge-clipped compound','D2b secondary rainbow','80 bounded disco effects','sealed rollback and bonk','duet objective and terminal guards','craft excludes cascades']},null,2));

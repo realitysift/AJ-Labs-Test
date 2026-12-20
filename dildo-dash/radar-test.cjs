@@ -121,6 +121,9 @@ console.table(results);
   assert.equal(await p.locator('.radar-setup').count(),2);
   await swap();assert.equal(await p.locator('.radar-pair').count(),2);
   await swap();assert.equal(await p.evaluate(()=>st.progress),2);
+  assert(await p.evaluate(()=>craftPending(st)&&!cue&&!st.ended));
+  assert.match(await p.innerText('#radarText'),/Craft/);
+  assert.equal(await p.locator('.radar-pair,.radar-setup').count(),0);
   await p.evaluate(async()=>{
    begin(61);st.movesLeft=1;
    await doSwap(...E.moves(st.board,st.blockers).find(([a,b])=>!st.board[a].s&&!st.board[b].s));

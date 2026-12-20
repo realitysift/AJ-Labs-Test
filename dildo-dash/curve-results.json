@@ -5,11 +5,11 @@
       "games": 100,
       "within1": 0,
       "within5": 0,
-      "wins": 73,
-      "shortGoalOnly": 5,
-      "shortCraftOnly": 18,
-      "shortBoth": 4,
-      "median": 22
+      "wins": 83,
+      "shortGoalOnly": 1,
+      "shortCraftOnly": 15,
+      "shortBoth": 1,
+      "median": 21
     },
     "146": {
       "games": 100,

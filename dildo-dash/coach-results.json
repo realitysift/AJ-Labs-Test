@@ -3,46 +3,44 @@
   "offset": 900,
   "trials": {
     "opening3": {
-      "wins": 760,
+      "wins": 765,
       "worlds": [
         96,
         96,
         88,
         85,
-        78,
-        73,
         79,
-        58,
-        58,
-        49
+        72,
+        79,
+        59,
+        61,
+        50
       ],
-      "nudges": 4778,
+      "nudges": 4841,
       "zeroWins": [
         174,
         193
       ]
     },
     "spaced3": {
-      "wins": 771,
+      "wins": 775,
       "worlds": [
         96,
         96,
         86,
         77,
-        84,
-        72,
-        80,
+        85,
+        71,
+        79,
         63,
-        63,
-        54
+        65,
+        57
       ],
-      "nudges": 4452,
-      "zeroWins": [
-        199
-      ]
+      "nudges": 4510,
+      "zeroWins": []
     },
     "spaced5": {
-      "wins": 764,
+      "wins": 767,
       "worlds": [
         96,
         96,
@@ -52,21 +50,21 @@
         72,
         78,
         64,
-        58,
-        48
+        60,
+        49
       ],
-      "nudges": 5627,
+      "nudges": 5683,
       "zeroWins": []
     }
   },
   "lessons": {
     "61": {
       "wins": 5,
-      "steps": 23
+      "steps": 48
     },
     "81": {
       "wins": 4,
-      "steps": 44
+      "steps": 82
     }
   }
 }
