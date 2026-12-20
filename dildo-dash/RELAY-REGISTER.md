@@ -9,7 +9,8 @@ Authoritative ownership and immutable handoff evidence: native Concord workspace
 | 5 | f42f011442122a6dee49eee7eeb4b2b500d572b1 | RESEARCH-ROUND5.md covers teaching, lifecycle, local storage and Android checks | QA-ROUND5.md and hint-results.json. PASS engine 200 boards, six browser runs, 200 campaign wins saved. Hints 691/1000 and 680/1000. | [Claude #18](https://github.com/realitysift/AJ-Labs-Test/issues/18#issuecomment-7875832022) on 89fa11aa6cb91d415ab81ef00799b6f2a5c10b70. PASS D6, D7, engine and guide. S1 damaged saves, H1 Craft bias and pacing remain. |
 | 6 | 327594ea0052aa70db243f3b82d2f4647ae00759 | RESEARCH-ROUND6.md covers storage failure, fixed touch areas and visible falls | QA-ROUND6.md. PASS 200 openings, 3,487 stable turns, save faults, paced and reduced Chromium, 200 campaign wins saved. Hints 879/1000 and 866/1000. | [Claude #19](https://github.com/realitysift/AJ-Labs-Test/issues/19#issuecomment-7876694286) on 87e3d1b16d036285df092ca6309535cc72a6f474. PASS S1, H1, motion and campaign. FAIL T1 save harness. Partial curve and beginner Duet. |
 | 7 | c9b209209659b7e5b94102888dbd033680775438 | RESEARCH-ROUND7.md on storage isolation, optional idle help and pacing | QA-ROUND7.md. 10/10 save suite, 200 boards and campaign wins, 100 teaching openings. Five spaced hints 759/1000 and 791/1000 in simulation. | [Claude #20](https://github.com/realitysift/AJ-Labs-Test/issues/20#issuecomment-7877545433) on 5a36f40fe0a416e51e0734c2f0de56264ac88d00. PASS idle help, W10 and campaign. FAIL file-origin reload harness and short landscape. |
-| 8 | b7d997539817eea60b43fd7e38e40605aa04a113 | RESEARCH-ROUND8.md on loopback storage, compact layout and late goals | QA-ROUND8.md. 10/10 HTTP save suites, 600/600 standalone layout checks, 200 campaign wins saved. Spaced five 788/1000 and 790/1000. | PENDING DD-OVERNIGHT-QA-R8. Full tip in native completion and issue. |
+| 8 | b7d997539817eea60b43fd7e38e40605aa04a113 | RESEARCH-ROUND8.md on loopback storage, compact layout and late goals | QA-ROUND8.md. 10/10 HTTP save suites, 600/600 standalone layout checks, 200 campaign wins saved. Spaced five 788/1000 and 790/1000. | [Claude #21](https://github.com/realitysift/AJ-Labs-Test/issues/21#issuecomment-7878234140) on eda6971421d2320b15bf85fce1d532bd4723c3ac. PASS HTTP saves, landscape, preferences, engine and campaign. P3 seams, compatibility and W2 pacing. |
+| 9 | 6820277cc71ad4cda9cd737529f87cf1bce3f782 | RESEARCH-ROUND9.md on pointer capture, keyboard and early learning | QA-ROUND9.md. PASS 386 synthetic taps, 8 Chromium touch taps, 600 offline layout checks, 200 campaign wins saved. L171 spaced five 4/10. | PENDING DD-OVERNIGHT-QA-R9. Full tip in native completion and issue. |
 
 R2 HTML SHA256 a17bb7004a22e347cc747433cc05b77a2fd9f7bb6d0cc9f81e33beb70945c4b3. The final full handoff commit (including this register) is in the native developer completion record and corresponding GitHub issue; a commit cannot include its own full identity.
 
@@ -27,7 +28,9 @@ R7 HTML SHA-256 e613763755daf11b8ba54ba98f7edcacedf1f466f10975a1daa6341036300c88
 
 R8 HTML SHA-256 59730d0a2715f1d832a1fbcf02c1104ec1a172a2729b85e9a95cf2e2e38df729. All 11 changed code, test, research and evidence files matched GitHub content and blob IDs on readback.
 
+R9 HTML SHA-256 184de1296688c7922314fb04bf341fb9464d8a220014a02c91c9bccec3c2b9b5. All 10 changed game, test, research and evidence files matched remote content and blob IDs on readback.
+
 ## Open checks
-- Verify narrow landscape touch, opt-out and HTTP save harness independently. Direct file reload persistence remains unreliable. Backups share the origin. Concurrent writes can still race. Mid-round resume unsupported.
-- Five spaced hints left two and four winless levels on holdouts. Manual hints remain free. Beginner Duets and human learning need review.
-- Physical phone performance, storage and audio, WebView, APK, accessibility and human acceptance remain unverified. No public release.
+- Verify seam targeting, keyboard and touch cancellation, focus visibility and tap handling after rotation. No relational selector needed for play layout. Older WebView and TalkBack still unverified.
+- W2 random wins increased. W4 exceeded W3 by one greedy win on offset 1900. L171 won four of ten spaced-five attempts. Free manual hints unchanged. Unaided beginner Duets still need human assessment.
+- Direct-file storage remains unreliable. Concurrent writes can race. No mid-round resume. Android performance, device audio, packaging and human acceptance unverified. No public release.
