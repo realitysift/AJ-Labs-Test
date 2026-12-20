@@ -4,32 +4,32 @@
   "worldGames": 100,
   "worlds": [
     98,
-    98,
-    97,
-    91,
+    96,
+    96,
+    92,
     90,
-    94,
-    79,
-    70,
-    79,
-    69
+    92,
+    77,
+    72,
+    75,
+    66
   ],
-  "wins": 865,
+  "wins": 854,
   "byMode": {
     "score": [
-      226,
+      224,
       255
     ],
     "collect": [
-      222,
+      217,
       255
     ],
     "unwrap": [
-      201,
+      204,
       255
     ],
     "combo": [
-      184,
+      177,
       200
     ],
     "duet": [
@@ -48,18 +48,18 @@
   },
   "craft": {
     "games": 675,
-    "won": 560,
-    "missedGoal": 45,
-    "missedCraft": 36,
-    "missedBoth": 34
+    "won": 556,
+    "missedGoal": 41,
+    "missedCraft": 42,
+    "missedBoth": 36
   },
   "watch": {
     "142": 4,
-    "146": 4,
+    "146": 2,
     "178": 4
   },
   "zeroWins": [],
-  "turns": 13049,
+  "turns": 13725,
   "setups": 46,
   "landed": 46
 }

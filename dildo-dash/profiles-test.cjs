@@ -48,6 +48,8 @@ function plan(s,ms,seed,deep){
   }
   return shortlist.sort((a,b)=>b.value-a.value)[0].m;
 }
+module.exports={obvious,plan};
+if(require.main===module){
 const configs=new Set(),duets=[];
 for(let l=1;l<=200;l++){
   const s=E.create(l),c=s.cfg;
@@ -79,3 +81,4 @@ for(const name of ['random','beginner','greedy','casual','planner']){
   if(process.env.DETAIL)console.error(name,worlds.join(','));
 }
 console.log(JSON.stringify({attempts,offset,worldGames:20*attempts,configs:configs.size,duets,profiles},null,2));
+}

@@ -50,7 +50,7 @@ assert(await page.locator('#modal').evaluate(x=>x.classList.contains('open')));c
 await page.setViewportSize({width:873,height:393});const landscape=await page.locator('#board').boundingBox();assert(landscape.x+landscape.width<=873&&landscape.y+landscape.height<=393);
 const foot=await page.locator('.foot').boundingBox();assert(foot.y+foot.height<=393,'landscape boosters visible');await page.setViewportSize({width:1280,height:720});const desktopFoot=await page.locator('.foot').boundingBox();assert(desktopFoot.y+desktopFoot.height<=720,'desktop landscape boosters visible');// Inject examples only after testing the ordinary user flow.
 await page.evaluate(()=>{
-  for(let i=0;i<24;i++)st.board[i]=E.tile(i%6,['row','col','bomb',''][Math.floor(i/6)]);
+  begin(1);for(let i=0;i<24;i++)st.board[i]=E.tile(i%6,['row','col','bomb',''][Math.floor(i/6)]);
   st.board[24]=E.tile(-1,'rainbow');render()
 });
 for(const [width,height] of [...shortScreens,[320,568],[360,640],[393,873],[412,915],[873,393],[1280,720]]){
@@ -238,7 +238,7 @@ if(process.env.MATRIX==='1'){
         begin(l);showHint();
         const controls=[...document.querySelectorAll('header button,.boost,#duetHelp')]
           .map(e=>e.getBoundingClientRect()).filter(r=>r.width);
-        const tile=document.querySelector('.cell').getBoundingClientRect();
+        const tile=document.querySelector('.cell:not([hidden])').getBoundingClientRect();
         const message=$('message');
         if(!visible($('board').getBoundingClientRect())||Math.min(tile.width,tile.height)<24||
            controls.length<5||controls.some(r=>!visible(r)||Math.min(r.width,r.height)<44)||

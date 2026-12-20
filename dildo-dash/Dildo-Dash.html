@@ -146,19 +146,28 @@ header .small{min-width:44px;min-height:44px}
  @keyframes pairPop{0%{transform:scale(.75)}45%{transform:scale(1.09);box-shadow:0 0 0 5px #ffdc9188}100%{transform:scale(1);box-shadow:0 0 0 12px transparent}}
 }
 @media(max-height:380px){#school{width:94vw;padding:6px}#school h2{font-size:18px;margin:0}#school button.secondary{padding:7px;min-height:44px;margin-top:5px}}
+/* Night at the arcade. The recesses are the board, the gaps are empty space. */
+.board{gap:2px;background:radial-gradient(ellipse at 50% 35%,#272452,#120d2b 82%);border-color:#9065ad}
+.cell[hidden]{display:none}
+.cell:not(.selected,.hint,.reserve,.block){background:linear-gradient(145deg,#404e88,#2a305d);border-color:#b4d7ff32}
+.cell.pale:not(.selected,.hint,.reserve,.block){background:linear-gradient(145deg,#505f99,#35386e)}
+.cell.inlet{overflow:visible}
+.cell.inlet:after{content:"";position:absolute;top:-9px;left:34%;width:32%;height:6px;background:#a5fff2;clip-path:polygon(0 0,100% 0,50% 100%);pointer-events:none}
+.tile-mark{font-weight:800;right:1px;bottom:1px;line-height:1.04;text-shadow:0 1px 2px #0f092c,0 0 2px #0f092c}
+.toy:not(.special){background:radial-gradient(ellipse 42% 12% at 50% 88%,#09052799,transparent)}
 </style></head>
-<body><svg aria-hidden="true" width="0" height="0" style="position:absolute"><defs><linearGradient id="gel0"><stop stop-color="#a9226d"/><stop offset=".25" stop-color="#ff62a9"/><stop offset=".45" stop-color="#ffe3f1"/><stop offset=".62" stop-color="#ff62a9"/><stop offset="1" stop-color="#a9226d"/></linearGradient>
-<linearGradient id="gel1"><stop stop-color="#027697"/><stop offset=".25" stop-color="#42e5fb"/><stop offset=".45" stop-color="#dbffff"/><stop offset=".62" stop-color="#42e5fb"/><stop offset="1" stop-color="#027697"/></linearGradient>
-<linearGradient id="gel2"><stop stop-color="#bc6022"/><stop offset=".25" stop-color="#ffcc3e"/><stop offset=".45" stop-color="#fffad0"/><stop offset=".62" stop-color="#ffcc3e"/><stop offset="1" stop-color="#bc6022"/></linearGradient>
-<linearGradient id="gel3"><stop stop-color="#27894e"/><stop offset=".25" stop-color="#83e956"/><stop offset=".45" stop-color="#edffdb"/><stop offset=".62" stop-color="#83e956"/><stop offset="1" stop-color="#27894e"/></linearGradient>
-<linearGradient id="gel4"><stop stop-color="#682ca9"/><stop offset=".25" stop-color="#ba83ff"/><stop offset=".45" stop-color="#f8e9ff"/><stop offset=".62" stop-color="#ba83ff"/><stop offset="1" stop-color="#682ca9"/></linearGradient>
-<linearGradient id="gel5"><stop stop-color="#c5324d"/><stop offset=".25" stop-color="#ff805c"/><stop offset=".45" stop-color="#fff0d9"/><stop offset=".62" stop-color="#ff805c"/><stop offset="1" stop-color="#c5324d"/></linearGradient>
-<linearGradient id="gel6" x2="0" y2="1"><stop stop-color="#ff74bd"/><stop offset=".25" stop-color="#ffcc5e"/><stop offset=".51" stop-color="#88fa8f"/><stop offset=".72" stop-color="#53e7ff"/><stop offset="1" stop-color="#b968ff"/></linearGradient><g id="shape0"><path d="M17 39 Q18 28 15 16 C10 -1 32 -3 32 12 Q31 17 29 18 Q34 29 31 39 Z"/><path d="M15 16 Q21 19 30 15" fill="none" stroke="#351542" stroke-opacity=".38" stroke-width="2.2"/><path d="M13 42Q14 38 19 37H29Q34 38 35 42Q34 46 24 46T13 42Z"/></g>
-<g id="shape1"><path d="M17 39 L16 14 C15 -1 33 -1 32 14 L31 39 Z"/><path d="M16 16H32 M16 21H32 M16 26H32 M16 31H32" fill="none" stroke="#351542" stroke-opacity=".38" stroke-width="2.2"/><path d="M13 42Q14 38 19 37H29Q34 38 35 42Q34 46 24 46T13 42Z"/></g>
-<g id="shape2"><path d="M19 39 Q14 34 19 29 C11 26 13 19 18 17 C9 -3 39 -3 30 17 C36 20 37 26 29 29 Q34 34 29 39 Z"/><path d="M18 17Q24 20 30 17 M18 29Q24 32 30 29" fill="none" stroke="#351542" stroke-opacity=".38" stroke-width="2.2"/><path d="M13 42Q14 38 19 37H29Q34 38 35 42Q34 46 24 46T13 42Z"/></g>
-<g id="shape3"><path d="M16 39 Q19 28 13 18 C4 1 24 -4 28 11 Q37 24 31 39 Z"/><path d="M15 21Q19 22 31 16 M17 26Q25 25 32 21" fill="none" stroke="#351542" stroke-opacity=".38" stroke-width="2.2"/><path d="M13 42Q14 38 19 37H29Q34 38 35 42Q34 46 24 46T13 42Z"/></g>
-<g id="shape4"><path d="M17 39 Q11 34 17 28 Q24 24 16 19 C4 8 22 -6 30 8 Q36 15 28 21 Q22 24 31 28 Q37 34 31 39 Z"/><path d="M17 20L30 12 M17 29L30 37" fill="none" stroke="#351542" stroke-opacity=".38" stroke-width="2.2"/><path d="M13 42Q14 38 19 37H29Q34 38 35 42Q34 46 24 46T13 42Z"/></g>
-<g id="shape5"><path d="M16 39 Q9 31 16 21 Q20 16 18 12 C15 1 32 -2 35 9 Q37 16 30 19 Q24 22 31 29 Q36 35 30 39 Z"/><path d="M17 21Q23 19 29 22 M14 29Q21 27 30 30" fill="none" stroke="#351542" stroke-opacity=".38" stroke-width="2.2"/><path d="M13 42Q14 38 19 37H29Q34 38 35 42Q34 46 24 46T13 42Z"/></g>
+<body><svg aria-hidden="true" width="0" height="0" style="position:absolute"><defs><linearGradient id="gel0" x1="0" y1="0" x2=".93" y2=".4"><stop stop-color="#a60052"/><stop offset=".26" stop-color="#ff87c4"/><stop offset=".5" stop-color="#ff2881"/><stop offset=".8" stop-color="#ff2881"/><stop offset="1" stop-color="#a60052"/></linearGradient>
+<linearGradient id="gel1" x1="0" y1="0" x2=".93" y2=".4"><stop stop-color="#0053b4"/><stop offset=".26" stop-color="#82fbff"/><stop offset=".5" stop-color="#00c6ff"/><stop offset=".8" stop-color="#00c6ff"/><stop offset="1" stop-color="#0053b4"/></linearGradient>
+<linearGradient id="gel2" x1="0" y1="0" x2=".93" y2=".4"><stop stop-color="#e05300"/><stop offset=".26" stop-color="#ffe974"/><stop offset=".5" stop-color="#ffb000"/><stop offset=".8" stop-color="#ffb000"/><stop offset="1" stop-color="#e05300"/></linearGradient>
+<linearGradient id="gel3" x1="0" y1="0" x2=".93" y2=".4"><stop stop-color="#008b50"/><stop offset=".26" stop-color="#ccff72"/><stop offset=".5" stop-color="#6ddd11"/><stop offset=".8" stop-color="#6ddd11"/><stop offset="1" stop-color="#008b50"/></linearGradient>
+<linearGradient id="gel4" x1="0" y1="0" x2=".93" y2=".4"><stop stop-color="#5916be"/><stop offset=".26" stop-color="#e399ff"/><stop offset=".5" stop-color="#a554ff"/><stop offset=".8" stop-color="#a554ff"/><stop offset="1" stop-color="#5916be"/></linearGradient>
+<linearGradient id="gel5" x1="0" y1="0" x2=".93" y2=".4"><stop stop-color="#ac1534"/><stop offset=".26" stop-color="#ffbf93"/><stop offset=".5" stop-color="#ff5734"/><stop offset=".8" stop-color="#ff5734"/><stop offset="1" stop-color="#ac1534"/></linearGradient>
+<linearGradient id="gel6" x2="0" y2="1"><stop stop-color="#ff74bd"/><stop offset=".25" stop-color="#ffcc5e"/><stop offset=".51" stop-color="#88fa8f"/><stop offset=".72" stop-color="#53e7ff"/><stop offset="1" stop-color="#b968ff"/></linearGradient><g id="shape0"><path d="M17 39 Q18 28 15 16 C10 -1 32 -3 32 12 Q31 17 29 18 Q34 29 31 39 Z"/><path d="M15 16 Q21 19 30 15" fill="none" stroke="#351542" stroke-opacity=".38" stroke-width="2.2"/><path d="M13 42Q14 38 19 37H29Q34 38 35 42Q34 46 24 46T13 42Z"/><ellipse cx="19" cy="8" rx="1.55" ry="3" transform="rotate(25 19 8)" fill="#fff" opacity=".8" stroke="none"/><path d="M17 41Q20 39 25 40" fill="none" stroke="#ffffff94" stroke-linecap="round" stroke-width="1.5"/></g>
+<g id="shape1"><path d="M17 39 L16 14 C15 -1 33 -1 32 14 L31 39 Z"/><path d="M16 16H32 M16 21H32 M16 26H32 M16 31H32" fill="none" stroke="#351542" stroke-opacity=".38" stroke-width="2.2"/><path d="M13 42Q14 38 19 37H29Q34 38 35 42Q34 46 24 46T13 42Z"/><ellipse cx="20" cy="8" rx="1.55" ry="3" transform="rotate(25 20 8)" fill="#fff" opacity=".8" stroke="none"/><path d="M17 41Q20 39 25 40" fill="none" stroke="#ffffff94" stroke-linecap="round" stroke-width="1.5"/></g>
+<g id="shape2"><path d="M19 39 Q14 34 19 29 C11 26 13 19 18 17 C9 -3 39 -3 30 17 C36 20 37 26 29 29 Q34 34 29 39 Z"/><path d="M18 17Q24 20 30 17 M18 29Q24 32 30 29" fill="none" stroke="#351542" stroke-opacity=".38" stroke-width="2.2"/><path d="M13 42Q14 38 19 37H29Q34 38 35 42Q34 46 24 46T13 42Z"/><ellipse cx="20" cy="8" rx="1.55" ry="3" transform="rotate(25 20 8)" fill="#fff" opacity=".8" stroke="none"/><path d="M17 41Q20 39 25 40" fill="none" stroke="#ffffff94" stroke-linecap="round" stroke-width="1.5"/></g>
+<g id="shape3"><path d="M16 39 Q19 28 13 18 C4 1 24 -4 28 11 Q37 24 31 39 Z"/><path d="M15 21Q19 22 31 16 M17 26Q25 25 32 21" fill="none" stroke="#351542" stroke-opacity=".38" stroke-width="2.2"/><path d="M13 42Q14 38 19 37H29Q34 38 35 42Q34 46 24 46T13 42Z"/><ellipse cx="16" cy="8" rx="1.55" ry="3" transform="rotate(25 16 8)" fill="#fff" opacity=".8" stroke="none"/><path d="M17 41Q20 39 25 40" fill="none" stroke="#ffffff94" stroke-linecap="round" stroke-width="1.5"/></g>
+<g id="shape4"><path d="M17 39 Q11 34 17 28 Q24 24 16 19 C4 8 22 -6 30 8 Q36 15 28 21 Q22 24 31 28 Q37 34 31 39 Z"/><path d="M17 20L30 12 M17 29L30 37" fill="none" stroke="#351542" stroke-opacity=".38" stroke-width="2.2"/><path d="M13 42Q14 38 19 37H29Q34 38 35 42Q34 46 24 46T13 42Z"/><ellipse cx="19" cy="8" rx="1.55" ry="3" transform="rotate(25 19 8)" fill="#fff" opacity=".8" stroke="none"/><path d="M17 41Q20 39 25 40" fill="none" stroke="#ffffff94" stroke-linecap="round" stroke-width="1.5"/></g>
+<g id="shape5"><path d="M16 39 Q9 31 16 21 Q20 16 18 12 C15 1 32 -2 35 9 Q37 16 30 19 Q24 22 31 29 Q36 35 30 39 Z"/><path d="M17 21Q23 19 29 22 M14 29Q21 27 30 30" fill="none" stroke="#351542" stroke-opacity=".38" stroke-width="2.2"/><path d="M13 42Q14 38 19 37H29Q34 38 35 42Q34 46 24 46T13 42Z"/><ellipse cx="23" cy="8" rx="1.55" ry="3" transform="rotate(25 23 8)" fill="#fff" opacity=".8" stroke="none"/><path d="M17 41Q20 39 25 40" fill="none" stroke="#ffffff94" stroke-linecap="round" stroke-width="1.5"/></g>
 <g id="rocket"><path d="M16 33V14Q16 6 24 2Q32 6 32 14V33L36 42L24 38L12 42Z"/><path d="M24 8V32M19 14L24 8L29 14M19 26L24 32L29 26" stroke="#371740" stroke-width="3" stroke-linejoin="round" fill="none"/></g>
 <g id="bomb"><path d="M11 41Q5 34 9 14C12 0 23 5 24 14C25 5 36 0 39 14Q43 34 37 41Z"/><path d="M24 11L27 19L35 17L31 24L36 30L28 29L24 37L21 29L12 30L17 24L13 17L21 19Z" fill="#341738"/></g>
 <g id="disco"><path d="M14 39Q8 31 15 21Q6 5 24 2Q42 5 33 21Q40 31 34 39L37 44H11Z"/><path d="M24 8L27 20L36 23L27 26L24 36L21 26L12 23L21 20Z" fill="white" stroke="#3a1847"/></g></defs></svg><main class="app" id="app"><header><div><div class="brand">DILDO <em>DASH</em></div><div class="age">AJ LABS • PRIVATE 18+ COMEDY GAME</div></div><div class="settings"><button id="sound" class="small" aria-label="Toggle sound">♪</button><button id="mapBtn" class="small">Map</button></div></header><div role="status" id="saveWarning" hidden></div>
@@ -192,7 +201,7 @@ header .small{min-width:44px;min-height:44px}
 <path d="M142 35h24m-9 -9 9 9-9 9" stroke="#ffe59a" stroke-width="4" stroke-linecap="round" fill="none"/>
 <g fill="#fff" text-anchor="middle" font-size="12" font-weight="bold"><text x="67" y="88">Clear below</text><text x="243" y="88">Swap the pair</text></g></svg>
 <p>2. Swap the gold-framed pair when the rocket drops. Make two pairs to win.</p>
-<p><b>Hearts</b> mark pairs. <b>Full</b> adds setup swaps. Hints show solid outlines.</p>
+<p><b>Hearts</b> mark pairs. <b>Full</b> adds setup swaps. Hints use outlines. Off skips the demo from level 101.</p>
 <label id="lessonOption"><input type="checkbox" id="lessonOn" checked>6s idle hint · Even with Radar off</label>
 <button class="primary" id="duetStart" autofocus>Right, let’s mingle</button></dialog>
 <dialog id="leave" class="dialog" aria-labelledby="leaveTitle"><h2 id="leaveTitle">Back to the drawer?</h2><p>This round will reset. You’ll get the same opening board when you return.</p><button id="stay" autofocus class="primary">Keep playing</button><button id="quit" class="secondary">Leave level</button></dialog>
@@ -205,9 +214,26 @@ const N=8,S=N*N, COLORS=6, MODES=['score','collect','unwrap','combo'];
 function rng(seed){let x=seed>>>0||1;return ()=>{x^=x<<13;x^=x>>>17;x^=x<<5;return (x>>>0)/4294967296}}
 const rnd=(r,n)=>Math.floor(r()*n), tile=(c,s='')=>({c,s}), clone=b=>b.map(x=>x?{...x}:null), within=i=>i>=0&&i<S;
 function adjacent(a,b){return Number.isInteger(a)&&Number.isInteger(b)&&within(a)&&within(b)&&Math.abs(Math.floor(a/N)-Math.floor(b/N))+Math.abs(a%N-b%N)===1}
+// Eight-wide save/test coordinates. A void is permanent, unlike an empty falling space.
+const layouts={Square:[8,8,8,8,8,8,8,8],Marquee:[3,5,7,7,7,7,5],Waist:[7,7,5,3,5,7,7],
+  Funnel:[7,7,7,5,5,3,3],Pocket:[4,6,6,6,6,4]};
+const voidAt=(b,i)=>b[i]?.c===-2;
+function layout(l){
+  const chapter=Math.floor((l-1)/20),beat=(l-1)%20;
+  const order=['Marquee','Waist','Funnel','Pocket'];
+  const k=[5,6,8,10,12,14,15,18].indexOf(beat);
+  const name=({2:'Marquee',3:'Waist',4:'Funnel'})[l]||
+    (k<0?'Square':order[(k+chapter+3)%4]);
+  const rows=layouts[name],side=rows.length;
+  const slots=rows.flatMap((w,y)=>Array.from({length:w},(_,x)=>y*N+(side-w)/2+x));
+  const open=Array(S).fill(false);
+  for(const i of slots)open[i]=true;
+  return {name,side,slots,open};
+}
 function levelConfig(l){if(!Number.isInteger(l)||l<1||l>200)throw Error('level range');const world=Math.floor((l-1)/20),r=rng(0x9e3779b9^Math.imul(l,4099));const mode=l<=3?'score':l<=6?'collect':l<=9?'unwrap':l>=60&&l%20===1?'duet':MODES[(l-10)%4];
 // A short rise and breather inside each world. Same brief on every retry.
-const colors=l<12?5:6,step=(l-1)%20,late=Math.max(0,world-2);
+const shape=layout(l),compact=shape.side<N;
+const colors=l<12||shape.name==='Pocket'||shape.name==='Waist'?5:6,step=(l-1)%20,late=Math.max(0,world-2);
 const pace=[0,1,-1,0,1][Math.floor(step/4)];
 // Ease the first three-Craft world and the tightest final Craft quotas.
 const tightCraft=world>=8&&pace<=0&&['collect','unwrap','score'].includes(mode);
@@ -221,18 +247,24 @@ if(world===9){
   if(mode==='score'&&pace<0)relief=3;
   if(mode==='unwrap'||(mode==='combo'&&step>=12))relief=1;
 }
-const moves=l<=3?24:25-Math.floor((world+1)/2)+pace+(world===1?2:0)+(mode==='duet'?2:0)+allowance+curve+relief;
-const target=mode==='score'?(l<=3?2200+(l-1)*1300:9800+world*735+step*65):
+// Short bottom rows leave fewer chances to pivot. Fixed by layout, never by play history.
+const funnel=shape.name==='Funnel'&&world>=3;
+const moves=l<=3?24:25-Math.floor((world+1)/2)+pace+(world===1?2:0)+(mode==='duet'?2:0)+allowance+curve+relief+(funnel?2:0);
+const quota=mode==='score'?(l<=3?9000+(l-1)*2000:9800+world*735+step*65):
   mode==='collect'?17+world+Math.floor(step/6):
   mode==='unwrap'?8+world+Math.floor(step/7):
   mode==='duet'?2:3+Math.floor((world+1)/3)+(step>=12?1:0);
+// Less space for a chain. Keep enough unsealed neighbours on the smallest stages.
+const target=!compact?quota:mode==='unwrap'?Math.min(quota,Math.floor(shape.slots.length*.28)):
+  colors===5||l<=3?quota:mode==='score'?Math.round(quota*.85/50)*50:
+  mode==='collect'?Math.ceil(quota*.85):mode==='combo'?Math.max(3,quota-(funnel?2:1)):quota;
 const goalColor=rnd(r,colors),blockers=Array(S).fill(0);
-const count=mode==='unwrap'?target+5:mode!=='duet'&&world>0?2+Math.floor(world/2)+step%3:0;
-const slots=Array.from({length:S},(_,i)=>i);
+const count=mode==='unwrap'?target+(compact?3:5):mode!=='duet'&&world>0?(compact?2+step%2:2+Math.floor(world/2)+step%3):0;
+const slots=shape.slots.slice();
 for(let n=0;n<count;n++)blockers[slots.splice(rnd(r,slots.length),1)[0]]=1;
 // Only first-clear specials count toward Craft. Separate steps from the main quota.
 const required=world===1&&mode!=='combo'?(step<10?1:2):world>=2&&['score','unwrap','collect'].includes(mode)?(late>=5?4:late>=2?3:2):0;
-return {l,world,mode,required,colors,moves,target,goalColor,blockers,seed:(0x1234567^Math.imul(l,0x45d9f3b))>>>0}}
+return {l,world,mode,shape,required:compact&&colors===6?Math.min(required,3):required,colors,moves,target,goalColor,blockers,seed:(0x1234567^Math.imul(l,0x45d9f3b))>>>0}}
 function runs(b){const out=[];for(let y=0;y<N;y++){for(let x=0;x<N;){let i=y*N+x,c=b[i]?.c,j=x+1;while(j<N&&c!=null&&c>=0&&b[y*N+j]?.c===c)j++; if(j-x>=3)out.push({dir:'h',ids:Array.from({length:j-x},(_,k)=>i+k)});x=j}}
 for(let x=0;x<N;x++){for(let y=0;y<N;){let i=y*N+x,c=b[i]?.c,j=y+1;while(j<N&&c!=null&&c>=0&&b[j*N+x]?.c===c)j++;if(j-y>=3)out.push({dir:'v',ids:Array.from({length:j-y},(_,k)=>i+N*k)});y=j}}return out}
 function groups(rs){let gs=[];for(const run of rs){let match=gs.filter(g=>run.ids.some(i=>g.set.has(i)));let g={set:new Set(run.ids),runs:[run]};for(const m of match){for(const i of m.set)g.set.add(i);g.runs.push(...m.runs)}gs=gs.filter(x=>!match.includes(x));gs.push(g)}return gs}
@@ -249,7 +281,7 @@ function matchAt(b,i){
     (eq(i-N)&&eq(i+N))||(eq(i+N)&&eq(i+2*N));
 }
 function legalMove(b,a,c,mask=seals.get(b)){
-  if(!adjacent(a,c)||!b[a]||!b[c]||mask?.[a]||mask?.[c])return false;
+  if(!adjacent(a,c)||!b[a]||!b[c]||voidAt(b,a)||voidAt(b,c)||mask?.[a]||mask?.[c])return false;
   if(specialPair(b[a],b[c]))return true;
   swap(b,a,c);const hit=matchAt(b,a)||matchAt(b,c);swap(b,a,c);return hit
 }
@@ -257,13 +289,13 @@ function moves(b,mask=seals.get(b)){const out=[];for(let i=0;i<S;i++){
   if(i%N<N-1&&legalMove(b,i,i+1,mask))out.push([i,i+1]);
   if(i+N<S&&legalMove(b,i,i+N,mask))out.push([i,i+N])
 }return out}
-function generate(r,colors,mask){for(let attempts=0;attempts<500;attempts++){const b=[];for(let i=0;i<S;i++){const bad=new Set();if(i%N>=2&&b[i-1].c===b[i-2].c)bad.add(b[i-1].c);if(i>=2*N&&b[i-N].c===b[i-2*N].c)bad.add(b[i-N].c);const choices=Array.from({length:colors},(_,j)=>j).filter(j=>!bad.has(j));b.push(tile(choices[rnd(r,choices.length)]))}if(moves(b,mask).length)return bindBoard(b,mask)}throw Error('board generation exhausted')}
-function create(l,attempt=0){const cfg=levelConfig(l),random=rng(cfg.seed^Math.imul(attempt,123457));const blockers=cfg.blockers.slice(),board=generate(random,cfg.colors,blockers);
+function generate(r,colors,mask,shape,minimum=1){for(let attempts=0;attempts<500;attempts++){const b=[];for(let i=0;i<S;i++){if(shape&&!shape.open[i]){b.push(tile(-2));continue}const bad=new Set();if(i%N>=2&&b[i-1].c===b[i-2].c)bad.add(b[i-1].c);if(i>=2*N&&b[i-N].c===b[i-2*N].c)bad.add(b[i-N].c);const choices=Array.from({length:colors},(_,j)=>j).filter(j=>!bad.has(j));b.push(tile(choices[rnd(r,choices.length)]))}if(moves(b,mask).length>=minimum)return bindBoard(b,mask)}throw Error('board generation exhausted')}
+function create(l,attempt=0){const cfg=levelConfig(l),random=rng(cfg.seed^Math.imul(attempt,123457));const blockers=cfg.blockers.slice(),board=generate(random,cfg.colors,blockers,cfg.shape,3);
 // Introduce a single unlocked line toy, alternating axis. Keep the refill RNG independent.
 if(cfg.world===1&&(l<=30||cfg.mode==='score')){
   const pos=rng(cfg.seed^0x55af);
   let a=9+rnd(pos,6)+8*rnd(pos,6);
-  while(blockers[a])a=(a+1)%64;
+  while(blockers[a]||!cfg.shape.open[a])a=(a+1)%64;
   board[a].s=l%2?'col':'row';
 }
 if(cfg.mode==='duet'){
@@ -284,7 +316,9 @@ function dominantColor(b,excluded){const counts=Array(COLORS).fill(0);for(const 
 function rowAt(i){return Array.from({length:N},(_,x)=>Math.floor(i/N)*N+x)}
 function colAt(i){return Array.from({length:N},(_,y)=>y*N+i%N)}
 function squareAt(i,r){let out=[],x=i%N,y=Math.floor(i/N);for(let yy=Math.max(0,y-r);yy<=Math.min(N-1,y+r);yy++)for(let xx=Math.max(0,x-r);xx<=Math.min(N-1,x+r);xx++)out.push(yy*N+xx);return out}
-function effect(b,i,target){const t=b[i];if(!t)return [];if(t.s==='row')return rowAt(i);if(t.s==='col')return colAt(i);if(t.s==='bomb')return squareAt(i,1);if(t.s==='rainbow'){const c=Number.isInteger(target)&&target>=0&&target<COLORS?target:dominantColor(b);return b.flatMap((v,k)=>v&&v.c===c?[k]:[])}return []}
+// Beams continue along their axis. Only occupied geometry can receive a hit.
+function effect(b,i,target){return footprint(b,i,target).filter(j=>!voidAt(b,j))}
+function footprint(b,i,target){const t=b[i];if(!t)return [];if(t.s==='row')return rowAt(i);if(t.s==='col')return colAt(i);if(t.s==='bomb')return squareAt(i,1);if(t.s==='rainbow'){const c=Number.isInteger(target)&&target>=0&&target<COLORS?target:dominantColor(b);return b.flatMap((v,k)=>v&&v.c===c?[k]:[])}return []}
 // Compound effects are original, symmetric and clipped to the board. Primary hits still chain nearby specials.
 function comboPlan(b,a,c){const x=b[a],y=b[c],hit=new Set([a,c]);const add=ids=>ids.forEach(i=>hit.add(i));let target,kind='';
 if(x.s==='rainbow'&&y.s==='rainbow'){add(Array.from({length:S},(_,i)=>i));kind='disco-all'}
@@ -296,9 +330,26 @@ else if(x.s==='rainbow'||y.s==='rainbow'){const other=x.s==='rainbow'?y:x;target
 else if(x.s==='bomb'&&y.s==='bomb'){kind='double-bonk';add(squareAt(a,2));add(squareAt(c,2))}
 else if(x.s==='bomb'||y.s==='bomb'){kind='wide-wobble';const center=x.s==='bomb'?a:c;for(const i of squareAt(center,1)){if((x.s==='row'||y.s==='row')&&i%N===center%N)add(rowAt(i));if((x.s==='col'||y.s==='col')&&Math.floor(i/N)===Math.floor(center/N))add(colAt(i))}add(squareAt(center,1))}
 else{kind='crossfire';for(const i of [a,c]){add(rowAt(i));add(colAt(i))}}
-return {start:[...hit],target,kind}}
-function settle(st,refill=true){for(let x=0;x<N;x++){let dest=N-1;for(let y=N-1;y>=0;y--){const i=y*N+x;if(st.board[i]){st.board[dest*N+x]=st.board[i];dest--}}for(let y=dest;y>=0;y--)st.board[y*N+x]=refill?tile(rnd(st.random,st.cfg.colors)):null}}
-function erase(st,initial,keep,chain,target,frames,primary=[]){const b=st.board, hit=new Set(initial), queue=[...hit], effects=new Set();for(let j=0;j<queue.length;j++){let i=queue[j];if(keep.has(i)||effects.has(i))continue;effects.add(i);// Secondary discos ignore a colour already guaranteed to clear.
+return {start:[...hit].filter(i=>!voidAt(b,i)),target,kind}}
+// Each vertical run has its own inlet. Hint previews leave unknown refills null.
+function settle(st,refill=true){
+  const {board:b,cfg}=st;
+  for(let x=0;x<N;x++){
+    let dest=S-N+x;
+    for(let i=dest;i>=x-N;i-=N){
+      if(i<0||voidAt(b,i)){
+        while(dest>i){b[dest]=refill?tile(rnd(st.random,cfg.colors)):null;dest-=N}
+        dest=i-N;
+      }else if(b[i]){b[dest]=b[i];dest-=N}
+    }
+  }
+}
+function mix(st,old){
+  const b=clone(old),ids=st.cfg.shape.slots;
+  for(let i=ids.length-1;i>0;i--)swap(b,ids[i],ids[rnd(st.random,i+1)]);
+  return b;
+}
+function erase(st,initial,keep,chain,target,frames,primary=[]){const b=st.board, hit=new Set([...initial].filter(i=>!voidAt(b,i))), queue=[...hit], effects=new Set();for(let j=0;j<queue.length;j++){let i=queue[j];if(keep.has(i)||effects.has(i))continue;effects.add(i);// Secondary discos ignore a colour already guaranteed to clear.
 const colour=primary.includes(i)?target:b[i]?.s==='rainbow'?dominantColor(b,target):undefined;
 for(const q of effect(b,i,colour)){if(!hit.has(q)){hit.add(q);queue.push(q)}}}
 let cleared=0,unwrapped=0,collected=0;for(const i of hit){if(st.blockers[i]>0){st.blockers[i]--;unwrapped++}if(keep.has(i))continue;const t=b[i];if(t){cleared++;if(t.c===st.cfg.goalColor)collected++;b[i]=null}}
@@ -308,18 +359,18 @@ if(st.cfg.mode==='score')st.progress=st.score;if(st.cfg.mode==='collect')st.prog
 if(!frames){settle(st,false);return cleared}
 frames.push({...snapshot(st),type:'clear',affected:[...hit],chain});settle(st);frames.push({...snapshot(st),type:'fall',chain});return cleared}
 function ensure(st,frames){if(!moves(st.board,st.blockers).length){let old=clone(st.board); // keep special count if possible, otherwise regenerate
-for(let n=0;n<150;n++){const b=clone(old);for(let i=S-1;i>0;i--){let j=rnd(st.random,i+1);swap(b,i,j)}if(!runs(b).length&&moves(b,st.blockers).length){st.board=bindBoard(b,st.blockers);frames.push({...snapshot(st),type:'shuffle'});return}}
-st.board=generate(st.random,st.cfg.colors,st.blockers);frames.push({...snapshot(st),type:'shuffle'})}}
+for(let n=0;n<150;n++){const b=mix(st,old);if(!runs(b).length&&moves(b,st.blockers).length){st.board=bindBoard(b,st.blockers);frames.push({...snapshot(st),type:'shuffle'});return}}
+st.board=generate(st.random,st.cfg.colors,st.blockers,st.cfg.shape);frames.push({...snapshot(st),type:'shuffle'})}}
 function matchPlan(st,rs,prefer){const hit=new Set(),keep=new Map();for(const g of groups(rs)){for(const i of g.set)hit.add(i);const h=g.runs.some(x=>x.dir==='h'),v=g.runs.some(x=>x.dir==='v'),longest=g.runs.reduce((a,b)=>a.ids.length>=b.ids.length?a:b);let s=longest.ids.length>=5?'rainbow':h&&v?'bomb':longest.ids.length===4?(longest.dir==='h'?'row':'col'):'';if(s){const opts=[...prefer,...g.set].filter(i=>g.set.has(i)&&!st.board[i].s);if(opts.length){let i=opts[0];keep.set(i,tile(s==='rainbow'?-1:st.board[i].c,s))}}}return {hit,keep}}
 function resolve(st,frames,prefer=[],start=[],target){let chain=0;if(start.length){chain++;erase(st,start,new Map(),chain,target,frames,prefer)}
 while(chain<100){const rs=runs(st.board);if(!rs.length)break;chain++;const {hit,keep}=matchPlan(st,rs,prefer);erase(st,hit,keep,chain,undefined,frames);prefer=[]}
-if(runs(st.board).length){st.board=generate(st.random,st.cfg.colors,st.blockers);frames.push({...snapshot(st),type:'shuffle'})}ensure(st,frames);return chain}
+if(runs(st.board).length){st.board=generate(st.random,st.cfg.colors,st.blockers,st.cfg.shape);frames.push({...snapshot(st),type:'shuffle'})}ensure(st,frames);return chain}
 function status(st){const won=st.progress>=st.cfg.target&&st.made>=st.cfg.required;if(won||st.movesLeft<=0)st.ended=true;return {won,lost:!won&&st.movesLeft<=0,stars:won?Math.min(3,1+(st.movesLeft>=Math.ceil(st.cfg.moves*.16)?1:0)+(st.movesLeft>=Math.ceil(st.cfg.moves*.36)?1:0)):0}}
 function play(st,a,b){if(st.ended||!legalMove(st.board,a,b,st.blockers))return {valid:false,frames:[]};let frames=[];swap(st.board,a,b);st.movesLeft--;st.turn++;frames.push({...snapshot(st),type:'swap'});const x=st.board[a],y=st.board[b],plan=specialPair(x,y)?comboPlan(st.board,a,b):{start:[],target:undefined,kind:''};
 if(st.cfg.mode==='duet'&&x.s&&y.s)st.progress++;
 const chain=resolve(st,frames,[b,a],plan.start,plan.target);return {valid:true,frames,chain,combo:plan.kind,...status(st)}}
-function bonk(st,i){if(st.ended||st.hammer<=0||!within(i)||!st.board[i])return {valid:false,frames:[]};st.hammer--;const frames=[];const chain=resolve(st,frames,[],[i]);return {valid:true,frames,chain,...status(st)}}
-function wiggle(st){if(st.ended||st.shuffle<=0)return {valid:false,frames:[]};st.shuffle--;const old=clone(st.board),frames=[];for(let n=0;n<150;n++){let b=clone(old);for(let i=S-1;i>0;i--)swap(b,i,rnd(st.random,i+1));if(!runs(b).length&&moves(b,st.blockers).length){st.board=bindBoard(b,st.blockers);frames.push({...snapshot(st),type:'shuffle'});return {valid:true,frames,chain:0,...status(st)}}}st.board=generate(st.random,st.cfg.colors,st.blockers);frames.push({...snapshot(st),type:'shuffle'});return {valid:true,frames,chain:0,...status(st)}}
+function bonk(st,i){if(st.ended||st.hammer<=0||!within(i)||!st.board[i]||voidAt(st.board,i))return {valid:false,frames:[]};st.hammer--;const frames=[];const chain=resolve(st,frames,[],[i]);return {valid:true,frames,chain,...status(st)}}
+function wiggle(st){if(st.ended||st.shuffle<=0)return {valid:false,frames:[]};st.shuffle--;const old=clone(st.board),frames=[];for(let n=0;n<150;n++){const b=mix(st,old);if(!runs(b).length&&moves(b,st.blockers).length){st.board=bindBoard(b,st.blockers);frames.push({...snapshot(st),type:'shuffle'});return {valid:true,frames,chain:0,...status(st)}}}st.board=generate(st.random,st.cfg.colors,st.blockers,st.cfg.shape);frames.push({...snapshot(st),type:'shuffle'});return {valid:true,frames,chain:0,...status(st)}}
 // Copy only public board information. Stop before any unknown refill or cascade.
 function preview(st,[a,b]){
   const t=snapshotForHint(st);t.cfg=st.cfg;
@@ -410,7 +461,7 @@ function radarSignal(cue,mode){
   return mode==='full'||(mode==='hearts'&&cue?.reason==='pair')?cue:null;
 }
 function hint(st){const result=advice(st);return result?[result.move]:[]}
-root.DashEngine={radarMode,radarSignal,radar,advice,preview,hint,N,S,COLORS,levelConfig,create,generate,rng,runs,groups,moves,legalMove,play,bonk,wiggle,adjacent,status,clone,snapshot,resolve,ensure,tile,dominantColor,effect,comboPlan};
+root.DashEngine={settle,radarMode,radarSignal,radar,advice,preview,hint,N,S,COLORS,levelConfig,create,generate,rng,runs,groups,moves,legalMove,play,bonk,wiggle,adjacent,status,clone,snapshot,resolve,ensure,tile,dominantColor,effect,comboPlan};
 })(typeof globalThis!=='undefined'?globalThis:this);
 </script>
 <script id="ui">
@@ -661,7 +712,26 @@ $('radarToggle').onchange=()=>{
   if(mode==='off')delete st.missed;
   persist();render();
 };
+function pose(t){
+  if(t.s)return 'rotate('+(t.s==='row'?90:0)+' 24 24)';
+  return 'translate(24 24) rotate('+[-6,4,-4,6,-3,5][t.c]+') scale(1.43 .975) translate(-24 -24)';
+}
+function arrange(root,shape){
+  if(root.dataset.layout===shape.name)return;
+  root.dataset.layout=shape.name;
+  root.style.gridTemplateColumns=root.style.gridTemplateRows='repeat('+shape.side+',minmax(0,1fr))';
+  for(let i=0;i<E.S;i++){
+    const c=root.children[i];
+    c.hidden=c.disabled=!shape.open[i];
+    c.tabIndex=-1;c.radar=null;
+    if(c.hidden){c.className='cell';c.setAttribute('aria-pressed','false');c.chosen=false;continue}
+    const y=Math.floor(i/8),x=i%8;
+    c.style.gridRow=String(y+1);c.style.gridColumn=String(x+1);
+    c.surface=((x+y)%2?' pale':'')+(y&&!shape.open[i-8]?' inlet':'');
+  }
+}
 function paintCells(root,frame){
+  arrange(root,st.cfg.shape);
   const active=st.cfg.mode==='duet'&&!locked&&!st.ended&&!hammerMode&&!hints.length;
   const mode=E.radarMode(save),signal=active?E.radarSignal(cue,mode):null;
   if(st.cfg.mode==='duet'){
@@ -671,11 +741,12 @@ function paintCells(root,frame){
   const label=hints.length?'Swap the solid outlines.':signal?.reason==='pair'?'Swap the two hearts!':signal?'Swap 1 & 2 for a chance.':'Clear below to drop a toy.';
   if(st.cfg.mode==='duet'&&$('radarText').textContent!==label)$('radarText').textContent=label;
   for(let i=0;i<E.S;i++){
+    if(!st.cfg.shape.open[i])continue;
     const cell=root.children[i],t=frame.board[i],sealed=!!frame.blockers[i];
     const key=t?t.c+'|'+t.s:'empty';
     const changed=cell.paintKey!==key;
     const role=signal?.move.includes(i)?(signal.reason==='setup'&&i===signal.move[1]?'setup second':signal.reason):signal?.reserve.includes(i)?'waiting':'';
-    const cls='cell'+(role?' radar-'+role:'')+(sealed?' block':'')+(selected===i?' selected':'')+(hints.includes(i)?' hint':'')+(reserve.includes(i)?' reserve':'')+(frame.type==='fall'&&changed?' pop':'');
+    const cls='cell'+cell.surface+(role?' radar-'+role:'')+(sealed?' block':'')+(selected===i?' selected':'')+(hints.includes(i)?' hint':'')+(reserve.includes(i)?' reserve':'')+(frame.type==='fall'&&changed?' pop':'');
     if(cell.className!==cls)cell.className=cls;
     const tab=i===boardIndex?0:-1;
     if(cell.tabIndex!==tab)cell.tabIndex=tab;
@@ -685,7 +756,7 @@ function paintCells(root,frame){
     if(!changed&&cell.sealed===sealed&&cell.radar===role)continue;
     cell.radar=role;
     const prompt=role==='pair'?', swap this pair':role.startsWith('setup')?', setup swap '+(role==='setup'?1:2):role?', potential partner':'';
-    cell.setAttribute('aria-label','Row '+(Math.floor(i/8)+1)+', column '+(i%8+1)+', '+(t?(t.s?(specialNames[t.s]+(t.c>=0?', '+names[t.c]:'')):names[t.c]):'empty')+(sealed?', wrapped':'')+prompt);
+    cell.setAttribute('aria-label',(cell.surface.includes('inlet')?'Refill, row ':'Row ')+(Math.floor(i/8)+1)+', column '+(i%8+1)+', '+(t?(t.s?(specialNames[t.s]+(t.c>=0?', '+names[t.c]:'')):names[t.c]):'empty')+(sealed?', wrapped':'')+prompt);
     if(!cell.art){
       const d=document.createElement('div'),mark=document.createElement('span'),tag=document.createElement('span');
       d.innerHTML='<svg aria-hidden="true" viewBox="0 0 48 48"><use stroke="#fffa" stroke-width=".7"/></svg>';
@@ -702,7 +773,7 @@ function paintCells(root,frame){
     d.className='toy t'+Math.max(0,t.c)+(t.s?' special '+t.s:'');
     const icon=({row:'rocket',col:'rocket',bomb:'bomb',rainbow:'disco'})[t.s]||'shape'+t.c;
     use?.setAttribute('href','#'+icon);
-    use?.setAttribute('transform','rotate('+(t.s==='row'?90:0)+' 24 24)');
+    use?.setAttribute('transform',pose(t));
     use?.setAttribute('fill','url(#gel'+(t.c<0?6:t.c)+')');
     mark.className='tile-mark'+(t.s?' special-mark':'');mark.textContent=symbols[t.c]||'✦';
   }
@@ -793,9 +864,9 @@ function starterTip(l){
     'That '+axis+' rocket’s voided the warranty.'
   ][Math.floor((l-21)/2)%5];
 }
-function begin(l){lastTap=null;$('app').classList.add('playing');boardIndex=0;window.scrollTo?.(0,0);token++;view='game';gesture=null;selected=-1;reserve=[];hints=[];hammerMode=false;locked=false;const attempt=save.attempts[l]||0;st=E.create(l,attempt);cue=E.radar(st);st.attempt=attempt;$('map').style.display='none';$('game').style.display='block';$('game').classList.add('active');$('mapBtn').disabled=false;$('app').inert=false;$('modal').classList.remove('open');const duet=st.cfg.mode==='duet';
+function begin(l){lastTap=null;$('app').classList.add('playing');boardIndex=0;window.scrollTo?.(0,0);token++;view='game';gesture=null;selected=-1;reserve=[];hints=[];hammerMode=false;locked=false;const attempt=save.attempts[l]||0;st=E.create(l,attempt);boardIndex=st.cfg.shape.slots[0];cue=E.radar(st);st.attempt=attempt;$('map').style.display='none';$('game').style.display='block';$('game').classList.add('active');$('mapBtn').disabled=false;$('app').inert=false;$('modal').classList.remove('open');const duet=st.cfg.mode==='duet';
 $('tutorial').classList.toggle('duet',duet);$('basicTip').hidden=duet;$('duetTip').hidden=!duet;
-$('tutorial').classList.toggle('hide',l>2&&!duet);say(st.cfg.mode==='duet'?'Swap gold-framed neighbours twice. Double date!':st.cfg.world===1?starterTip(l):st.cfg.required?'Craft gold-framed toys on your swap, before cascades.':st.cfg.mode==='combo'?'Match 4, 5 or a cross for a gold-framed toy.':st.blockers.some(Boolean)?'Stripes won’t budge. Match through them!':pick(messages.start));render();tone(320);
+$('tutorial').classList.toggle('hide',l>2&&!duet);say(l===2?'Mind the gaps. Rockets fly straight across!':l===3?'Mint arrows refill each pocket. Very civilised.':st.cfg.mode==='duet'?'Swap gold-framed neighbours twice. Double date!':st.cfg.world===1?starterTip(l):st.cfg.required?'Craft gold-framed toys on your swap, before cascades.':st.cfg.mode==='combo'?'Match 4, 5 or a cross for a gold-framed toy.':st.blockers.some(Boolean)?'Stripes won’t budge. Match through them!':pick(messages.start));render();tone(320);
   // Give the automatic lesson a visible return target before it opens.
   $('board').children[boardIndex].focus({preventScroll:true});
   if(l===61&&!save.duetSeen)showDuetGuide();
@@ -806,7 +877,7 @@ if(my!==token||!st)return;locked=false;cue=E.radar(st);render();if(res.won||res.
 async function doSwap(a,b){if(locked||!st||st.ended)return;if(hints.length)say('Here goes…');reserve=[];hints=[];const missed=save.radarOn!==false&&cue?.reason==='pair'&&!(st.board[a]?.s&&st.board[b]?.s)?
   {turn:st.turn+1,move:cue.move,tiles:cue.move.map(i=>st.board[i])}:null;
 const res=E.play(st,a,b);if(missed&&res.valid)st.missed=missed;selected=-1;if(!res.valid){tone(110,.10);say(st.blockers[a]||st.blockers[b]?'Still wrapped, mate. Match through the stripes!':pick(messages.invalid));invalidNotice=true;render();for(const i of [a,b])if(E.adjacent(a,b))$('board').children[i].classList.add('invalid');return}tone(280);await showOutcome(res)}
-function select(i){if(locked||!st||st.ended)return;if(hammerMode){let res=E.bonk(st,i);if(res.valid){showOutcome(res);say('BONK! Straight to novelty jail.')}return}if(selected===i){selected=-1;say('Hands off. As you were.');render();return}if(selected>=0&&E.adjacent(selected,i)){doSwap(selected,i);return}if(invalidNotice||hints.length||selected>=0)say('Toy picked. Tap a neighbour or tap again to cancel.');
+function select(i){if(locked||!st||!st.cfg.shape.open[i]||st.ended)return;if(hammerMode){let res=E.bonk(st,i);if(res.valid){showOutcome(res);say('BONK! Straight to novelty jail.')}return}if(selected===i){selected=-1;say('Hands off. As you were.');render();return}if(selected>=0&&E.adjacent(selected,i)){doSwap(selected,i);return}if(invalidNotice||hints.length||selected>=0)say('Toy picked. Tap a neighbour or tap again to cancel.');
 selected=i;reserve=[];hints=[];tone(180,.05,.016);render()}
 function recordResult(res){
   if(!st||st.recorded||!(res.won||res.lost))return;
@@ -820,7 +891,7 @@ function recordResult(res){
 }
 function iconFor(tile){
   const id=({row:'rocket',col:'rocket',bomb:'bomb',rainbow:'disco'})[tile.s]||'shape'+tile.c;
-  return '<svg viewBox="0 0 48 48" aria-hidden="true"><use href="#'+id+'" fill="url(#gel'+(tile.c<0?6:tile.c)+')" transform="rotate('+(tile.s==='row'?90:0)+' 24 24)"/></svg>';
+  return '<svg viewBox="0 0 48 48" aria-hidden="true"><use href="#'+id+'" fill="url(#gel'+(tile.c<0?6:tile.c)+')" transform="'+pose(tile)+'"/></svg>';
 }
 function recap(res){
   const box=$('recap'),m=st.missed;
@@ -860,16 +931,23 @@ for(const id of ['hint','hammer','shuffle']){
 // Native targets win. Only gaps and padding need geometric hit testing.
 function boardHit(e){
   const direct=e.target.closest('.cell');
-  if(direct)return Number(direct.dataset.i);
+  if(direct)return direct.hidden?-1:Number(direct.dataset.i);
   const root=$('board'),rect=root.getBoundingClientRect();
   if(e.target!==root||e.clientX<rect.left||e.clientX>=rect.right||
      e.clientY<rect.top||e.clientY>=rect.bottom)return -1;
-  const first=root.children[0].getBoundingClientRect(),last=root.children[63].getBoundingClientRect();
-  const nearest=(v,a,b)=>Math.max(0,Math.min(7,Math.round((v-a)*7/(b-a))));
-  return nearest(e.clientX,first.left+first.width/2,last.left+last.width/2)+
-       8*nearest(e.clientY,first.top+first.height/2,last.top+last.height/2);
+  // The first and last logical corners can both be empty. Use actual grid tracks.
+  const {side,open}=st.cfg.shape,css=getComputedStyle(root);
+  function track(pos,size,inset,gap){
+    const pitch=(size-2*inset+gap)/side;
+    return Math.max(0,Math.min(side-1,Math.floor((pos-inset+gap/2)/pitch)));
+  }
+  const x=track(e.clientX-rect.left,rect.width,parseFloat(css.borderLeftWidth)+parseFloat(css.paddingLeft),parseFloat(css.columnGap));
+  const y=track(e.clientY-rect.top,rect.height,parseFloat(css.borderTopWidth)+parseFloat(css.paddingTop),parseFloat(css.rowGap));
+  const i=x+y*8;
+  return open[i]?i:-1;
 }
 function boardStop(i){
+  if(!st.cfg.shape.open[i])return;
   const cells=$('board').children;
   cells[boardIndex].tabIndex=-1;boardIndex=i;cells[i].tabIndex=0;
 }
@@ -882,10 +960,13 @@ $('board').addEventListener('keydown',e=>{
   if(e.key==='Enter'||e.key===' ')lastTap=null;
   const cell=e.target.closest('.cell');
   if(!cell||e.altKey||e.metaKey||e.shiftKey)return;
-  const i=Number(cell.dataset.i),x=i%8;
-  const dest={ArrowLeft:i-(x>0),ArrowRight:i+(x<7),ArrowUp:Math.max(i%8,i-8),
-    ArrowDown:i<56?i+8:i,Home:e.ctrlKey?0:i-x,End:e.ctrlKey?63:i-x+7}[e.key];
-  if(!Number.isInteger(dest))return;
+  const i=Number(cell.dataset.i),{slots}=st.cfg.shape;
+  const row=slots.filter(j=>(j>>3)===(i>>3)),col=slots.filter(j=>j%8===i%8);
+  const scope=e.ctrlKey?slots:row;
+  const dest=({ArrowLeft:row[row.indexOf(i)-1],ArrowRight:row[row.indexOf(i)+1],
+    ArrowUp:col[col.indexOf(i)-1],ArrowDown:col[col.indexOf(i)+1],
+    Home:scope[0],End:scope.at(-1)})[e.key];
+  if(!Number.isInteger(dest)){if(e.key.startsWith('Arrow'))e.preventDefault();return}
   e.preventDefault();boardStop(dest);$('board').children[dest].focus();armLesson();
 });
 $('board').addEventListener('pointerdown',e=>{
@@ -894,7 +975,7 @@ $('board').addEventListener('pointerdown',e=>{
   gesture={i,x:e.clientX,y:e.clientY,id:e.pointerId};armLesson();
   try{$('board').setPointerCapture(e.pointerId)}catch{}
 });
-$('board').addEventListener('pointerup',e=>{if(!gesture||gesture.id!==e.pointerId)return;const g=gesture;gesture=null;const dx=e.clientX-g.x,dy=e.clientY-g.y;let threshold=Math.max(13,$('board').clientWidth/8*.29);if(Math.max(Math.abs(dx),Math.abs(dy))>=threshold){if(hammerMode){say('Bonk paused. Tap a toy to whack it.');armLesson();return}let dest=g.i+(Math.abs(dx)>Math.abs(dy)?(dx>0?1:-1):(dy>0?8:-8));if(E.adjacent(g.i,dest))doSwap(g.i,dest);else{say('The drawer has edges, mate.');selected=-1;reserve=[];hints=[];render()}}else{lastTap={state:st,i:g.i,until:Date.now()+400};boardStop(g.i);select(g.i)}});
+$('board').addEventListener('pointerup',e=>{if(!gesture||gesture.id!==e.pointerId)return;const g=gesture;gesture=null;const dx=e.clientX-g.x,dy=e.clientY-g.y;let threshold=Math.max(13,$('board').clientWidth/st.cfg.shape.side*.29);if(Math.max(Math.abs(dx),Math.abs(dy))>=threshold){if(hammerMode){say('Bonk paused. Tap a toy to whack it.');armLesson();return}let dest=g.i+(Math.abs(dx)>Math.abs(dy)?(dx>0?1:-1):(dy>0?8:-8));if(E.adjacent(g.i,dest)&&st.cfg.shape.open[dest])doSwap(g.i,dest);else{say('The drawer has edges, mate.');selected=-1;reserve=[];hints=[];render()}}else{lastTap={state:st,i:g.i,until:Date.now()+400};boardStop(g.i);select(g.i)}});
 function cancelTouch(e){
   if(gesture&&e.pointerId===gesture.id){gesture=null;armLesson()}
 }
