@@ -21,6 +21,12 @@ const checkScreen=async()=>{
 const state=()=>page.evaluate(()=>({l:st.cfg.l,m:st.movesLeft,board:JSON.stringify(st.board),score:st.score,locked}));
 let before=await state();const invalid=await page.evaluate(()=>{for(let i=0;i<64;i++){for(let j of [i+1,i+8])if(DashEngine.adjacent(i,j)&&!DashEngine.legalMove(st.board,i,j))return [i,j]}});
 await page.locator('.cell').nth(invalid[0]).tap();await page.locator('.cell').nth(invalid[1]).tap();assert.deepEqual(await state(),before);
+const invalidText=await page.locator('#message').innerText();
+await page.locator('.cell').nth(32).tap();
+assert.notEqual(await page.locator('#message').innerText(),invalidText);
+assert.equal(await page.locator('.cell').nth(32).getAttribute('aria-pressed'),'true');
+await page.locator('.cell').nth(32).tap();
+assert.deepEqual(await state(),before);
 const valid=await page.evaluate(()=>DashEngine.moves(st.board)[0]);await page.locator('.cell').nth(valid[0]).tap();await page.locator('.cell').nth(valid[1]).tap();await page.waitForFunction(()=>!locked);assert.equal((await state()).m,before.m-1);
 const valid2=await page.evaluate(()=>DashEngine.moves(st.board)[0]);const a=await page.locator('.cell').nth(valid2[0]).boundingBox(),b=await page.locator('.cell').nth(valid2[1]).boundingBox(); // CDP touch gestures via Playwright
 await page.evaluate(()=>{window.hintClicks=0;$('hint').addEventListener('click',()=>window.hintClicks++)});
@@ -91,6 +97,7 @@ assert.match(await page.locator('#message').innerText(),/gold-framed/);
 for(const [width,height] of [...shortScreens,[320,568],[667,375],[873,393],[393,873]]){
   await page.setViewportSize({width,height});
   await checkScreen();
+  if(width===568)assert(await page.evaluate(()=>document.documentElement.scrollHeight<=innerHeight));
   const help=await page.locator('#duetHelp').boundingBox(),foot=await page.locator('.foot').boundingBox();
   assert(help.height>=44&&help.width>=44&&help.x>=0&&help.x+help.width<=width);
   assert(foot.y+foot.height<=height,'Duet boosters fit '+width);

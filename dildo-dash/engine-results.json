@@ -10,17 +10,17 @@
   "uniqueBoards": 200,
   "reproducible": 200,
   "invalidRollback": 200,
-  "simulatedTurns": 3477,
+  "simulatedTurns": 3428,
   "boardsStableAfterEveryMove": true,
-  "greedyWins": 123,
+  "greedyWins": 127,
   "modeStats": {
     "score": {
       "levels": 51,
-      "wins": 34
+      "wins": 36
     },
     "collect": {
       "levels": 51,
-      "wins": 28
+      "wins": 29
     },
     "unwrap": {
       "levels": 51,
@@ -28,14 +28,14 @@
     },
     "combo": {
       "levels": 40,
-      "wins": 23
+      "wins": 24
     },
     "duet": {
       "levels": 7,
       "wins": 3
     }
   },
-  "cascades": 1061,
+  "cascades": 1068,
   "maxCascade": 8,
   "specialTests": [
     "row+column",
