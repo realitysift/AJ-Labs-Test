@@ -53,7 +53,8 @@ const testOrigin=require('./test-origin.cjs');
     '3_1_2_3','3_'+(Number.MAX_SAFE_INTEGER+1).toString(36)+'_2',Array(201).fill('1_1_1').join('.')].map(row=>{
       const body='DD1.'+row;return body+'.'+checkDigits(body);
     }));
-  const cases=['',full.replace(/^DD1/,'DD0'),full+'x',full.slice(0,-6),'x'.repeat(8193),...malformed];
+  const cases=['',full+'0',full+'A',full+'_',full+'-1',full+'.3_2_1',full.slice(0,-1)+'…',
+    full.slice(0,12)+'>'+full.slice(12),full.replace(/^DD1/,'DD0'),full+'x',full.slice(0,-6),'x'.repeat(8193),...malformed];
   for(const input of cases){
    await fill(input);await act();
    assert.match(await status(),/too long|Unknown save|Damaged/);
@@ -81,10 +82,23 @@ const testOrigin=require('./test-origin.cjs');
   assert.equal(await p.evaluate(()=>save.unlocked),2);assert.equal(await read(bak),null);
   await open({[main]:fixture});await p.tap('#codeMode');
   const variants=[full.slice(0,55)+'\n'+full.slice(55),full.slice(0,15)+' '+full.slice(15),full+'.',
-    '“'+full+'”','Code: '+full,full.slice(0,7)+'\u200b'+full.slice(7),'Here you go '+full+' cheers'];
+    '“'+full+'”','Code: '+full,full.slice(0,7)+'\u200b'+full.slice(7),'Here you go '+full+' cheers',
+    full+'. Saved 3 Dec.',full+' (note)',full+' - note',full+' 3 December',
+    full.match(/.{1,60}/g).join('\n> '),full.match(/.{1,60}/g).join('\u00ad'),full+'…',full+'...',
+    '>> '+full.match(/.{1,48}/g).join('\r\n>> '),full.match(/.{1,59}/g).join('\n>')+' · Level 200'];
+  // Verify exact round trips including wrapping of the header and checksum.
+  assert(await p.evaluate(({variants,full})=>variants.every(v=>progressCode(decodeProgress(v))===full),{variants,full}));
+  assert(await p.evaluate(()=>{
+   const max=Number.MAX_SAFE_INTEGER;
+   const data={unlocked:200,stars:{},best:{},attempts:{}};
+   for(let i=1;i<=200;i++){data.stars[i]=3;data.best[i]=max;data.attempts[i]=max-1}
+   const code=progressCode(data);
+   return code.length<8192&&progressCode(decodeProgress(code.match(/.{1,48}/g).join('\n> ')))===code;
+  }));
   for(const v of variants){
    await fill(v);await act();assert.match(await status(),/2 → 200/);assert.equal(await read(main),fixture);
   }
+  await fill(full+'\n> D D 1.'+smallCode.slice(4));await act();assert.match(await status(),/just one/);
   await fill(full+' '+smallCode);await act();assert.match(await status(),/just one/);
   const cleared=await p.evaluate(()=>progressCode({unlocked:2,stars:{2:2},best:{},attempts:{}}));
   await fill(cleared);await act();assert.match(await status(),/2 → 3/);await act();assert.equal(JSON.parse(await read(main)).unlocked,3);

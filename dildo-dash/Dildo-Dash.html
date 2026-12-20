@@ -103,6 +103,19 @@ header .small{min-width:44px;min-height:44px}
 #transfer button{width:auto;margin:0;min-height:44px;padding:9px 12px;font-size:14px}
 @media(max-height:460px){#transfer{padding:10px}#code{height:56px}#transfer p{margin:4px 0}}
 #modal>.dialog{max-height:calc(100dvh - 36px);overflow-y:auto}
+@media(max-height:500px),(max-width:330px){
+ #modal{padding:10px}
+ #modal>.dialog{width:min(100%,520px);padding:12px;max-height:calc(100dvh - 20px)}
+ #modalStars{font-size:25px;line-height:1.1}
+ #modalTitle{font-size:22px;line-height:1.12;margin:5px 0}
+ #modalCopy{margin:6px 0;line-height:1.25;font-size:14px}
+ #modal button{padding:9px 5px;min-height:44px;font-size:15px}
+}
+@media(max-height:500px) and (min-width:420px){
+ #modal button{width:calc(50% - 5px)}
+ #modalAlt{margin-left:10px}
+}
+
 #recap{font-size:13px;border-radius:12px;padding:7px;background:#231531;color:#ffdf91}
 #recap svg{vertical-align:middle;width:30px}
 .cell.radar-pair,.cell.radar-setup{box-shadow:inset 0 0 0 2px #84ffec}
@@ -110,9 +123,11 @@ header .small{min-width:44px;min-height:44px}
 .cell.radar-pair::before,.cell.radar-setup::before{content:'♥';position:absolute;left:0;top:0;z-index:3;line-height:1.15;font-size:12px;width:14px;background:#9dfff1;color:#271636;border-radius:5px}
 .cell.radar-setup::before{content:'1';border-radius:50%}
 .cell.radar-setup.second::before{content:'2'}
-#radarToggle{background:#281530;color:#fff4e7;border:1px solid #9777a3;border-radius:10px;font-size:12px;min-height:44px;min-width:52px;padding:3px;margin-right:6px}
-#radarToggle[aria-pressed=true]{color:#a6fff1;border-color:#a6fff1}
-#radarToggle span{display:block;font-weight:800}
+#radarControl{position:relative;flex:0 0 74px;margin-right:5px}
+#radarControl span{position:absolute;top:3px;left:8px;font-size:10px;font-weight:800;letter-spacing:1px;text-transform:uppercase;pointer-events:none}
+#radarToggle{background:#281530;color:#a6fff1;border:1px solid #a6fff1;border-radius:10px;font:800 12px system-ui;width:100%;height:44px;padding:12px 0 0 4px;cursor:pointer}
+#radarToggle:focus-visible{outline:2px solid white;outline-offset:1px}
+#radarText{flex:1}
 #practice{width:100%;margin-bottom:10px;color:#a6fff1}
 #school{color:#fff4e7;padding:12px;width:min(94vw,360px)}
 #school::backdrop{background:#100924dc}
@@ -122,6 +137,14 @@ header .small{min-width:44px;min-height:44px}
 #demo .target{border:2px dashed #89ffed}
 #demo .picked{background:#81508b;border:2px solid white}
 #demo svg{width:100%}
+#demo.paired button:nth-child(7),#demo.paired button:nth-child(8){position:relative;background:#ffdc91;color:#602350}
+#demo.paired button:nth-child(7) svg,#demo.paired button:nth-child(8) svg{visibility:hidden}
+#demo.paired button:nth-child(7)::after,#demo.paired button:nth-child(8)::after{content:'♥';position:absolute;inset:0;display:grid;place-items:center;font-size:28px}
+#demo.paired button:nth-child(8)::after{content:'+1';font-size:20px;font-weight:900}
+@media(prefers-reduced-motion:no-preference){
+ #demo.paired button:nth-child(7),#demo.paired button:nth-child(8){animation:pairPop .48s ease-out}
+ @keyframes pairPop{0%{transform:scale(.75)}45%{transform:scale(1.09);box-shadow:0 0 0 5px #ffdc9188}100%{transform:scale(1);box-shadow:0 0 0 12px transparent}}
+}
 @media(max-height:380px){#school{width:94vw;padding:6px}#school h2{font-size:18px;margin:0}#school button.secondary{padding:7px;min-height:44px;margin-top:5px}}
 </style></head>
 <body><svg aria-hidden="true" width="0" height="0" style="position:absolute"><defs><linearGradient id="gel0"><stop stop-color="#a9226d"/><stop offset=".25" stop-color="#ff62a9"/><stop offset=".45" stop-color="#ffe3f1"/><stop offset=".62" stop-color="#ff62a9"/><stop offset="1" stop-color="#a9226d"/></linearGradient>
@@ -140,7 +163,7 @@ header .small{min-width:44px;min-height:44px}
 <g id="bomb"><path d="M11 41Q5 34 9 14C12 0 23 5 24 14C25 5 36 0 39 14Q43 34 37 41Z"/><path d="M24 11L27 19L35 17L31 24L36 30L28 29L24 37L21 29L12 30L17 24L13 17L21 19Z" fill="#341738"/></g>
 <g id="disco"><path d="M14 39Q8 31 15 21Q6 5 24 2Q42 5 33 21Q40 31 34 39L37 44H11Z"/><path d="M24 8L27 20L36 23L27 26L24 36L21 26L12 23L21 20Z" fill="white" stroke="#3a1847"/></g></defs></svg><main class="app" id="app"><header><div><div class="brand">DILDO <em>DASH</em></div><div class="age">AJ LABS • PRIVATE 18+ COMEDY GAME</div></div><div class="settings"><button id="sound" class="small" aria-label="Toggle sound">♪</button><button id="mapBtn" class="small">Map</button></div></header><div role="status" id="saveWarning" hidden></div>
 <section class="map" id="map"><div class="hero"><span class="worldlabel">The Silicone Circuit</span><h1>Big moves.<br>Questionable taste.</h1><p>Match the colourful novelty toys. Collect outrageous variants. Try not to embarrass yourself.</p><button id="continue" class="primary">Start the chaos</button> <button id="backup" class="secondary">Save code</button></div><div class="section"><h2>Journey</h2><span id="progress" class="muted"></span></div><div class="worldnav"><button id="prev" class="small" aria-label="Previous world">‹</button><b id="world"></b><button id="next" class="small" aria-label="Next world">›</button></div><button id="practice" class="secondary" hidden>♥ Duet practice · No moves spent</button><div id="levels" class="levels"></div><div class="legend">200 original stages • No purchases • Completed rounds save in this browser when storage is available. Opening a downloaded file may lose progress on reload. Leaving mid-round restarts that board. If another tab saves, reload here before playing on.</div></section>
-<section class="game" id="game"><div class="hud"><div class="stat"><label>Thrusts</label><strong id="moves">0</strong></div><div class="stat goal"><label id="levelLabel">Goal</label><strong id="goal"></strong></div><div class="stat"><label>Score</label><strong id="score">0</strong></div></div><div id="meters"><b id="mainLabel"></b><div class="scorebar"><i id="bar"></i></div><b id="craftLabel"></b><div id="craftTrack" class="scorebar"><i id="craftBar"></i></div></div><div id="message" class="message" role="status" aria-live="polite"></div><div id="tutorial" class="tutorial hide"><span id="basicTip">Swipe or tap neighbours. Match 3 to pop, 4 for a rocket, 5 for disco. Crosses make bombs.</span><span id="duetTip" hidden><button id="radarToggle" aria-label="Duet radar">Radar<span id="radarState"></span></button><span id="radarText" role="status"></span><button class="small" id="duetHelp">See how</button></span></div><div class="board" id="board" role="group" aria-label="Match three board" aria-describedby="boardKeys"></div><span id="boardKeys" hidden>Use arrow keys to move. Enter or Space selects a toy. Pick its neighbour to swap. Tab goes to boosters.</span><div class="foot"><button id="hint" class="boost"><span>✦</span>Little nudge</button><button id="hammer" class="boost"><span>⚒ <b id="hammerCount">1</b></span>Bonk</button><button id="shuffle" class="boost"><span>⤨ <b id="shuffleCount">1</b></span>Good wiggle</button></div><div class="legend">Gold frames mark specials • ✦ Disco<span class="longName"> Dong</span> clears a colour • ↔ Row<span class="longName"> (Rocket Dong)</span> • ↕ Column<span class="longName"> (Tower of Power)</span> • ✶ Bomb<span class="longName"> (Double Trouble)</span>. Match or bonk stripes to unlock. Craft counts your swap only.</div></section></main>
+<section class="game" id="game"><div class="hud"><div class="stat"><label>Thrusts</label><strong id="moves">0</strong></div><div class="stat goal"><label id="levelLabel">Goal</label><strong id="goal"></strong></div><div class="stat"><label>Score</label><strong id="score">0</strong></div></div><div id="meters"><b id="mainLabel"></b><div class="scorebar"><i id="bar"></i></div><b id="craftLabel"></b><div id="craftTrack" class="scorebar"><i id="craftBar"></i></div></div><div id="message" class="message" role="status" aria-live="polite"></div><div id="tutorial" class="tutorial hide"><span id="basicTip">Swipe or tap neighbours. Match 3 to pop, 4 for a rocket, 5 for disco. Crosses make bombs.</span><span id="duetTip" hidden><label id="radarControl"><span>Radar</span><select id="radarToggle" aria-label="Duet radar"><option value="hearts">Hearts</option><option value="full">Full</option><option value="off">Off</option></select></label><span id="radarText" role="status"></span><button class="small" id="duetHelp">See how</button></span></div><div class="board" id="board" role="group" aria-label="Match three board" aria-describedby="boardKeys"></div><span id="boardKeys" hidden>Use arrow keys to move. Enter or Space selects a toy. Pick its neighbour to swap. Tab goes to boosters.</span><div class="foot"><button id="hint" class="boost"><span>✦</span>Little nudge</button><button id="hammer" class="boost"><span>⚒ <b id="hammerCount">1</b></span>Bonk</button><button id="shuffle" class="boost"><span>⤨ <b id="shuffleCount">1</b></span>Good wiggle</button></div><div class="legend">Gold frames mark specials • ✦ Disco<span class="longName"> Dong</span> clears a colour • ↔ Row<span class="longName"> (Rocket Dong)</span> • ↕ Column<span class="longName"> (Tower of Power)</span> • ✶ Bomb<span class="longName"> (Double Trouble)</span>. Match or bonk stripes to unlock. Craft counts your swap only.</div></section></main>
 <dialog id="school" class="dialog" aria-labelledby="schoolTitle">
 <h2 id="schoolTitle">The pair necessities</h2>
 <p id="schoolText" role="status"></p><div id="demo"></div>
@@ -169,11 +192,11 @@ header .small{min-width:44px;min-height:44px}
 <path d="M142 35h24m-9 -9 9 9-9 9" stroke="#ffe59a" stroke-width="4" stroke-linecap="round" fill="none"/>
 <g fill="#fff" text-anchor="middle" font-size="12" font-weight="bold"><text x="67" y="88">Clear below</text><text x="243" y="88">Swap the pair</text></g></svg>
 <p>2. Swap the gold-framed pair when the rocket drops. Make two pairs to win.</p>
-<p><b>Solid outlines</b> show the swap. Dashed toys may land together.</p>
+<p><b>Hearts</b> mark pairs. <b>Full</b> adds setup swaps. Hints show solid outlines.</p>
 <label id="lessonOption"><input type="checkbox" id="lessonOn" checked>Idle hint after 6s • L61 &amp; L81</label>
 <button class="primary" id="duetStart" autofocus>Right, let’s mingle</button></dialog>
 <dialog id="leave" class="dialog" aria-labelledby="leaveTitle"><h2 id="leaveTitle">Back to the drawer?</h2><p>This round will reset. You’ll get the same opening board when you return.</p><button id="stay" autofocus class="primary">Keep playing</button><button id="quit" class="secondary">Leave level</button></dialog>
-<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="dialog"><div id="modalStars" class="bigstars"></div><h2 id="modalTitle"></h2><p id="modalCopy"></p><div id="recap" hidden></div><button id="modalMain" class="primary"></button><button id="modalAlt" class="secondary">Back to map</button></div></div>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalCopy recap"><div class="dialog"><div id="modalStars" class="bigstars"></div><h2 id="modalTitle"></h2><p id="modalCopy"></p><div id="recap" hidden></div><button id="modalMain" class="primary"></button><button id="modalAlt" class="secondary">Back to map</button></div></div>
 <script id="engine">
 /* Dildo Dash engine, original seeded implementation. No DOM dependencies. */
 (function(root){
@@ -381,8 +404,13 @@ function radar(st){
   const tip=advice(st);
   return tip?.reason==='setup'?tip:null;
 }
+// Use the original local preference. Missing means the new Hearts default.
+function radarMode(save){return save.radarOn===true?'full':save.radarOn===false?'off':'hearts'}
+function radarSignal(cue,mode){
+  return mode==='full'||(mode==='hearts'&&cue?.reason==='pair')?cue:null;
+}
 function hint(st){const result=advice(st);return result?[result.move]:[]}
-root.DashEngine={radar,advice,preview,hint,N,S,COLORS,levelConfig,create,generate,rng,runs,groups,moves,legalMove,play,bonk,wiggle,adjacent,status,clone,snapshot,resolve,ensure,tile,dominantColor,effect,comboPlan};
+root.DashEngine={radarMode,radarSignal,radar,advice,preview,hint,N,S,COLORS,levelConfig,create,generate,rng,runs,groups,moves,legalMove,play,bonk,wiggle,adjacent,status,clone,snapshot,resolve,ensure,tile,dominantColor,effect,comboPlan};
 })(typeof globalThis!=='undefined'?globalThis:this);
 </script>
 <script id="ui">
@@ -481,28 +509,39 @@ function progressCode(data){
 }
 function decodeProgress(raw){
   if(raw.length>8192)throw Error('Code too long. Copy the save code on its own.');
-  // Unwrap pasted notes, without truncating malformed rows or accepting two saves.
-  const text=raw.replace(/[\u200b-\u200d\ufeff]/g,'').trim();
+  // Preserve real hyphens (missing fields). Remove discretionary breaks and
+  // quote markers only at the start of a line, before finding code boundaries.
+  const text=raw.replace(/[\u00ad\u200b-\u200d\ufeff]/g,'').replace(/^(?:[ \t]*>)+[ \t]*/gm,'').trim();
   if((text.replace(/\s/g,'').match(/DD\d+\./g)||[]).length>1)throw Error('Paste just one save code.');
   const start=text.search(/\bD\s*D\s*1\s*\./);
   if(start<0)throw Error('Unknown save version. Use a DD1 code.');
-  // Strip wrapping inside the token. Only accept trailing prose after a
-  // complete, checksummed code and an unambiguous separator.
-  const source=text.slice(start);
-  const token=source.split(/[”’"'\x60)\]>,!?:]/,1)[0].trim();
-  let code=token.replace(/\s/g,'').replace(/\.$/,'');
-  const end=code.lastIndexOf('.');
-  const prefix=code.slice(0,end+1)+checkDigits(code.slice(0,end));
-  if(code.startsWith(prefix)&&code.length>prefix.length){
-    // A word following a space can be a note. Never discard an attached digit.
-    const boundary=token.replace(/\s+(?=[a-zA-Z]+(?:\s|$)).*$/s,'').replace(/\s/g,'');
-    if(boundary===prefix)code=prefix;
-  }
-  const rows=code.split('.');
-  rows.shift();
-  const check=rows.pop(),unlocked=rows.length;
   const fail=()=>{throw Error('Damaged code. Copy the whole thing again.')};
-  if(unlocked<1||unlocked>200||check!==checkDigits(code.slice(0,code.lastIndexOf('.'))))fail();
+  // Keep original positions so a note separated by whitespace is distinct
+  // from an extra character attached to the checksum.
+  const positions=[];
+  let compact='';
+  for(let i=start;i<text.length;i++)if(!/\s/.test(text[i])){
+    positions.push(i);compact+=text[i];
+  }
+  const rows=[];
+  let from=4,verified=false;
+  while(rows.length<200){
+    const dot=compact.indexOf('.',from);
+    if(dot<0)fail();
+    const row=compact.slice(from,dot);
+    if(!/^(?:[a-z0-9]{1,11}|-)(?:_(?:[a-z0-9]{1,11}|-)){2}$/.test(row))fail();
+    rows.push(row);
+    from=dot+1;
+    const sum=checkDigits(compact.slice(0,dot));
+    if(!compact.startsWith(sum,from))continue;
+    const after=positions[from+sum.length-1]+1;
+    if(after===text.length||/[\s”’"'\x60)\]>,!?:;(…]/.test(text[after])||
+       /^\.+(?:$|[\s”’"')\]])/.test(text.slice(after))){verified=true;break;}
+    // A row could begin like a checksum. Only a complete row can continue.
+    if(!compact.slice(from).split('.',1)[0].includes('_'))fail();
+  }
+  const unlocked=rows.length;
+  if(!verified)fail();
   const data={unlocked,stars:{},best:{},attempts:{}};
   rows.forEach((row,i)=>{
     const values=row.split('_');
@@ -581,7 +620,7 @@ function pick(a){return a[Math.floor(Math.random()*a.length)]}
 let boardIndex=0,invalidNotice=false;
 function say(t){invalidNotice=false;$('message').textContent=t}
 function tone(freq=440,dur=.085,vol=.035){if(!save.sound)return;try{audio??=new (window.AudioContext||window.webkitAudioContext)();if(audio.state==='suspended')audio.resume();const o=audio.createOscillator(),g=audio.createGain();o.type='sine';o.frequency.setValueAtTime(freq,audio.currentTime);o.frequency.exponentialRampToValueAtTime(freq*1.35,audio.currentTime+dur);g.gain.setValueAtTime(vol,audio.currentTime);g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+dur);o.connect(g);g.connect(audio.destination);o.start();o.stop(audio.currentTime+dur)}catch{}}
-function showMap(){lastTap=null;$('app').classList.remove('playing');token++;view='map';locked=false;st=null;armLesson();gesture=null;$('modal').classList.remove('open');$('game').style.display='none';$('game').classList.remove('active');$('map').style.display='block';$('mapBtn').disabled=true;world=Math.floor((save.unlocked-1)/20);renderMap()}
+function showMap(){lastTap=null;$('app').classList.remove('playing');token++;view='map';locked=false;st=null;armLesson();gesture=null;$('app').inert=false;$('modal').classList.remove('open');$('game').style.display='none';$('game').classList.remove('active');$('map').style.display='block';$('mapBtn').disabled=true;world=Math.floor((save.unlocked-1)/20);renderMap()}
 function renderMap(){$('practice').hidden=world<2||save.unlocked<41;const completed=Object.keys(save.stars).filter(k=>save.stars[k]>0).length;$('progress').textContent=completed+' / 200 cleared';$('world').textContent=(world+1)+'. '+worlds[world];$('prev').disabled=world===0;$('next').disabled=world===9;$('continue').textContent=save.unlocked===1?'Start the chaos':'Continue • Level '+save.unlocked;const root=$('levels');root.replaceChildren();for(let i=world*20+1;i<=world*20+20;i++){const b=document.createElement('button');b.className='level'+(i<=save.unlocked?' unlocked':'')+(i===save.unlocked?' current':'');b.disabled=i>save.unlocked;b.setAttribute('aria-label','Level '+i+(b.disabled?', locked':''));b.append(document.createTextNode(b.disabled?'🔒':i));let s=document.createElement('span');s.className='stars';s.textContent='★'.repeat(save.stars[i]||0)+'☆'.repeat(3-(save.stars[i]||0));b.append(s);b.onclick=()=>begin(i);root.append(b)}}
 // Tiny scripted lesson. Isolated from level seeds, attempts and player storage.
 function lesson(step=0,picked=-1){
@@ -590,13 +629,14 @@ function lesson(step=0,picked=-1){
   if(step===2)tiles.splice(6,2,0,2);
   const targets=[[6,10],[6,7],[]][step];
   $('schoolText').textContent=['Tap both dashed toys to make a pink row.','The rocket dropped! Tap both dashed specials.','One pair! Even the in-laws approve.'][step];
-  const grid=$('demo');grid.replaceChildren();
+  const grid=$('demo');grid.classList.toggle('paired',step===2);grid.replaceChildren();
   tiles.forEach((v,i)=>{
     const b=document.createElement('button'),special=typeof v==='string';
     b.disabled=!targets.includes(i);
     b.className=b.disabled?'':i===picked?'picked':'target';
     b.innerHTML=iconFor(special?{s:v,c:v==='bomb'?4:2}:{c:v});
     b.setAttribute('aria-label',(special?specialNames[v]:names[v])+', row '+(1+(i>>2))+', column '+(1+i%4));
+    if(step===2&&(i===6||i===7))b.setAttribute('aria-hidden','true');
     b.setAttribute('aria-pressed',String(i===picked));
     b.onclick=()=>picked<0||picked===i?lesson(step,picked<0?i:-1):lesson(step+1);
     grid.append(b);
@@ -608,21 +648,21 @@ $('practice').onclick=()=>{lesson();$('school').showModal()};
 $('schoolClose').onclick=()=>$('school').close();
 function goalText(p){const c=st.cfg,remaining=Math.max(0,c.target-p);if(c.mode==='score')return remaining+(remaining===1?' point':' points');if(c.mode==='collect')return remaining+' '+symbols[c.goalColor]+' '+names[c.goalColor];if(c.mode==='unwrap')return remaining+(remaining===1?' wrap':' wraps');if(c.mode==='duet')return remaining+(remaining===1?' pair':' pairs');return remaining+(remaining===1?' special':' specials')}
 let cue=null;
-$('radarToggle').onclick=()=>{
+$('radarToggle').onchange=()=>{
   if(locked||!st||st.ended||st.cfg.mode!=='duet')return;
-  save.radarOn=save.radarOn===false;
+  const mode=$('radarToggle').value;
+  if(mode==='hearts')delete save.radarOn;
+  else save.radarOn=mode==='full';
   persist();render();
 };
 function paintCells(root,frame){
   const active=st.cfg.mode==='duet'&&!locked&&!st.ended&&!hammerMode&&!hints.length;
-  const on=save.radarOn!==false;
-  const signal=active&&on?cue:null;
+  const mode=E.radarMode(save),signal=active?E.radarSignal(cue,mode):null;
   if(st.cfg.mode==='duet'){
-    $('radarToggle').setAttribute('aria-pressed',String(on));
+    $('radarToggle').value=mode;
     $('radarToggle').disabled=locked||st.ended;
-    $('radarState').textContent=on?'On':'Off';
   }
-  const label=hints.length?'Swap the solid outlines.':signal?.reason==='pair'?'Swap the two hearts!':signal?'Swap 1 & 2 to set up a pair.':'Clear below to drop a toy.';
+  const label=hints.length?'Swap the solid outlines.':signal?.reason==='pair'?'Swap the two hearts!':signal?'Swap 1 & 2 for a chance.':'Clear below to drop a toy.';
   if(st.cfg.mode==='duet'&&$('radarText').textContent!==label)$('radarText').textContent=label;
   for(let i=0;i<E.S;i++){
     const cell=root.children[i],t=frame.board[i],sealed=!!frame.blockers[i];
@@ -747,7 +787,7 @@ function starterTip(l){
     'That '+axis+' rocket’s voided the warranty.'
   ][Math.floor((l-21)/2)%5];
 }
-function begin(l){lastTap=null;$('app').classList.add('playing');boardIndex=0;window.scrollTo?.(0,0);token++;view='game';gesture=null;selected=-1;reserve=[];hints=[];hammerMode=false;locked=false;const attempt=save.attempts[l]||0;st=E.create(l,attempt);cue=E.radar(st);st.attempt=attempt;$('map').style.display='none';$('game').style.display='block';$('game').classList.add('active');$('mapBtn').disabled=false;$('modal').classList.remove('open');const duet=st.cfg.mode==='duet';
+function begin(l){lastTap=null;$('app').classList.add('playing');boardIndex=0;window.scrollTo?.(0,0);token++;view='game';gesture=null;selected=-1;reserve=[];hints=[];hammerMode=false;locked=false;const attempt=save.attempts[l]||0;st=E.create(l,attempt);cue=E.radar(st);st.attempt=attempt;$('map').style.display='none';$('game').style.display='block';$('game').classList.add('active');$('mapBtn').disabled=false;$('app').inert=false;$('modal').classList.remove('open');const duet=st.cfg.mode==='duet';
 $('tutorial').classList.toggle('duet',duet);$('basicTip').hidden=duet;$('duetTip').hidden=!duet;
 $('tutorial').classList.toggle('hide',l>2&&!duet);say(st.cfg.mode==='duet'?'Swap gold-framed neighbours twice. Double date!':st.cfg.world===1?starterTip(l):st.cfg.required?'Craft gold-framed toys on your swap, before cascades.':st.cfg.mode==='combo'?'Match 4, 5 or a cross for a gold-framed toy.':st.blockers.some(Boolean)?'Stripes won’t budge. Match through them!':pick(messages.start));render();tone(320);if(l===61&&!save.duetSeen)showDuetGuide()}
 const delay=ms=>new Promise(r=>setTimeout(r,matchMedia('(prefers-reduced-motion: reduce)').matches?0:ms));
@@ -775,13 +815,18 @@ function iconFor(tile){
 function recap(res){
   const box=$('recap'),m=st.missed;
   box.hidden=true;box.replaceChildren();
-  if(res.won||!m||st.turn-m.turn>=5)return;
+  if(res.won||!m)return;
   const [a,b]=m.move,dir=b===a+1?'right':'down';
   box.hidden=false;
-  box.innerHTML='Move '+m.turn+' · Row '+(1+(a>>3))+', column '+(1+a%8)+
-    '<div>Swap '+dir+' '+iconFor(m.tiles[0])+(dir==='right'?'↔':'↕')+iconFor(m.tiles[1])+' → +1 pair</div>';
+  box.innerHTML=(st.turn-m.turn>=5?'Earlier · move ':'Move ')+m.turn+' · Row '+(1+(a>>3))+', column '+(1+a%8)+
+    '<div>Swap '+dir+' <span aria-hidden="true">'+iconFor(m.tiles[0])+(dir==='right'?'↔':'↕')+iconFor(m.tiles[1])+'</span> for one pair.</div>';
 }
-function end(res){recap(res);const l=st.cfg.l;if(res.won){for(let i=0;i<24;i++){let d=document.createElement('i');d.className='confetti';d.style.cssText='left:'+Math.random()*100+'vw;top:-20px;background:'+colors[i%6]+';--dx:'+(Math.random()*180-90)+'px;animation-delay:'+Math.random()*.25+'s';document.body.append(d);setTimeout(()=>d.remove(),1400)}tone(660,.25,.06)}else tone(100,.22,.025);$('modalStars').textContent=res.won?'★'.repeat(res.stars)+'☆'.repeat(3-res.stars):'✦';$('modalTitle').textContent=pick(res.won?messages.win:messages.lose);$('modalCopy').textContent=res.won?(l===200?'All 200 stages conquered. The drawer is yours.':'Level '+l+' conquered • '+st.score.toLocaleString()+' points.'):('Level '+l+' • '+goalText(st.progress)+' left'+(st.cfg.required?' • Craft '+Math.max(0,st.cfg.required-st.made)+' more':'')+'. No extra thrusts for sale.');if(!storageOK)$('modalCopy').textContent+=' Storage unavailable. This result is in memory only.';$('modalMain').textContent=res.won&&l<200?'Next level':'Try again';$('modalMain').onclick=()=>begin(res.won&&l<200?l+1:l);$('modal').classList.add('open');$('modalMain').focus()}
+function end(res){recap(res);const l=st.cfg.l;if(res.won){for(let i=0;i<24;i++){let d=document.createElement('i');d.className='confetti';d.style.cssText='left:'+Math.random()*100+'vw;top:-20px;background:'+colors[i%6]+';--dx:'+(Math.random()*180-90)+'px;animation-delay:'+Math.random()*.25+'s';document.body.append(d);setTimeout(()=>d.remove(),1400)}tone(660,.25,.06)}else tone(100,.22,.025);$('modalStars').textContent=res.won?'★'.repeat(res.stars)+'☆'.repeat(3-res.stars):'✦';$('modalTitle').textContent=pick(res.won?messages.win:messages.lose);$('modalCopy').textContent=res.won?(l===200?'All 200 stages conquered. The drawer is yours.':'Level '+l+' conquered • '+st.score.toLocaleString()+' points.'):('Level '+l+' • '+goalText(st.progress)+' left'+(st.cfg.required?' • Craft '+Math.max(0,st.cfg.required-st.made)+' more':'')+'. No extra thrusts for sale.');if(!storageOK)$('modalCopy').textContent+=' Storage unavailable. This result is in memory only.';$('modalMain').textContent=res.won&&l<200?'Next level':'Try again';$('modalMain').onclick=()=>begin(res.won&&l<200?l+1:l);$('modal').classList.add('open');$('app').inert=true;$('modalMain').focus()}
+$('modal').addEventListener('keydown',e=>{
+  if(e.key!=='Tab')return;
+  e.preventDefault();
+  (e.target===$('modalMain')?$('modalAlt'):$('modalMain')).focus();
+});
 $('modalAlt').onclick=showMap;$('mapBtn').onclick=requestLeave;$('continue').onclick=()=>begin(save.unlocked);$('prev').onclick=()=>{world--;renderMap()};$('next').onclick=()=>{world++;renderMap()};$('sound').onclick=()=>{save.sound=!save.sound;persist();$('sound').textContent=save.sound?'♪':'♪̸';$('sound').setAttribute('aria-pressed',String(save.sound));if(save.sound)tone(440)};$('sound').textContent=save.sound?'♪':'♪̸';$('hint').onclick=showHint;$('hammer').onclick=()=>{if(locked||!st||st.ended||!st.hammer)return;hammerMode=!hammerMode;selected=-1;reserve=[];hints=[];say(hammerMode?'Select one for the mighty bonk.':'Bonk cancelled. Very mature.');render()};$('shuffle').onclick=()=>{if(locked||!st||st.ended)return;const r=E.wiggle(st);if(r.valid){say(pick(messages.shuffle));showOutcome(r)}};
 // A quick tap after a swipe can deliver touchend with no compatibility click.
 // Own single-touch booster taps only. Mouse, keyboard and assistive clicks stay native.
