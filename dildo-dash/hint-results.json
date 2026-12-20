@@ -47,9 +47,9 @@
     "181": 5
   },
   "craft": {
-    "games": 600,
-    "won": 487,
-    "missedGoal": 43,
+    "games": 675,
+    "won": 560,
+    "missedGoal": 45,
     "missedCraft": 36,
     "missedBoth": 34
   },
@@ -59,7 +59,7 @@
     "178": 4
   },
   "zeroWins": [],
-  "turns": 13006,
+  "turns": 13049,
   "setups": 46,
   "landed": 46
 }

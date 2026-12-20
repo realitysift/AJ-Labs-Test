@@ -79,13 +79,45 @@ const testOrigin=require('./test-origin.cjs');
   const newer=await read(main);assert.notEqual(newer,fixture);
   await act();assert.match(await status(),/stopped/);assert.equal(await read(main),newer);
   assert.equal(await p.evaluate(()=>save.unlocked),2);assert.equal(await read(bak),null);
-  for(const fault of ['full','quota']){
+  await open({[main]:fixture});await p.tap('#codeMode');
+  const variants=[full.slice(0,55)+'\n'+full.slice(55),full.slice(0,15)+' '+full.slice(15),full+'.',
+    '“'+full+'”','Code: '+full,full.slice(0,7)+'\u200b'+full.slice(7),'Here you go '+full+' cheers'];
+  for(const v of variants){
+   await fill(v);await act();assert.match(await status(),/2 → 200/);assert.equal(await read(main),fixture);
+  }
+  await fill(full+' '+smallCode);await act();assert.match(await status(),/just one/);
+  const cleared=await p.evaluate(()=>progressCode({unlocked:2,stars:{2:2},best:{},attempts:{}}));
+  await fill(cleared);await act();assert.match(await status(),/2 → 3/);await act();assert.equal(JSON.parse(await read(main)).unlocked,3);
+  // Complete a real round in the engine, then import higher results through the dialog each time.
+  await open({[main]:fixture});
+  for(let n=1;n<=12;n++){
+   await p.tap('#codeClose');
+   const incoming=await p.evaluate(n=>{
+    begin(1);
+    let r;while(!st.ended)r=E.play(st,...E.hint(st)[0]);
+    recordResult(r);showMap();
+    return progressCode({unlocked:2,stars:{},best:{1:1000000+n},attempts:{}});
+   },n);
+   const before=await read(main);
+   assert.equal(JSON.parse(before).attempts[1],99+n);
+   await p.tap('#backup');await p.tap('#codeMode');await fill(incoming);await act();await act();
+   assert.match(await status(),/Merged and saved/);
+   assert.equal(await read(n>8?main+'.merge.latest':bak+(n>1?'.'+(n-1):'')),before);
+   assert.equal(JSON.parse(await read(main)).best[1],1000000+n);
+  }
+  const lastMerge=await read(main+'.merge.latest');
+  await p.evaluate(k=>localStorage.setItem(k,'{broken'),main);
+  await p.reload();await p.tap('#sound');
+  assert.equal(await read(main+'.repair.latest'),'{broken');assert.equal(await read(main+'.merge.latest'),lastMerge);
+  assert.equal(JSON.parse(await read(main)).unlocked,1);
+  for(const fault of ['full','quota','silent']){
    await open({[main]:fixture});await p.tap('#codeMode');await fill(full);await act();
    await p.evaluate(({fault,bak,main})=>{
     if(fault==='full')for(let i=0;i<8;i++)localStorage.setItem(bak+(i?'.'+i:''),'occupied');
-    else{
+    {
      const set=Storage.prototype.setItem;
-     Storage.prototype.setItem=function(k,v){if(k===main)throw Error('quota');set.call(this,k,v)};
+     Storage.prototype.setItem=function(k,v){if(fault==='silent'&&k===main)return;
+      if(k===(fault==='full'?main+'.merge.latest':main))throw Error('quota');set.call(this,k,v)};
     }
    },{fault,bak,main});
    await act();assert.match(await status(),/stopped/);
@@ -104,7 +136,7 @@ const testOrigin=require('./test-origin.cjs');
   assert.deepEqual(await p.locator('#code').evaluate(c=>[c.selectionStart,c.selectionEnd]),[0,full.length]);
   await p.tap('#codeClose');await p.tap('#continue');assert.equal(await p.evaluate(()=>st.cfg.l),200);
   assert.deepEqual(errors,[]);
-  console.log({levels:200,chars:full.length,rejected:cases.length,mergeReload:true,staleTab:true,backupFull:true,
+  console.log({levels:200,chars:full.length,rejected:cases.length,mergeReload:true,staleTab:true,merges:12,repair:true,pasteVariants:variants.length,
    quota:true,offlineFileMemory:true,clipboardMock:true,fit:true,errors});
  }finally{await browser.close();await origin.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

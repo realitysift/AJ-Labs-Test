@@ -54,7 +54,9 @@ const testOrigin=require('./test-origin.cjs');
     assert.deepEqual([clean.unlocked,clean.stars,clean.attempts,clean.best],[7,{1:2},{7:1},{1:1400}]);
     await reloadAndCompare();assert.deepEqual(await p.evaluate(()=>save),clean);
     await seed(broken,Object.fromEntries(Array.from({length:8},(_,i)=>[bak+(i?'.'+i:''),'keep'+i])));
-    await write();assert.equal(await read(main),broken);assert.match(await warning(),/untouched/);
+    await write();assert.equal(await read(main+'.repair.latest'),broken);
+    assert.equal(JSON.parse(await read(main)).unlocked,1);assert.match(await warning(),/backed up/);
+    await reloadAndCompare();
     for(let i=0;i<8;i++)assert.equal(await read(bak+(i?'.'+i:'')),'keep'+i);
     for(const failKey of [bak,main]){
       await seed(broken);
